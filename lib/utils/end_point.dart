@@ -1,0 +1,23 @@
+class EndPoints {
+
+  /// base url
+  static const String baseUrl = "https://d1kmkoh8zbojmu.cloudfront.net";
+  static const String v1User = "$baseUrl/v1/user";
+  static const String v1 = "$baseUrl/v1";
+
+  static const register = "$v1User/register";
+  static const verify = "$v1User/verify";
+  static const resend = "$v1User/resend";
+  static const pin = "$v1User/pin";
+  static const login = "$v1User/login";
+  static const loginOtp = "$v1User/login/otp";
+  static const loginPin = "$v1User/login/pin";
+  static const supports = "$v1User/supports"; // this api is for get list of all ticket
+  static const support = "$v1User/support"; // this api is for create ticket
+  static const kyc = "$v1User/kyc";
+  static const changePin = "$v1User/change-pin";
+  static const biometric = "$v1User/biometric";
+  static const forgotPin = "$v1User/forgot-pin";
+  static const loginBiometric = "$v1User/login/biometric";
+  static const vaultKyc = "$v1/vault/kyc";
+}

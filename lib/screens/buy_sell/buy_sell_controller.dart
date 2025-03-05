@@ -1,0 +1,266 @@
+import 'package:bps_mobile/common/styles.dart';
+import 'package:bps_mobile/screens/buy_sell/bottomsheet/fee_info_bottomsheet.dart';
+import 'package:bps_mobile/screens/buy_sell/bottomsheet/limit_bottomsheet.dart';
+import 'package:bps_mobile/screens/buy_sell/bottomsheet/transaction_summary_bottomsheet.dart';
+import 'package:bps_mobile/screens/buy_sell/buy_sell_page.dart';
+import 'package:bps_mobile/screens/buy_sell/success_page.dart';
+import 'package:bps_mobile/utils/color_res.dart';
+import 'package:flutter/material.dart';
+import 'package:get/get.dart';
+import 'package:oktoast/oktoast.dart';
+
+enum BuyType {
+  limit('Limit'),
+  market('Market'),
+  stopLimit('Stop-loss Limit'),
+  stopMarket('Stop-loss Market');
+
+  final String value;
+  const BuyType(this.value);
+}
+
+enum OrderType {
+  gtc('GTC'),
+  fok('FOK'),
+  ioc('IOC');
+
+  final String value;
+  const OrderType(this.value);
+}
+
+enum TabEnum { orderBook, openOrder, tradeHistory }
+
+class BuySellController extends GetxController {
+  BuyType selectedBuyType = BuyType.limit;
+  OrderType selectedOrderType = OrderType.gtc;
+  TabEnum selectedTab = TabEnum.orderBook;
+  bool isBuying = false;
+  double price = 59;
+  double quantity = 59;
+  double limit = 59;
+  double trigger = 59;
+
+  bool didAgree = true;
+
+  final String chartScript = '''<!-- TradingView Widget BEGIN -->
+<div class="tradingview-widget-container" style="height:100%;width:100%">
+  <div class="tradingview-widget-container__widget" style="height:calc(100% - 32px);width:100%"></div>
+  <div class="tradingview-widget-copyright"><a href="https://www.tradingview.com/" rel="noopener nofollow" target="_blank"><span class="blue-text">Track all markets on TradingView</span></a></div>
+  <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-advanced-chart.js" async>
+  {
+  "autosize": true,
+  "symbol": "NASDAQ:AAPL",
+  "interval": "D",
+  "timezone": "Etc/UTC",
+  "theme": "dark",
+  "style": "1",
+  "locale": "en",
+  "allow_symbol_change": true,
+  "calendar": false,
+  "support_host": "https://www.tradingview.com"
+}
+  </script>
+</div>
+<!-- TradingView Widget END -->''';
+
+  late List<ChartData> data;
+  // late TooltipBehavior tooltip;
+
+  List<String> typeFilters = [
+    'MA',
+    'EMA',
+    'BOLL',
+    'VOL',
+    'MACD',
+    'KDJ',
+    'RSI',
+    'None',
+  ];
+
+  List<String> timeFilters = [
+    'Live',
+    '1D',
+    '1W',
+    '1M',
+    '1Y',
+    'All',
+  ];
+
+  late String selectedTimeFilter;
+
+  @override
+  void onInit() {
+    selectedTimeFilter = timeFilters[0];
+    data = [
+      ChartData('CHN', 12),
+      ChartData('GER', 15),
+      ChartData('RUS', 30),
+      ChartData('BRZ', 6.4),
+      ChartData('IND', 14)
+    ];
+    // tooltip = TooltipBehavior(enable: true);
+    super.onInit();
+  }
+
+  void openTransactionSummary() {
+    if (didAgree != true) {
+      return;
+    }
+    Get.back();
+    Get.bottomSheet(const TransactionSummaryBottomsheet(),
+        isScrollControlled: true);
+  }
+
+  void onAgreeChanged(bool? isAgree) {
+    if (isAgree == null) return;
+    didAgree = isAgree;
+    update(["fee_info_bottomsheet"]);
+  }
+
+  void priceIncrement() {
+    price += 1;
+    update(["limit_bottomsheet"]);
+  }
+
+  void priceDecrement() {
+    price -= 1;
+    update(["limit_bottomsheet"]);
+  }
+
+  void quantityIncrement() {
+    quantity += 1;
+    update(["limit_bottomsheet"]);
+  }
+
+  void quantityDecrement() {
+    quantity -= 1;
+    update(["limit_bottomsheet"]);
+  }
+
+  void limitIncrement() {
+    limit += 1;
+    update(["limit_bottomsheet"]);
+  }
+
+  void limitDecrement() {
+    limit -= 1;
+    update(["limit_bottomsheet"]);
+  }
+
+  void triggerIncrement() {
+    trigger += 1;
+    update(["limit_bottomsheet"]);
+  }
+
+  void triggerDecrement() {
+    trigger -= 1;
+    update(["limit_bottomsheet"]);
+  }
+
+  void onBuyTypeChanged(BuyType? value) {
+    if (value != null) {
+      selectedBuyType = value;
+      update(["limit_bottomsheet"]);
+    }
+  }
+
+  void onOrderTypeChanged(OrderType? value) {
+    if (value != null) {
+      selectedOrderType = value;
+      update(["limit_bottomsheet"]);
+    }
+  }
+
+  void onBuyClicked() {
+    isBuying = true;
+    update();
+    Get.bottomSheet(
+      const LimitBottomsheet(),
+      isScrollControlled: true,
+    );
+  }
+
+  void onSellClicked() {
+    isBuying = false;
+    update();
+    Get.bottomSheet(
+      const LimitBottomsheet(),
+      isScrollControlled: true,
+    );
+  }
+
+  void onTransactionSuccess() {
+    Get.dialog(const Center(
+      child: CircularProgressIndicator(
+        backgroundColor: ColorRes.white,
+      ),
+    ));
+    Future.delayed(
+      2.seconds,
+      () {
+        Get.back(closeOverlays: true);
+        showToastWidget(
+          Container(
+            margin: const EdgeInsets.symmetric(horizontal: 16),
+            padding: const EdgeInsets.symmetric(
+              vertical: 10,
+              horizontal: 14,
+            ),
+            decoration: BoxDecoration(
+              color: ColorRes.black4,
+              borderRadius: BorderRadius.circular(4),
+              boxShadow: const [
+                BoxShadow(
+                  color: Color(0x40000000), // The hexadecimal value #00000040
+                  offset: Offset(0, 4), // X and Y offset
+                  blurRadius: 10.3, // Blur radius
+                  spreadRadius: 0, // Spread radius
+                ),
+              ],
+            ),
+            child: Row(
+              children: [
+                const Icon(
+                  Icons.check_circle,
+                  color: ColorRes.green3,
+                  size: 13,
+                ),
+                const SizedBox(
+                  width: 8,
+                ),
+                Text(
+                  "Success ${isBuying ? "Buy" : "Sell"}(BTC)",
+                  style: styleW400S12.copyWith(color: ColorRes.white2),
+                ),
+                const Spacer(),
+                InkWell(
+                  onTap: () {
+                    dismissAllToast();
+                  },
+                  child: Text(
+                    "Dismiss",
+                    style: styleW400S12.copyWith(color: ColorRes.white),
+                  ),
+                ),
+              ],
+            ),
+          ),
+          position: ToastPosition.bottom,
+        );
+        Get.to(() => const SuccessPage());
+      },
+    );
+  }
+
+  clickedOnQuickButton() {
+    if (isBuying == false) {
+      openTransactionSummary();
+      return;
+    }
+    Get.back();
+    Get.bottomSheet(
+      const FeeInfoBottomsheet(),
+      isScrollControlled: true,
+    );
+  }
+}

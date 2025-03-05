@@ -1,0 +1,62 @@
+import 'dart:io';
+
+import 'package:bps_mobile/common/extantion.dart';
+import 'package:bps_mobile/main.dart';
+import 'package:flutter/material.dart';
+import 'package:intl/intl.dart';
+import 'package:path/path.dart';
+
+Locale getLanStrToLocale(String lan) {
+  if (lan.isEmpty) {
+    // return const Locale("en", "US");
+    return const Locale("es", "ES");
+  }
+  String lanCode = lan.split('_').first;
+  String countryCode = lan.split('_').last;
+  return Locale(lanCode, countryCode);
+}
+
+void hideKeyboard() {
+  if (navigatorKey.currentContext == null) {
+    return;
+  }
+  if (FocusScope.of(navigatorKey.currentContext!).hasFocus) {
+    FocusScope.of(navigatorKey.currentContext!).requestFocus(FocusNode());
+  }
+}
+
+bool isSameDate(DateTime? date1, DateTime? date2) {
+  if (date1 == null || date2 == null) return false;
+
+  return (date1.year == date2.year &&
+      date1.month == date2.month &&
+      date1.day == date2.day);
+}
+
+bool isWeekDate(DateTime? date1) {
+  if (date1 == null) return false;
+
+  final now = DateTime.now();
+  return (date1.year == now.year &&
+      date1.month == now.month &&
+      date1.day > (now.day - 7));
+}
+
+String getDayName(DateTime? dateTime) {
+  if (dateTime == null) return "";
+
+  if (isSameDate(dateTime, DateTime.now())) {
+    return "Today";
+  } else if (isSameDate(
+      dateTime, DateTime.now().add(const Duration(days: -1)))) {
+    return "Yesterday";
+  } else if (isWeekDate(dateTime)) {
+    return DateFormat("EEEE").format(dateTime);
+  } else {
+    return dateTime.formatDateFromDateTime();
+  }
+}
+
+String getFileName(File file){
+  return basename(file.path);
+}
