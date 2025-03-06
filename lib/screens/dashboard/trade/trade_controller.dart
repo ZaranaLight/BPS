@@ -1,3 +1,6 @@
+import 'package:bps_mobile/common/widget/common_toast.dart';
+import 'package:bps_mobile/screens/dashboard/trade/api.dart';
+import 'package:bps_mobile/screens/dashboard/trade/model/trade_coin_model.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
@@ -78,11 +81,53 @@ class TradeController extends GetxController
         change: -5.85,
         volume: 789.36),
   ];
+  TradeCoinModel? tradeCoinModel;
+  bool loader = false;
+  bool isApiCalling = false;
 
   @override
   void onInit() {
-    tabController = TabController(length: 4, vsync: this);
+    tabController = TabController(length: 3, vsync: this);
+    init();
     super.onInit();
+  }
+
+  Future<void> init() async {
+    await getCoinList(showLoader: true, resetData: true);
+  }
+
+  Future<void> getCoinList({
+    bool showLoader = false,
+    bool resetData = false,
+  }) async {
+    try {
+      if (isApiCalling) return;
+      isApiCalling = true;
+      if (showLoader) {
+        loader = true;
+        update(["trade_controller"]);
+      }
+      final int currentPage = int.tryParse(tradeCoinModel?.page ?? "") ?? 1;
+      final model = await TradeApi.getCoinList(
+        page: resetData ? 1 : currentPage + 1,
+      );
+      if (model != null) {
+        if (resetData || tradeCoinModel == null) {
+          tradeCoinModel = model.copyWith();
+        } else {
+          final List<TradeCoinData> oldDataList =
+              List.from(tradeCoinModel?.data ?? []);
+          tradeCoinModel = model.copyWith(
+            data: List.from(oldDataList + (model.data ?? [])),
+          );
+        }
+      }
+    } catch (exception, stack) {
+      showCatchToast(exception.toString(), exception, stack);
+    }
+    loader = false;
+    isApiCalling = false;
+    update(["trade_controller"]);
   }
 }
 

@@ -1,7 +1,11 @@
+import 'dart:convert';
 import 'dart:io';
 
 import 'package:bps_mobile/common/extantion.dart';
 import 'package:bps_mobile/main.dart';
+import 'package:bps_mobile/screens/auth/model/login_with_pin_model.dart';
+import 'package:bps_mobile/service/pref_service.dart';
+import 'package:bps_mobile/utils/pref_keys.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_image_compress/flutter_image_compress.dart';
 import 'package:intl/intl.dart';
@@ -59,7 +63,7 @@ String getDayName(DateTime? dateTime) {
   }
 }
 
-String getFileName(File file){
+String getFileName(File file) {
   return basename(file.path);
 }
 
@@ -80,7 +84,7 @@ Future<File?> compressImage(File? file, {double? requestedSize}) async {
   debugPrint(file.lengthSync().toString());
 
   File result =
-  File("${directory.path}/${DateTime.now().microsecondsSinceEpoch}.jpg");
+      File("${directory.path}/${DateTime.now().microsecondsSinceEpoch}.jpg");
 
   if (result.existsSync()) {
     await result.delete();
@@ -101,7 +105,7 @@ String getUniqueFileName(String filePath) {
 
     List<String> underScoreDivList = fileName.split("_");
     int counter = int.tryParse(
-        underScoreDivList.last.replaceAll("(", "").replaceAll(")", "")) ??
+            underScoreDivList.last.replaceAll("(", "").replaceAll(")", "")) ??
         0;
     List<String> folderList = filePath.split("/");
     folderList.removeLast();
@@ -115,4 +119,16 @@ String getUniqueFileName(String filePath) {
   } else {
     return filePath;
   }
+}
+
+UserModel? get userData {
+  try {
+    final str = PrefService.getString(PrefKeys.userData);
+    if (str.isNotEmpty) {
+      return UserModel.fromJson(jsonDecode(str));
+    }
+  } catch (e) {
+    debugPrint(e.toString());
+  }
+  return null;
 }

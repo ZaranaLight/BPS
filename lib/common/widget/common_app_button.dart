@@ -13,7 +13,7 @@ class CommonAppButton extends StatelessWidget {
   final TextStyle? style;
   final EdgeInsetsGeometry? padding;
   final Widget? icon;
-  final bool? enabled;
+  final bool enabled;
 
   const CommonAppButton({
     super.key,
@@ -35,13 +35,13 @@ class CommonAppButton extends StatelessWidget {
       width: width ?? 100.w,
       height: height,
       decoration: BoxDecoration(
-        color: enabled == true ? bgColor : bgColor.withValues(alpha:0.5),
+        color: enabled == true ? bgColor : bgColor.withValues(alpha: 0.5),
         borderRadius: BorderRadius.circular(50),
       ),
       child: Material(
         color: Colors.transparent,
         child: InkWell(
-          onTap: onTap,
+          onTap: enabled ? onTap : null,
           borderRadius: BorderRadius.circular(50),
           child: Padding(
             padding: padding ?? EdgeInsets.symmetric(vertical: 20.hh),
@@ -92,13 +92,12 @@ class OutlineAppButton extends StatelessWidget {
       width: width ?? 100.w,
       height: height,
       decoration: BoxDecoration(
-        color: enabled == true ? null : ColorRes.grey7.withValues(alpha:0.5),
-        borderRadius: BorderRadius.circular(50),
-        border: Border.all(
-          color: textColor,
-          width: 1.3,
-        )
-      ),
+          color: enabled == true ? null : ColorRes.grey7.withValues(alpha: 0.5),
+          borderRadius: BorderRadius.circular(50),
+          border: Border.all(
+            color: textColor,
+            width: 1.3,
+          )),
       child: Material(
         color: Colors.transparent,
         child: InkWell(

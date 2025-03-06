@@ -21,9 +21,14 @@ class LoginWithPinApi {
 
       if (response.isNotNull) {
         loginWithPinModel = loginWithPinModelFromJson(response!.body);
-        await PrefService.set(PrefKeys.accessToken, loginWithPinModel.data?.token ?? "");
-        await PrefService.set(PrefKeys.isKYCVerified, loginWithPinModel.data?.isKycVerified ?? false);
-        await PrefService.set(PrefKeys.kycStatus, loginWithPinModel.data?.kycStatus ?? "");
+        await PrefService.set(
+            PrefKeys.userData, jsonEncode(loginWithPinModel.data?.toJson()));
+        await PrefService.set(
+            PrefKeys.accessToken, loginWithPinModel.data?.token ?? "");
+        await PrefService.set(PrefKeys.isKYCVerified,
+            loginWithPinModel.data?.isKycVerified ?? false);
+        await PrefService.set(
+            PrefKeys.kycStatus, loginWithPinModel.data?.kycStatus ?? "");
       }
       return loginWithPinModel;
     } catch (e) {
@@ -32,8 +37,7 @@ class LoginWithPinApi {
     return null;
   }
 
-  static Future<bool> forgotPinApi(
-      {required String encryptedString}) async {
+  static Future<bool> forgotPinApi({required String encryptedString}) async {
     try {
       final response = await ApiService.putApi(url: EndPoints.forgotPin, body: {
         "data": encryptedString,
@@ -56,12 +60,12 @@ class LoginWithPinApi {
 
       if (response.isNotNull) {
         Map<String, dynamic> result = jsonDecode(response!.body);
-        if(result["status"] == "SUCCESS"){
+        if (result["status"] == "SUCCESS") {
           // await PrefService.set(PrefKeys.isBiometricEnable, true);
           showCustomToast(result["message"] ?? "Success");
           return true;
-        }else{
-          showCustomToast(result["message"] ?? "Error",error: true);
+        } else {
+          showCustomToast(result["message"] ?? "Error", error: true);
           return false;
         }
       }

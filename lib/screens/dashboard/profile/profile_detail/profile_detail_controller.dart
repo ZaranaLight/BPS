@@ -1,8 +1,14 @@
+import 'dart:convert';
 import 'dart:io';
 
+import 'package:bps_mobile/common/methods.dart';
 import 'package:bps_mobile/common/widget/app_image_cropper.dart';
 import 'package:bps_mobile/common/widget/media_picker.dart';
+import 'package:bps_mobile/screens/auth/model/login_with_pin_model.dart';
+import 'package:bps_mobile/screens/dashboard/profile/api.dart';
 import 'package:bps_mobile/screens/dashboard/profile/profile_detail/widget/edit_name_dialog.dart';
+import 'package:bps_mobile/service/pref_service.dart';
+import 'package:bps_mobile/utils/pref_keys.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
@@ -13,6 +19,31 @@ class ProfileDetailController extends GetxController {
   String? lastName;
 
   bool get isNameEditMode => (firstName ?? "").isNotEmpty;
+
+  bool get isContinueBtnEnable {
+    if (userData?.firstName != firstName) {
+      return true;
+    }
+    if (userData?.lastName != lastName) {
+      return true;
+    }
+    if (profilePicture != null) {
+      return true;
+    }
+    return false;
+  }
+
+  @override
+  void onInit() {
+    init();
+    super.onInit();
+  }
+
+  void init() {
+    firstName = userData?.firstName;
+    lastName = userData?.lastName;
+    update(["loader"]);
+  }
 
   Future<void> onProfileImgSelect() async {
     loader = true;
@@ -55,5 +86,26 @@ class ProfileDetailController extends GetxController {
     }
   }
 
-  void onContinueTap() {}
+  Future<void> onContinueTap() async {
+    loader = true;
+    update(["loader"]);
+    final model = await ProfileApi.updateUserProfile(
+      fName: firstName,
+      lName: lastName,
+      profilePicture: profilePicture,
+    );
+
+    if (model != null) {
+      UserModel? userModel = userData?.copyWith(
+        firstName: model.firstName,
+        lastName: model.lastName,
+        profileImage: model.profileImage,
+      );
+      await PrefService.set(PrefKeys.userData, jsonEncode(userModel?.toJson()));
+
+      Get.back(result: true);
+    }
+    loader = false;
+    update(["loader"]);
+  }
 }

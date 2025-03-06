@@ -57,7 +57,8 @@ class _MyAppState extends State<MyApp> {
             colorSchemeSeed: ColorRes.buttonColor,
           ),
           fallbackLocale: const Locale('en', 'US'),
-          home: kDebugMode ? const DashboardScreen() : const SplashScreen(),
+          home: const SplashScreen(),
+          // home: kDebugMode ? const DashboardScreen() : const SplashScreen(),
         ),
       ),
     );

@@ -217,6 +217,9 @@ Map<String, String> enUs = {
   "search_coin": "search coin/token name",
   "search_in_trade": "Search in trade",
   "matching_results": "Matching results",
+  "all_coins": "All coins",
+  "favourites": "Favourites",
+  "top_gainers": "Top gainers",
 
   //Buy-Sell screen
   "orderBook": "Order Book",

@@ -14,8 +14,8 @@ import 'package:flutter_inappwebview/flutter_inappwebview.dart';
 import 'package:get/get.dart';
 
 class BuySellPage extends StatelessWidget {
-  const BuySellPage({super.key, required this.crypto});
-  final Crypto crypto;
+  const BuySellPage({super.key, this.crypto});
+  final Crypto? crypto;
 
   @override
   Widget build(BuildContext context) {

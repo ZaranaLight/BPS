@@ -1,5 +1,8 @@
+import 'package:bps_mobile/common/extansions.dart';
 import 'package:bps_mobile/common/loader.dart';
+import 'package:bps_mobile/common/methods.dart';
 import 'package:bps_mobile/common/styles.dart';
+import 'package:bps_mobile/common/widget/image_widgets.dart';
 import 'package:bps_mobile/common/widget/sizer.dart';
 import 'package:bps_mobile/screens/dashboard/profile/profile_controller.dart';
 import 'package:bps_mobile/screens/dashboard/profile/widget/common_divider.dart';
@@ -65,16 +68,23 @@ class ProfileScreen extends StatelessWidget {
                               horizontal: 16.ww, vertical: 24.hh),
                           child: Row(
                             children: [
-                              Image.asset(
-                                AssetRes.tempImg02,
+                              CachedImage(
+                                userData?.profileImage,
                                 height: 48.ww,
+                                width: 48.ww,
+                                boarderRadius: 500,
                                 fit: BoxFit.cover,
+                                errorWidget: Image.asset(
+                                  AssetRes.userProfile,
+                                  height: 48.ww,
+                                  width: 48.ww,
+                                ),
                               ),
                               SizedBox(
                                 width: 24.ww,
                               ),
                               Text(
-                                "User",
+                                userData?.toFullName ?? "User",
                                 style: styleW400S20,
                               ),
                             ],

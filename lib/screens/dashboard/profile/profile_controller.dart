@@ -69,8 +69,9 @@ class ProfileController extends GetxController {
     debugPrint("Completed with result: $result");
   }
 
-  void onProfileTap() {
-    Get.to(() => const ProfileDetailScreen());
+  Future<void> onProfileTap() async {
+    await Get.to(() => const ProfileDetailScreen());
+    update(["profile"]);
   }
 
   Future<void> onDeleteAccTap() async {

@@ -38,6 +38,63 @@ class SvgAsset extends StatelessWidget {
   }
 }
 
+class SvgNetwork extends StatelessWidget {
+  final String? url;
+  final double? height;
+  final double? width;
+  final Color? color;
+  final BoxFit? boxFit;
+  final double boarderRadius;
+  final Widget? errorWidget;
+
+  const SvgNetwork({
+    super.key,
+    required this.url,
+    this.height,
+    this.width,
+    this.color,
+    this.boxFit,
+    this.errorWidget,
+    this.boarderRadius = 0,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    if (url == null) {
+      return _errorWidget();
+    }
+    return SvgPicture.network(
+      url!,
+      height: height,
+      width: width,
+      fit: boxFit ?? BoxFit.contain,
+      colorFilter: color == null
+          ? null
+          : ColorFilter.mode(
+              color!,
+              BlendMode.srcIn,
+            ),
+      errorBuilder: (con,str,obj){
+        return _errorWidget();
+      },
+    );
+  }
+
+  Widget _errorWidget() {
+    return ClipRRect(
+      borderRadius: BorderRadius.circular(boarderRadius),
+      child: errorWidget ??
+          SizedBox(
+            height: height,
+            width: width,
+            child: const Center(
+              child: Icon(Icons.error),
+            ),
+          ),
+    );
+  }
+}
+
 class ErrorText extends StatelessWidget {
   final String? text;
   final bool topPadding;

@@ -1,6 +1,8 @@
 import 'package:bps_mobile/common/extansions.dart';
+import 'package:bps_mobile/common/methods.dart';
 import 'package:bps_mobile/common/styles.dart';
 import 'package:bps_mobile/common/widget/common_widget.dart';
+import 'package:bps_mobile/common/widget/image_widgets.dart';
 import 'package:bps_mobile/common/widget/sizer.dart';
 import 'package:bps_mobile/screens/dashboard/profile/profile_detail/profile_detail_controller.dart';
 import 'package:bps_mobile/utils/asset_res.dart';
@@ -93,10 +95,17 @@ class ProfilePictureBox extends StatelessWidget {
                                   fit: BoxFit.cover,
                                 );
                               }
-                              return Image.asset(
-                                AssetRes.userProfile,
+                              return CachedImage(
+                                userData?.profileImage,
                                 height: 104.ww,
                                 width: 104.ww,
+                                boarderRadius: 500,
+                                fit: BoxFit.cover,
+                                errorWidget: Image.asset(
+                                  AssetRes.userProfile,
+                                  height: 104.ww,
+                                  width: 104.ww,
+                                ),
                               );
                             },
                           ),
@@ -133,7 +142,9 @@ class ProfilePictureBox extends StatelessWidget {
                         mainAxisSize: MainAxisSize.min,
                         children: [
                           SvgAsset(
-                            imagePath: !controller.isNameEditMode ? AssetRes.addCircleIcon : AssetRes.editIcon2,
+                            imagePath: !controller.isNameEditMode
+                                ? AssetRes.addCircleIcon
+                                : AssetRes.editIcon2,
                             height: 20.ww,
                           ),
 

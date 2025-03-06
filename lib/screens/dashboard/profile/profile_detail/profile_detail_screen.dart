@@ -1,5 +1,6 @@
 import 'package:bps_mobile/common/extansions.dart';
 import 'package:bps_mobile/common/loader.dart';
+import 'package:bps_mobile/common/methods.dart';
 import 'package:bps_mobile/common/styles.dart';
 import 'package:bps_mobile/common/widget/common_app_button.dart';
 import 'package:bps_mobile/common/widget/common_widget.dart';
@@ -20,19 +21,25 @@ class ProfileDetailScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final controller = Get.put(ProfileDetailController());
     return Scaffold(
-      bottomNavigationBar: SafeArea(
-        top: false,
-        child: Padding(
-          padding: EdgeInsets.symmetric(
-            horizontal: Constants.horizontalPadding,
-            vertical: 5.hh,
-          ),
-          child: CommonAppButton(
-            height: 61,
-            title: "continue".tr,
-            onTap: controller.onContinueTap,
-          ),
-        ),
+      bottomNavigationBar: GetBuilder<ProfileDetailController>(
+        id: "loader",
+        builder: (context) {
+          return SafeArea(
+            top: false,
+            child: Padding(
+              padding: EdgeInsets.symmetric(
+                horizontal: Constants.horizontalPadding,
+                vertical: 5.hh,
+              ),
+              child: CommonAppButton(
+                height: 61,
+                title: "continue".tr,
+                enabled: controller.isContinueBtnEnable,
+                onTap: controller.onContinueTap,
+              ),
+            ),
+          );
+        },
       ),
       body: GetBuilder<ProfileDetailController>(
         id: "loader",
@@ -51,7 +58,7 @@ class ProfileDetailScreen extends StatelessWidget {
                       detailCell(
                         title: "email".tr,
                         image: AssetRes.smsIcon,
-                        value: "demo@mail.com",
+                        value: userData?.email ?? "",
                       ),
 
                       /// Divider
@@ -60,7 +67,7 @@ class ProfileDetailScreen extends StatelessWidget {
                       detailCell(
                         title: "phone_number".tr,
                         image: AssetRes.callIcon,
-                        value: "+1-8989898989",
+                        value: userData?.phoneNoWithCC,
                       ),
                     ],
                   ),

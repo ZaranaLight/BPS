@@ -13,12 +13,23 @@ class ApiService {
   static Future<http.Response?> getApi({
     required String url,
     Map<String, String>? header,
+    Map<String, dynamic>? queryParams,
   }) async {
     try {
       header = header ?? appHeader();
+
+      queryParams ??= {};
+      String updatedUrl = url;
+      queryParams.removeWhere(
+              (key, value) => value == null || value.toString().isEmpty);
+      queryParams = queryParams.map((key,value) => MapEntry(key, value.toString()));
+      if (queryParams.isNotEmpty) {
+        updatedUrl = "$url?${Uri(queryParameters: queryParams).query}";
+      }
+
       debugPrint("Url = $url");
       debugPrint("Header = $header");
-      final response = await http.get(Uri.parse(url), headers: header);
+      final response = await http.get(Uri.parse(updatedUrl), headers: header);
       bool isExpired = await isTokenExpire(response);
       if (!isExpired) {
         return response;
@@ -92,11 +103,15 @@ class ApiService {
   static Future<http.Response?> uploadFileWithDataApi({
     required String url,
     Map<String, String>? header,
-    Map<String, String>? body,
+    Map<String, String?>? body,
     List<FileDataModel> fileData = const [],
   }) async {
-    header ??= {};
     body ??= {};
+    body.removeWhere((key, value) => value == null || value.toString().isEmpty);
+    final formattedBody =
+        body.map((key, value) => MapEntry(key, value.toString()));
+
+    header ??= {};
     header.addAll(appHeader());
     debugPrint("Url = $url");
     debugPrint("Header = $header");
@@ -104,7 +119,7 @@ class ApiService {
     debugPrint("fileData = $fileData");
     try {
       var request = http.MultipartRequest("PUT", Uri.parse(url));
-      request.fields.addAll(body);
+      request.fields.addAll(formattedBody);
       request.headers.addAll(header);
       for (FileDataModel element in fileData) {
         if (element.filePath == null || element.keyName == null) {

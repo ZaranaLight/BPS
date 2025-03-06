@@ -6,4 +6,5 @@ class PrefKeys {
   static const isKYCVerified = 'isKYCVerified';
   static const kycStatus = 'kycStatus';
   static const isBiometricEnable = 'isBiometricEnable';
+  static const userData = 'user_data';
 }
