@@ -3,8 +3,10 @@ import 'dart:io';
 import 'package:bps_mobile/common/extantion.dart';
 import 'package:bps_mobile/main.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_image_compress/flutter_image_compress.dart';
 import 'package:intl/intl.dart';
 import 'package:path/path.dart';
+import 'package:path_provider/path_provider.dart';
 
 Locale getLanStrToLocale(String lan) {
   if (lan.isEmpty) {
@@ -59,4 +61,58 @@ String getDayName(DateTime? dateTime) {
 
 String getFileName(File file){
   return basename(file.path);
+}
+
+Future<File?> compressImage(File? file, {double? requestedSize}) async {
+  if (file == null) {
+    return null;
+  }
+  Directory directory = await getTemporaryDirectory();
+  double requiredSize = requestedSize ?? (1024 * 1024 * 5);
+  int fileSize = file.lengthSync();
+  int quality = ((100 * requiredSize) / fileSize).round();
+  var byte = await FlutterImageCompress.compressWithList(
+    file.absolute.readAsBytesSync(),
+    quality: quality > 100 ? 95 : quality,
+    rotate: 0,
+  );
+
+  debugPrint(file.lengthSync().toString());
+
+  File result =
+  File("${directory.path}/${DateTime.now().microsecondsSinceEpoch}.jpg");
+
+  if (result.existsSync()) {
+    await result.delete();
+  }
+  result.writeAsBytesSync(byte);
+  debugPrint(result.lengthSync().toString());
+
+  final size = result.lengthSync();
+  debugPrint(size.toString());
+
+  return result;
+}
+
+String getUniqueFileName(String filePath) {
+  if (File(filePath).existsSync()) {
+    String fileName = filePath.split("/").last.split('.').first;
+    String ext = filePath.split("/").last.split('.').last;
+
+    List<String> underScoreDivList = fileName.split("_");
+    int counter = int.tryParse(
+        underScoreDivList.last.replaceAll("(", "").replaceAll(")", "")) ??
+        0;
+    List<String> folderList = filePath.split("/");
+    folderList.removeLast();
+
+    if (counter > 0) {
+      underScoreDivList.removeLast();
+    }
+    String newFileName = "${underScoreDivList.join("_")}_(${counter + 1})";
+
+    return getUniqueFileName('${folderList.join("/")}/$newFileName.$ext');
+  } else {
+    return filePath;
+  }
 }

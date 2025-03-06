@@ -68,7 +68,7 @@ class OtpVerificationScreen extends StatelessWidget {
                     Text(
                       "code_has_been_sent".tr,
                       style: styleW400S14.copyWith(
-                        color: ColorRes.black2.withOpacity(0.70),
+                        color: ColorRes.black2.withValues(alpha:0.70),
                       ),
                     ),
 
@@ -214,7 +214,7 @@ class OtpVerificationScreen extends StatelessWidget {
                         text: TextSpan(
                           text: "resend_code_in".tr,
                           style: styleW400S13.copyWith(
-                            color: ColorRes.black2.withOpacity(0.50),
+                            color: ColorRes.black2.withValues(alpha:0.50),
                           ),
                           children: [
                             TextSpan(

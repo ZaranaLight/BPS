@@ -130,7 +130,7 @@ class RegisterScreen extends StatelessWidget {
                           TextSpan(
                               text: " (Optional)",
                               style: styleW500S14.copyWith(
-                                  color: ColorRes.black2.withOpacity(0.50)),
+                                  color: ColorRes.black2.withValues(alpha:0.50)),
                               recognizer: TapGestureRecognizer()..onTap = () {})
                         ])),
 
@@ -166,7 +166,7 @@ class RegisterScreen extends StatelessWidget {
                     text: TextSpan(
                       text: "already_have_an_account".tr,
                       style: styleW400S14.copyWith(
-                        color: ColorRes.black2.withOpacity(0.50),
+                        color: ColorRes.black2.withValues(alpha:0.50),
                       ),
                       children: [
                         TextSpan(

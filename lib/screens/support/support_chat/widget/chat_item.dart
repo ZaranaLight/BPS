@@ -124,7 +124,7 @@ class ChatItem extends StatelessWidget {
       ),
       decoration: BoxDecoration(
         color: isMyMsg
-            ? ColorRes.buttonColor.withOpacity(0.22)
+            ? ColorRes.buttonColor.withValues(alpha:0.22)
             : ColorRes.lightGrey,
         borderRadius: BorderRadius.circular(8),
       ),

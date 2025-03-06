@@ -24,7 +24,7 @@ class CommonSelectCardView extends StatelessWidget {
             borderRadius: BorderRadius.circular(8),
             boxShadow: [
               BoxShadow(
-                  color: ColorRes.green4.withOpacity(0.08),
+                  color: ColorRes.green4.withValues(alpha:0.08),
                   offset: const Offset(0, 20),
                   blurRadius: 90)
             ]),

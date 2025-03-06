@@ -229,7 +229,7 @@ class BuySellPage extends StatelessWidget {
                           Container(
                             height: 48.hh,
                             decoration: BoxDecoration(
-                              color: ColorRes.buttonColor.withOpacity(0.23),
+                              color: ColorRes.buttonColor.withValues(alpha:0.23),
                               borderRadius: BorderRadius.circular(10),
                               boxShadow: const [
                                 BoxShadow(
@@ -307,7 +307,7 @@ class BuySellPage extends StatelessWidget {
                                       color: controller.selectedTab ==
                                               TabEnum.values[index]
                                           ? ColorRes.buttonColor
-                                              .withOpacity(.23)
+                                              .withValues(alpha:.23)
                                           : Colors.white,
                                       child: Center(
                                         child: Text(
@@ -750,11 +750,11 @@ class TradeTile extends StatelessWidget {
         gradient: LinearGradient(
           colors: [
             isItGreen
-                ? ColorRes.green2.withOpacity(.20)
-                : ColorRes.red3.withOpacity(.20),
+                ? ColorRes.green2.withValues(alpha:.20)
+                : ColorRes.red3.withValues(alpha:.20),
             isItGreen
-                ? ColorRes.green2.withOpacity(.20)
-                : ColorRes.red3.withOpacity(.20),
+                ? ColorRes.green2.withValues(alpha:.20)
+                : ColorRes.red3.withValues(alpha:.20),
             Colors.transparent,
             Colors.transparent,
           ],

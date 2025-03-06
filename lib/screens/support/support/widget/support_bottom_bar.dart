@@ -20,12 +20,12 @@ class SupportBottomBar extends StatelessWidget {
           top: Radius.circular(25),
         ),
         border: Border.all(
-          color: ColorRes.white.withOpacity(0.14),
+          color: ColorRes.white.withValues(alpha:0.14),
         ),
         boxShadow: [
           BoxShadow(
               offset: const Offset(0, -9),
-              color: ColorRes.black.withOpacity(0.14),
+              color: ColorRes.black.withValues(alpha:0.14),
               blurRadius: 47.1),
         ],
       ),
@@ -58,7 +58,7 @@ class SupportBottomBar extends StatelessWidget {
                   Text(
                     "we_are_ready_to_answer_you".tr,
                     style: styleW400S13.copyWith(
-                      color: ColorRes.black2.withOpacity(0.75),
+                      color: ColorRes.black2.withValues(alpha:0.75),
                     ),
                   ),
                 ],

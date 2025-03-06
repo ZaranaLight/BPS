@@ -46,6 +46,11 @@ class AssetRes {
   static const shareIcon = "${icons}share.svg";
   static const confirmIcon = "${icons}confirm_icon.svg";
   static const scanIcon = "${icons}scan.svg";
+  static const cameraIcon = "${icons}camera_icon.svg";
+  static const addCircleIcon = "${icons}add_circle_icon.svg";
+  static const smsIcon = "${icons}sms_icon.svg";
+  static const callIcon = "${icons}call_icon.svg";
+  static const editIcon2 = "${icons}edit_icon_2.svg";
 
   ///__________________________________ images __________________________________///
   static const appLoader = "${images}loader_lottie_img.json";
@@ -66,6 +71,11 @@ class AssetRes {
   static const crossHair = "${images}cross_hair.svg";
   static const referEarnImg = "${images}refer_earn_img.png";
   static const biometricImg = "${images}biometric_img.png";
+  static const userProfile = "${images}user_profile.png";
+  static const galleryImage = "${images}gallery_image.png";
+  static const galleryVideo = "${images}gallery_video.png";
+  static const cameraImage = "${images}camera_image.png";
+  static const videoImage = "${images}video_image.png";
 
   ///__________________________________ video __________________________________///
   static const splashVideo = "${video}splash_video.mp4";

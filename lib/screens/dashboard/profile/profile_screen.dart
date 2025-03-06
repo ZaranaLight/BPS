@@ -3,6 +3,7 @@ import 'package:bps_mobile/common/styles.dart';
 import 'package:bps_mobile/common/widget/sizer.dart';
 import 'package:bps_mobile/screens/auth/login/login_screen.dart';
 import 'package:bps_mobile/screens/dashboard/profile/profile_controller.dart';
+import 'package:bps_mobile/screens/dashboard/profile/profile_detail/profile_detail_screen.dart';
 import 'package:bps_mobile/screens/dashboard/profile/widget/common_divider.dart';
 import 'package:bps_mobile/screens/dashboard/profile/widget/content_row.dart';
 import 'package:bps_mobile/screens/dashboard/profile/widget/decorated_card.dart';
@@ -59,24 +60,28 @@ class ProfileScreen extends StatelessWidget {
 
                     /// profile nane & photo
                     ProfileDecoratedCard(
-                      child: Padding(
-                        padding:
-                        EdgeInsets.symmetric(horizontal: 16.ww, vertical: 24.hh),
-                        child: Row(
-                          children: [
-                            Image.asset(
-                              AssetRes.tempImg02,
-                              height: 48.ww,
-                              fit: BoxFit.cover,
-                            ),
-                            SizedBox(
-                              width: 24.ww,
-                            ),
-                            Text(
-                              "John Wick",
-                              style: styleW400S20,
-                            ),
-                          ],
+                      child: InkWell(
+                        onTap: profileController.onProfileTap,
+                        borderRadius: BorderRadius.circular(16),
+                        child: Padding(
+                          padding:
+                          EdgeInsets.symmetric(horizontal: 16.ww, vertical: 24.hh),
+                          child: Row(
+                            children: [
+                              Image.asset(
+                                AssetRes.tempImg02,
+                                height: 48.ww,
+                                fit: BoxFit.cover,
+                              ),
+                              SizedBox(
+                                width: 24.ww,
+                              ),
+                              Text(
+                                "User",
+                                style: styleW400S20,
+                              ),
+                            ],
+                          ),
                         ),
                       ),
                     ),

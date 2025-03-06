@@ -1,9 +1,12 @@
+import 'dart:io';
+
 import 'package:bps_mobile/common/styles.dart';
 import 'package:bps_mobile/common/widget/common_widget.dart';
 import 'package:bps_mobile/common/widget/sizer.dart';
 import 'package:bps_mobile/utils/asset_res.dart';
 import 'package:bps_mobile/utils/color_res.dart';
 import 'package:bps_mobile/utils/constants.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:oktoast/oktoast.dart';
 
@@ -22,7 +25,7 @@ void showCustomToast(String msg, {bool? error}) {
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(20),
             boxShadow: [
-              BoxShadow(color: ColorRes.white.withOpacity(0.3), blurRadius: 30),
+              BoxShadow(color: ColorRes.white.withValues(alpha: 0.3), blurRadius: 30),
             ],
           ),
           child: Container(
@@ -36,7 +39,7 @@ void showCustomToast(String msg, {bool? error}) {
             ),
             child: Container(
               decoration: BoxDecoration(
-                color: toastColor.withOpacity(0.1),
+                color: toastColor.withValues(alpha: 0.1),
                 borderRadius: BorderRadius.circular(12),
               ),
               child: SizedBox(
@@ -116,4 +119,37 @@ void showCustomToast(String msg, {bool? error}) {
     handleTouch: true,
     dismissOtherToast: true,
   );
+}
+
+void showErrorMsg(String msg, {BuildContext? context}) {
+  showCustomToast(msg, error: true);
+  debugPrint("Error: $msg");
+}
+
+Future<void> showCatchToast(
+    String msg, dynamic exception, StackTrace? stack) async {
+  bool isInternetOn = false;
+  try {
+    final result = await InternetAddress.lookup('example.com');
+    if (result.isNotEmpty && result[0].rawAddress.isNotEmpty) {
+      isInternetOn = true;
+      debugPrint('connected');
+    }
+  } on SocketException catch (_) {
+    debugPrint('not connected');
+  }
+  String content = "";
+  if (!isInternetOn) {
+    content = "Check you Internet connection !";
+  } else if (kDebugMode) {
+    content = msg;
+  } else {
+    content = "Something went wrong !";
+  }
+  showCustomToast(content, error: true);
+  debugPrint("Error: $msg");
+}
+
+void showSuccessToast(String msg) {
+  showCustomToast(msg);
 }

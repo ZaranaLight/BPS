@@ -56,7 +56,7 @@ class LoginScreen extends StatelessWidget {
                           ? "verify_to_your_account".tr
                           : "login_to_your_account".tr,
                       style: styleW400S14.copyWith(
-                        color: ColorRes.black2.withOpacity(0.7),
+                        color: ColorRes.black2.withValues(alpha:0.7),
                       ),
                     ),
 
@@ -148,8 +148,8 @@ class LoginScreen extends StatelessWidget {
                                       decoration: BoxDecoration(
                                         gradient: LinearGradient(
                                           colors: [
-                                            ColorRes.black2.withOpacity(0),
-                                            ColorRes.black2.withOpacity(0.5),
+                                            ColorRes.black2.withValues(alpha:0),
+                                            ColorRes.black2.withValues(alpha:0.5),
                                           ],
                                           begin: Alignment.centerLeft,
                                           end: Alignment.centerRight,
@@ -168,8 +168,8 @@ class LoginScreen extends StatelessWidget {
                                       decoration: BoxDecoration(
                                         gradient: LinearGradient(
                                           colors: [
-                                            ColorRes.black2.withOpacity(0.5),
-                                            ColorRes.black2.withOpacity(0),
+                                            ColorRes.black2.withValues(alpha:0.5),
+                                            ColorRes.black2.withValues(alpha:0),
                                           ],
                                           begin: Alignment.centerLeft,
                                           end: Alignment.centerRight,
@@ -244,7 +244,7 @@ class LoginScreen extends StatelessWidget {
                                           text: "do_not_have_an_account".tr,
                                           style: styleW400S14.copyWith(
                                             color: ColorRes.black2
-                                                .withOpacity(0.50),
+                                                .withValues(alpha:0.50),
                                           ),
                                           children: [
                                             TextSpan(
@@ -291,7 +291,7 @@ class LoginScreen extends StatelessWidget {
                           text: TextSpan(
                             text: "do_not_have_an_account".tr,
                             style: styleW400S14.copyWith(
-                              color: ColorRes.black2.withOpacity(0.50),
+                              color: ColorRes.black2.withValues(alpha:0.50),
                             ),
                             children: [
                               TextSpan(
@@ -319,7 +319,7 @@ class LoginScreen extends StatelessWidget {
         padding: EdgeInsets.all(7.26.ww),
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(500),
-          color: ColorRes.blue.withOpacity(0.14),
+          color: ColorRes.blue.withValues(alpha:0.14),
         ),
         child: Row(
           mainAxisSize: MainAxisSize.min,

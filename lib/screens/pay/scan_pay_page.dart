@@ -71,13 +71,13 @@ class ScanPayPage extends StatelessWidget {
                           Text(
                             "${"wallet_balance".tr}: ",
                             style: styleW400S14.copyWith(
-                              color: ColorRes.black2.withOpacity(0.5),
+                              color: ColorRes.black2.withValues(alpha:0.5),
                             ),
                           ),
                           Text(
                             "\$3,458.23",
                             style: styleW500S14.copyWith(
-                              color: ColorRes.black2.withOpacity(0.5),
+                              color: ColorRes.black2.withValues(alpha:0.5),
                             ),
                           ),
                         ],

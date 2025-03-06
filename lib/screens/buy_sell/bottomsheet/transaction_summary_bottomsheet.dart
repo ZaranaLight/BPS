@@ -145,7 +145,7 @@ class TransactionSummaryBottomsheet extends StatelessWidget {
                             Container(
                               padding: const EdgeInsets.all(4),
                               decoration: BoxDecoration(
-                                color: ColorRes.buttonColor.withOpacity(.23),
+                                color: ColorRes.buttonColor.withValues(alpha:.23),
                                 borderRadius: BorderRadius.circular(4),
                               ),
                               child: Text(
@@ -162,7 +162,7 @@ class TransactionSummaryBottomsheet extends StatelessWidget {
                               decoration: BoxDecoration(
                                 color: controller.isBuying
                                     ? ColorRes.lightGreen2
-                                    : ColorRes.red3.withOpacity(.20),
+                                    : ColorRes.red3.withValues(alpha:.20),
                                 borderRadius: BorderRadius.circular(4),
                               ),
                               child: Text(

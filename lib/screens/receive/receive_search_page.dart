@@ -94,7 +94,7 @@ class ReceiveSearchPage extends StatelessWidget {
                       var crypto = controller.cryptoList[index];
                       return ListTile(
                         leading: CircleAvatar(
-                          backgroundColor: Colors.blue.withOpacity(0.25),
+                          backgroundColor: Colors.blue.withValues(alpha:0.25),
                           radius: 12.5,
                           child: Center(child: Text(crypto[0])),
                         ),

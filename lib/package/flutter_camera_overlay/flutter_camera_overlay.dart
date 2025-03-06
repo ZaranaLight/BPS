@@ -86,7 +86,7 @@ class FlutterCameraOverlayState extends State<CameraOverlay> {
 
     controller
         .setFlashMode(widget.flash == true ? FlashMode.auto : FlashMode.off);
-    Color barrierColor = Colors.black.withOpacity(0.5);
+    Color barrierColor = Colors.black.withValues(alpha:0.5);
     return StackedLoader(
       loading: loader,
       child: Stack(

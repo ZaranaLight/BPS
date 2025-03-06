@@ -25,7 +25,7 @@ void openBiometricWarningDialog({
         ),
       ),
     ),
-    barrierColor: ColorRes.black3.withOpacity(0.29),
+    barrierColor: ColorRes.black3.withValues(alpha:0.29),
     barrierDismissible: false,
   );
 }
@@ -117,7 +117,7 @@ class BiometricWarningDialog extends StatelessWidget {
                         child: Text(
                           "cancel".tr,
                           style: styleW400S14.copyWith(
-                            color: ColorRes.black2.withOpacity(0.50),
+                            color: ColorRes.black2.withValues(alpha:0.50),
                             height: 0,
                           ),
                         ),

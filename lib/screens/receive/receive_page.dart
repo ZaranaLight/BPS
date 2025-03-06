@@ -58,7 +58,7 @@ class ReceivePage extends StatelessWidget {
                     child: Container(
                       padding: const EdgeInsets.all(8),
                       decoration: BoxDecoration(
-                        color: ColorRes.blue.withOpacity(.14),
+                        color: ColorRes.blue.withValues(alpha:.14),
                         borderRadius: BorderRadius.circular(32),
                       ),
                       child: Row(

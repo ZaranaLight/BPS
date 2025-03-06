@@ -35,7 +35,7 @@ class CommonAppButton extends StatelessWidget {
       width: width ?? 100.w,
       height: height,
       decoration: BoxDecoration(
-        color: enabled == true ? bgColor : bgColor.withOpacity(0.5),
+        color: enabled == true ? bgColor : bgColor.withValues(alpha:0.5),
         borderRadius: BorderRadius.circular(50),
       ),
       child: Material(

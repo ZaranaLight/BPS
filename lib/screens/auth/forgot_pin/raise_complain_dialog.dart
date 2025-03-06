@@ -71,7 +71,7 @@ class RaiseComplainDialog extends StatelessWidget {
                 textAlign: TextAlign.center,
                 style: styleW400S14.copyWith(
                   fontSize: 15,
-                  color: ColorRes.black2.withOpacity(0.70),
+                  color: ColorRes.black2.withValues(alpha:0.70),
                 ),
               ),
 

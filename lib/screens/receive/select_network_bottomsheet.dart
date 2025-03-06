@@ -86,7 +86,7 @@ class _Tile extends StatelessWidget {
           Text(
             subTitle,
             style: styleW400S13.copyWith(
-              color: ColorRes.black2.withOpacity(.47),
+              color: ColorRes.black2.withValues(alpha:.47),
             ),
           ),
         ],

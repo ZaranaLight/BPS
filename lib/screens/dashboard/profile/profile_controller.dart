@@ -1,4 +1,5 @@
 import 'package:bps_mobile/screens/dashboard/profile/api.dart';
+import 'package:bps_mobile/screens/dashboard/profile/profile_detail/profile_detail_screen.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:get/get.dart';
 import 'package:flutter_idensic_mobile_sdk_plugin/flutter_idensic_mobile_sdk_plugin.dart';
@@ -61,5 +62,9 @@ class ProfileController extends GetxController{
       await ProfileApi.checkKycDoc();
     }
     debugPrint("Completed with result: $result");
+  }
+
+  void onProfileTap(){
+    Get.to(() => const ProfileDetailScreen());
   }
 }

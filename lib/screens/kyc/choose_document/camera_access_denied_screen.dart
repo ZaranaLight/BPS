@@ -57,7 +57,7 @@ class CameraAccessDeniedScreen extends StatelessWidget {
               Text(
                 "we_can_not_verify_you".tr,
                 style: styleW400S14.copyWith(
-                  color: ColorRes.black2.withOpacity(0.70),
+                  color: ColorRes.black2.withValues(alpha:0.70),
                 ),
               ),
 

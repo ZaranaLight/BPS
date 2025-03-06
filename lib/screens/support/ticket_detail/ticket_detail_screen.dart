@@ -85,7 +85,7 @@ class TicketDetailScreen extends StatelessWidget {
             Builder(
               builder: (context) {
                 const Color color =  ColorRes.green2;
-                final Color bgColor = ColorRes.green2.withOpacity(0.10);
+                final Color bgColor = ColorRes.green2.withValues(alpha:0.10);
                 return Container(
                   decoration: BoxDecoration(
                     color: bgColor,

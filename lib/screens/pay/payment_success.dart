@@ -64,7 +64,7 @@ class PaymentSuccess extends StatelessWidget {
                         title: "dismiss".tr,
                         height: 50.hh,
                         padding: EdgeInsets.zero,
-                        bgColor: ColorRes.buttonColor.withOpacity(0.30),
+                        bgColor: ColorRes.buttonColor.withValues(alpha:0.30),
                         style: styleW500S16.copyWith(color: ColorRes.black2),
                         onTap: () {
                           Get.until((route) =>

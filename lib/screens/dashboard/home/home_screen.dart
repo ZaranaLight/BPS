@@ -83,7 +83,7 @@ class HomeScreen extends StatelessWidget {
                           borderRadius: BorderRadius.circular(16),
                           boxShadow: [
                             BoxShadow(
-                                color: ColorRes.black.withOpacity(0.15),
+                                color: ColorRes.black.withValues(alpha:0.15),
                                 offset: const Offset(0, 4),
                                 blurRadius: 35)
                           ],
@@ -103,7 +103,7 @@ class HomeScreen extends StatelessWidget {
                                     decoration: BoxDecoration(
                                       color: isSelected
                                           ? ColorRes.buttonColor
-                                              .withOpacity(0.1)
+                                              .withValues(alpha:0.1)
                                           : Colors.transparent,
                                       borderRadius: BorderRadius.circular(4),
                                     ),
@@ -166,7 +166,7 @@ class HomeScreen extends StatelessWidget {
                                   child: Container(
                                     decoration: BoxDecoration(
                                       borderRadius: BorderRadius.circular(500),
-                                      color: ColorRes.black.withOpacity(0.14),
+                                      color: ColorRes.black.withValues(alpha:0.14),
                                     ),
                                     padding: const EdgeInsets.symmetric(
                                       horizontal: 12,
@@ -337,7 +337,7 @@ class _MarketList extends StatelessWidget {
                       Text(
                         "BTC",
                         style: styleW300S13.copyWith(
-                          color: ColorRes.black2.withOpacity(0.5),
+                          color: ColorRes.black2.withValues(alpha:0.5),
                         ),
                       ),
                       Text(
@@ -359,7 +359,7 @@ class _MarketList extends StatelessWidget {
                   Text(
                     "\$ ${NumberFormat.currency(locale: "en_US", symbol: "").format(123456789.75)}",
                     style: styleW300S13.copyWith(
-                      color: ColorRes.black2.withOpacity(0.5),
+                      color: ColorRes.black2.withValues(alpha:0.5),
                     ),
                   ),
                 ],

@@ -58,7 +58,7 @@ class AllowCameraAccessScreen extends StatelessWidget {
               Text(
                 "you_must_enable_camera_access".tr,
                 style: styleW400S14.copyWith(
-                  color: ColorRes.black2.withOpacity(0.70),
+                  color: ColorRes.black2.withValues(alpha:0.70),
                 ),
               ),
 
@@ -84,7 +84,7 @@ class AllowCameraAccessScreen extends StatelessWidget {
             Text(
               "we_can_not_you_without_your_camera".tr,
               style: styleW400S14.copyWith(
-                color: ColorRes.black2.withOpacity(0.50),
+                color: ColorRes.black2.withValues(alpha:0.50),
               ),
             ),
 

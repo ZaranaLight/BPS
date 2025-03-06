@@ -59,7 +59,7 @@ class UploadDocumentScreen extends StatelessWidget {
                     Text(
                       "make_sure_your_details_are_clear_and_unobstructed".tr,
                       style: styleW400S14.copyWith(
-                        color: ColorRes.black2.withOpacity(0.70),
+                        color: ColorRes.black2.withValues(alpha:0.70),
                       ),
                     ),
 

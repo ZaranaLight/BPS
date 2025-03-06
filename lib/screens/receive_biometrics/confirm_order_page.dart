@@ -56,7 +56,7 @@ class ConfirmOrderPage extends StatelessWidget {
                         Text(
                           "you'll_receive".tr,
                           style: styleW400S14.copyWith(
-                              color: ColorRes.black2.withOpacity(0.5)),
+                              color: ColorRes.black2.withValues(alpha:0.5)),
                         ),
                         Text(
                           "0.02 BTC",
@@ -72,7 +72,7 @@ class ConfirmOrderPage extends StatelessWidget {
                     Container(
                       padding: const EdgeInsets.all(8),
                       decoration: BoxDecoration(
-                          color: ColorRes.green2.withOpacity(0.14),
+                          color: ColorRes.green2.withValues(alpha:0.14),
                           borderRadius: BorderRadius.circular(50)),
                       child: Row(
                         mainAxisSize: MainAxisSize.min,
@@ -135,7 +135,7 @@ class ConfirmOrderPage extends StatelessWidget {
                         Container(
                           padding: const EdgeInsets.all(8),
                           decoration: BoxDecoration(
-                            color: ColorRes.buttonColor.withOpacity(
+                            color: ColorRes.buttonColor.withValues(alpha:
                               0.14,
                             ),
                             borderRadius: BorderRadius.circular(32),
@@ -248,7 +248,7 @@ class ConfirmOrderPage extends StatelessWidget {
                       padding: const EdgeInsets.symmetric(
                           vertical: 8, horizontal: 12),
                       decoration: BoxDecoration(
-                        color: ColorRes.black6.withOpacity(0.14),
+                        color: ColorRes.black6.withValues(alpha:0.14),
                         borderRadius: BorderRadius.circular(7),
                       ),
                       child: Row(

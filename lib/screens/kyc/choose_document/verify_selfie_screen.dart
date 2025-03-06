@@ -65,7 +65,7 @@ class VerifyYourSelfieScreen extends StatelessWidget {
                     Text(
                       "make_sure_entire_face_is_visible".tr,
                       style: styleW400S14.copyWith(
-                        color: ColorRes.black2.withOpacity(0.70),
+                        color: ColorRes.black2.withValues(alpha:0.70),
                       ),
                     ),
 

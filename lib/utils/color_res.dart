@@ -25,6 +25,9 @@ class ColorRes {
   /// 373C40
   static const Color black6 = Color(0xFF373C40);
 
+  /// 272728
+  static const Color black7 = Color(0xFF272728);
+
   /// 03689D
   static const Color blue = Color(0xFF03689D);
 

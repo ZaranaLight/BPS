@@ -29,7 +29,7 @@ class HomeDecoratedCardView extends StatelessWidget {
             borderRadius: BorderRadius.circular(16),
             boxShadow: [
               BoxShadow(
-                  color: ColorRes.black.withOpacity(0.15),
+                  color: ColorRes.black.withValues(alpha:0.15),
                   offset: const Offset(0, 4),
                   blurRadius: 35)
             ],

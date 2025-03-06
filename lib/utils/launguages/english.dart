@@ -264,4 +264,19 @@ Map<String, String> enUs = {
   "receive_biometrics":"Receive funds through biometrics",
   "success_message":"Your transaction was completed successfully.",
   "choose_network":"Choose Network",
+
+  // Profile Page
+  "add_name": "Add Name",
+  "email": "Email",
+  "first_name": "First Name",
+  "enter_your_first_name": "Enter your first name",
+  "first_name_error": "First name is required",
+  "last_name": "Last Name",
+  "enter_your_last_name": "Enter your last name",
+  "last_name_error": "Last name is required",
+  "add": "Add",
+  "crop_photo": "Crop Photo",
+  "straighten": "Straighten",
+  "edit_name": "Edit Name",
+  "save_changes": "Save Changes",
 };

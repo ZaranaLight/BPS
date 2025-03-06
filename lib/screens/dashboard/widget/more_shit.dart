@@ -49,7 +49,7 @@ class MoreShit extends StatelessWidget {
                         boxShadow: [
                           BoxShadow(
                             offset: const Offset(0, -4),
-                            color: ColorRes.black.withOpacity(0.12),
+                            color: ColorRes.black.withValues(alpha:0.12),
                             blurRadius: 10,
                           ),
                         ],

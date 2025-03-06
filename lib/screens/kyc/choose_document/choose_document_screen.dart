@@ -60,7 +60,7 @@ class ChooseDocumentScreen extends StatelessWidget {
                   Text(
                     "choose_your_document".tr,
                     style: styleW400S14.copyWith(
-                      color: ColorRes.black2.withOpacity(0.70),
+                      color: ColorRes.black2.withValues(alpha:0.70),
                     ),
                   ),
 

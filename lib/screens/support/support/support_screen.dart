@@ -190,14 +190,14 @@ class SupportScreen extends StatelessWidget {
                                                 ticketList[index].status ==
                                                         "OPEN"
                                                     ? ColorRes.red2
-                                                        .withOpacity(0.15)
+                                                        .withValues(alpha:0.15)
                                                     : ticketList[index]
                                                                 .status ==
                                                             "CLOSED"
                                                         ? ColorRes.green2
-                                                            .withOpacity(0.10)
+                                                            .withValues(alpha:0.10)
                                                         : ColorRes.orange
-                                                            .withOpacity(0.15);
+                                                            .withValues(alpha:0.15);
 
                                             return Container(
                                               decoration: BoxDecoration(
