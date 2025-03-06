@@ -1,14 +1,11 @@
 import 'package:bps_mobile/common/loader.dart';
 import 'package:bps_mobile/common/styles.dart';
 import 'package:bps_mobile/common/widget/sizer.dart';
-import 'package:bps_mobile/screens/auth/login/login_screen.dart';
 import 'package:bps_mobile/screens/dashboard/profile/profile_controller.dart';
-import 'package:bps_mobile/screens/dashboard/profile/profile_detail/profile_detail_screen.dart';
 import 'package:bps_mobile/screens/dashboard/profile/widget/common_divider.dart';
 import 'package:bps_mobile/screens/dashboard/profile/widget/content_row.dart';
 import 'package:bps_mobile/screens/dashboard/profile/widget/decorated_card.dart';
 import 'package:bps_mobile/screens/support/support/support_screen.dart';
-import 'package:bps_mobile/service/pref_service.dart';
 import 'package:bps_mobile/utils/asset_res.dart';
 import 'package:bps_mobile/utils/color_res.dart';
 import 'package:flutter/material.dart';
@@ -22,13 +19,12 @@ class ProfileScreen extends StatelessWidget {
     Get.put(ProfileController());
     return GetBuilder<ProfileController>(
       id: "profile",
-      builder: (profileController){
+      builder: (profileController) {
         return Scaffold(
           backgroundColor: ColorRes.white,
           body: StackedLoader(
             loading: profileController.loader,
             child: SafeArea(
-              bottom: false,
               child: SingleChildScrollView(
                 padding: EdgeInsets.symmetric(horizontal: 16.ww),
                 child: Column(
@@ -50,7 +46,8 @@ class ProfileScreen extends StatelessWidget {
                           },
                           child: Text(
                             "back".tr,
-                            style: styleW500S14.copyWith(color: ColorRes.grey11),
+                            style:
+                                styleW500S14.copyWith(color: ColorRes.grey11),
                           ),
                         ),
                       ],
@@ -64,8 +61,8 @@ class ProfileScreen extends StatelessWidget {
                         onTap: profileController.onProfileTap,
                         borderRadius: BorderRadius.circular(16),
                         child: Padding(
-                          padding:
-                          EdgeInsets.symmetric(horizontal: 16.ww, vertical: 24.hh),
+                          padding: EdgeInsets.symmetric(
+                              horizontal: 16.ww, vertical: 24.hh),
                           child: Row(
                             children: [
                               Image.asset(
@@ -92,7 +89,9 @@ class ProfileScreen extends StatelessWidget {
                     ProfileDecoratedCard(
                       child: Padding(
                         padding: EdgeInsets.symmetric(
-                            horizontal: 12.5.ww, vertical: 24.hh),
+                          horizontal: 12.5.ww,
+                          vertical: 14.hh,
+                        ),
                         child: Column(
                           children: [
                             ContentRow(
@@ -106,26 +105,32 @@ class ProfileScreen extends StatelessWidget {
                             ),
                             const CommonDivider(),
                             ContentRow(
-                              title: "KYC",
+                              title: "kyc_cap".tr,
                               onTap: profileController.kycOnTap,
                             ),
                             const CommonDivider(),
                             ContentRow(
-                              title: "About us",
+                              title: "about_us".tr,
                               onTap: () {},
                             ),
                             const CommonDivider(),
                             ContentRow(
-                              title: "Terms & conditions",
+                              title: "terms_n_conditions".tr,
                               onTap: () {},
                             ),
                             const CommonDivider(),
                             ContentRow(
-                              title: "Help & support",
+                              title: "help_n_support".tr,
                               onTap: () {
                                 // Get.back();
                                 Get.off(() => const SupportScreen());
                               },
+                            ),
+                            const CommonDivider(),
+                            ContentRow(
+                              title: "delete_account".tr,
+                              isRedTheme: true,
+                              onTap: profileController.onDeleteAccTap,
                             ),
                           ],
                         ),
@@ -133,17 +138,17 @@ class ProfileScreen extends StatelessWidget {
                     ),
 
                     /// Space
-                    SizedBox(height: 37.22.hh),
+                    SizedBox(height: 18.hh),
 
                     InkWell(
-                      onTap: (){
-                        PrefService.clear();
-                        Get.offAll(() => const LoginScreen());
-                      },
-                      child: Center(
-                        child: Text(
-                          "logout".tr,
-                          style: styleW500S17.copyWith(color: ColorRes.red),
+                      onTap: profileController.logoutUser,
+                      child: Padding(
+                        padding: EdgeInsets.symmetric(vertical: 15.hh),
+                        child: Center(
+                          child: Text(
+                            "logout".tr,
+                            style: styleW500S17.copyWith(color: ColorRes.red),
+                          ),
                         ),
                       ),
                     ),

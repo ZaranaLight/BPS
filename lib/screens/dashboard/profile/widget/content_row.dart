@@ -8,23 +8,42 @@ import 'package:flutter/material.dart';
 class ContentRow extends StatelessWidget {
   final String title;
   final VoidCallback? onTap;
-  const ContentRow({super.key, required this.title, this.onTap});
+  final bool isRedTheme;
+
+  const ContentRow({
+    super.key,
+    required this.title,
+    this.onTap,
+    this.isRedTheme = false,
+  });
 
   @override
   Widget build(BuildContext context) {
-    return Padding(
-      padding: EdgeInsets.symmetric(horizontal: 19.33.ww,vertical: 22.hh),
+    return Material(
+      color: Colors.transparent,
       child: InkWell(
         onTap: onTap,
-        child: Row(
-          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-          children: [
-            Text(title,style: styleW400S16.copyWith(color: ColorRes.black2),),
-            SvgAsset(
-              imagePath: AssetRes.arrowRight3,
-              width: 19.33.ww,
-            ),
-          ],
+        child: Padding(
+          padding: EdgeInsets.symmetric(
+            horizontal: 19.33.ww,
+            vertical: 22.hh,
+          ),
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              Text(
+                title,
+                style: styleW400S16.copyWith(
+                  color: isRedTheme ? ColorRes.red : ColorRes.black2,
+                ),
+              ),
+              SvgAsset(
+                imagePath: AssetRes.arrowRight3,
+                width: 19.33.ww,
+                color: isRedTheme ? ColorRes.red : null,
+              ),
+            ],
+          ),
         ),
       ),
     );

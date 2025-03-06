@@ -185,6 +185,15 @@ Map<String, String> enUs = {
   // profile
   "profile": "Profile",
   "logout": "Logout",
+  "kyc_cap": "KYC",
+  "about_us": "About us",
+  "terms_n_conditions": "Terms & conditions",
+  "delete_account": "Delete Account",
+  "delete_account_alert_text": "Are you sure, you want to delete your account?",
+  "remove": "Remove",
+  "yes_remove": "Yes, Remove",
+  "yes_delete": "Yes, Delete",
+  "no": "No",
 
   // Bottom-bar
   "home": "Home",

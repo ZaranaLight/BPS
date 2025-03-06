@@ -94,6 +94,9 @@ class ColorRes {
   /// B9B9B9
   static const Color grey18 = Color(0xFFB9B9B9);
 
+  /// AEAEAE
+  static const Color grey19 = Color(0xFFAEAEAE);
+
   /// F1F3FA
   static const Color lightGrey = Color(0xFFF1F3FA);
 
@@ -135,6 +138,9 @@ class ColorRes {
 
   /// F6465D
   static const Color red3 = Color(0xFFF6465D);
+
+  /// D7504D
+  static const Color red4 = Color(0xFFD7504D);
 
   /// 5C2E3F
   static const Color darkRed = Color(0xFF5C2E3F);

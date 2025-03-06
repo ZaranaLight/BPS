@@ -134,6 +134,13 @@ TextStyle styleW500S22 = const TextStyle(
   fontWeight: FontWeight.w500,
 );
 
+TextStyle styleW500S25 = const TextStyle(
+  color: ColorRes.black,
+  fontSize: 25,
+  fontFamily: AssetRes.outfit,
+  fontWeight: FontWeight.w500,
+);
+
 TextStyle styleW500S32 = const TextStyle(
   color: ColorRes.black,
   fontSize: 32,
