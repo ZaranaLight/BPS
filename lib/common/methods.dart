@@ -6,6 +6,7 @@ import 'package:bps_mobile/main.dart';
 import 'package:bps_mobile/screens/auth/model/login_with_pin_model.dart';
 import 'package:bps_mobile/service/pref_service.dart';
 import 'package:bps_mobile/utils/pref_keys.dart';
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_image_compress/flutter_image_compress.dart';
 import 'package:intl/intl.dart';
@@ -131,4 +132,14 @@ UserModel? get userData {
     debugPrint(e.toString());
   }
   return null;
+}
+
+Future<bool> deleteImageFromCache(String? url) async {
+  try {
+    if(url == null) return false;
+    return await CachedNetworkImage.evictFromCache(url);
+  } catch (e) {
+    debugPrint(e.toString());
+  }
+  return false;
 }

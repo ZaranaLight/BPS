@@ -46,33 +46,35 @@ class ProfileDetailScreen extends StatelessWidget {
         builder: (controller) {
           return StackedLoader(
             loading: controller.loader,
-            child: Column(
-              children: [
-                const ProfilePictureBox(),
-                Padding(
-                  padding: EdgeInsets.symmetric(
-                    horizontal: Constants.horizontalPadding,
-                  ),
-                  child: Column(
-                    children: [
-                      detailCell(
-                        title: "email".tr,
-                        image: AssetRes.smsIcon,
-                        value: userData?.email ?? "",
-                      ),
+            child: SingleChildScrollView(
+              child: Column(
+                children: [
+                  const ProfilePictureBox(),
+                  Padding(
+                    padding: EdgeInsets.symmetric(
+                      horizontal: Constants.horizontalPadding,
+                    ),
+                    child: Column(
+                      children: [
+                        detailCell(
+                          title: "email".tr,
+                          image: AssetRes.smsIcon,
+                          value: userData?.email ?? "",
+                        ),
 
-                      /// Divider
-                      const CommonDivider(),
+                        /// Divider
+                        const CommonDivider(),
 
-                      detailCell(
-                        title: "phone_number".tr,
-                        image: AssetRes.callIcon,
-                        value: userData?.phoneNoWithCC,
-                      ),
-                    ],
+                        detailCell(
+                          title: "phone_number".tr,
+                          image: AssetRes.callIcon,
+                          value: userData?.phoneNoWithCC,
+                        ),
+                      ],
+                    ),
                   ),
-                ),
-              ],
+                ],
+              ),
             ),
           );
         },

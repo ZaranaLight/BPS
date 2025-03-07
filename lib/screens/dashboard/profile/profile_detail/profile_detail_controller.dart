@@ -102,6 +102,7 @@ class ProfileDetailController extends GetxController {
         profileImage: model.profileImage,
       );
       await PrefService.set(PrefKeys.userData, jsonEncode(userModel?.toJson()));
+      await deleteImageFromCache(userModel?.profileImage);
 
       Get.back(result: true);
     }

@@ -1,6 +1,7 @@
 import 'dart:convert';
 
 import 'package:bps_mobile/common/extantion.dart';
+import 'package:bps_mobile/common/methods.dart';
 import 'package:bps_mobile/common/widget/common_toast.dart';
 import 'package:bps_mobile/screens/auth/model/login_with_pin_model.dart';
 import 'package:bps_mobile/service/api_service.dart';
@@ -23,6 +24,7 @@ class LoginWithPinApi {
         loginWithPinModel = loginWithPinModelFromJson(response!.body);
         await PrefService.set(
             PrefKeys.userData, jsonEncode(loginWithPinModel.data?.toJson()));
+        await deleteImageFromCache(loginWithPinModel.data?.profileImage);
         await PrefService.set(
             PrefKeys.accessToken, loginWithPinModel.data?.token ?? "");
         await PrefService.set(PrefKeys.isKYCVerified,
