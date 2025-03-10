@@ -291,4 +291,49 @@ Map<String, String> enUs = {
   "straighten": "Straighten",
   "edit_name": "Edit Name",
   "save_changes": "Save Changes",
+
+
+  //add new kids page
+    "full_name": "Full Name",
+    "enter_full_name_of_the_kid": "Enter full name of the kid",
+    "email": "Email",
+    "enter_email_of_the_kid": "Enter email of the kid",
+    "enter_phone_number_of_the_kid": "Enter phone number of the kid",
+    "kid_DOB": "Kid DOB",
+    "enter_your_kid_date_of_birth": "Enter your kid Date of birth",
+    "add_new_kid": "Add new kid",
+    "lock_your_card_temporarily": "Lock your card temporarily",
+    "switch_off_setting_pause_all_transactions": "Switch off your usage setting and pause all outgoing transactions. You can unlock anytime.",
+    "current_balance": "Current balance",
+    "Are_you_sure_you_want_to_add_kid": "Are you sure you want to add kid?",
+
+  //kids Page
+   "email_ID": "Email ID",
+   "spending_limit": "Spending limit",
+   "topUP": "Top-UP",
+   "deduct_funds": "Deduct funds",
+   "deduct": "Deduct",
+   "set_limit": "Set limit",
+   "set_spending_limit": "Set spending limit",
+   "credit": "Credit",
+   "debit": "Debit",
+   "card_holder_name": "Card holder name",
+
+   //kid access page
+      "share_access_to_your_kid": "Share access to your Kid.",
+      "add_kid": "Add Kid",
+      "active": "Active",
+      "pending": "Pending",
+      "all_cards": "All cards",
+      "view": "View",
+      "access_pass": "Access pass",
+
+  //generate smart carpage 
+      "generate_smart_card": "Generate smart card",
+      "generating_card": "Generating card",
+      "are_you_sure_you_want_to_generate_the_smart_card": "Are you sure, you want to generate the smart card?",
+      "your_top-up_of_\$300_has_been_successful": "Your top-up of \$300 has been successful.",
+      "remove": "Remove",
+      "are_you_sure_you_want_to_remove_your_kid": "Are you sure, you want to  remove your kid.",
+
 };

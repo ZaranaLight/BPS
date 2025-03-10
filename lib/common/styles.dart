@@ -217,3 +217,17 @@ TextStyle styleW600S10 = const TextStyle(
   fontFamily: AssetRes.outfit,
   fontWeight: FontWeight.w600,
 );
+
+TextStyle styleW700S30 = const TextStyle(
+  color: ColorRes.black2,
+  fontSize: 30,
+  fontFamily: AssetRes.outfit,
+  fontWeight: FontWeight.w700,
+);
+
+TextStyle styleW600S48 = const TextStyle(
+  color: ColorRes.black2,
+  fontSize: 48,
+  fontFamily: AssetRes.outfit,
+  fontWeight: FontWeight.w600,
+);

@@ -76,6 +76,19 @@ class AssetRes {
   static const galleryVideo = "${images}gallery_video.png";
   static const cameraImage = "${images}camera_image.png";
   static const videoImage = "${images}video_image.png";
+  static const kidsCardImage1 = "${images}kids_card_1.png";
+  static const deductFund = "${images}deduct_fund.svg";
+  static const setLimit = "${images}set_limit.svg";
+  static const topUP = "${images}top_up.svg";
+  static const credit = "${images}credit.svg";
+  static const debit = "${images}debit.svg";
+  static const stackedCard = "${images}stacked_card.png";
+  static const noTransaction = "${images}no_transaction.png";
+  static const bpsLogo = "${images}bps_logo.svg";
+  static const masterCard = "${images}master_card.svg";
+  static const miniCard = "${images}mini_card.svg";
+  static const succesfullTick = "${images}succesfull_tick.svg";
+  static const girlReadingBook = "${images}girl_reading_book.png";
 
   ///__________________________________ video __________________________________///
   static const splashVideo = "${video}splash_video.mp4";

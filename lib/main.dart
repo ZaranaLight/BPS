@@ -1,6 +1,6 @@
 import 'package:bps_mobile/common/methods.dart';
-import 'package:bps_mobile/screens/dashboard/dashboard_screen.dart';
-import 'package:bps_mobile/screens/dashboard/home/home_screen.dart';
+import 'package:bps_mobile/screens/kids/access_kid_screen.dart';
+import 'package:bps_mobile/screens/kids/kids_access/kid_access_pass_screen.dart';
 import 'package:bps_mobile/screens/splash/splash_screen.dart';
 import 'package:bps_mobile/service/pref_service.dart';
 import 'package:bps_mobile/utils/app_localization.dart';
@@ -57,8 +57,8 @@ class _MyAppState extends State<MyApp> {
             colorSchemeSeed: ColorRes.buttonColor,
           ),
           fallbackLocale: const Locale('en', 'US'),
-          home: const SplashScreen(),
-          // home: kDebugMode ? const DashboardScreen() : const SplashScreen(),
+          // home: const SplashScreen(),
+          home: kDebugMode ? const AccessKidScreen() : const SplashScreen(),
         ),
       ),
     );

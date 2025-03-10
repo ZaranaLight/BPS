@@ -1,16 +1,12 @@
 PODS:
   - app_settings (5.1.1):
     - Flutter
-  - AuthadaAuthenticationLibrary (1.3.4)
   - camera_avfoundation (0.0.1):
     - Flutter
   - Flutter (1.0.0)
   - flutter_idensic_mobile_sdk_plugin (1.34.3):
     - Flutter
     - IdensicMobileSDK (= 1.34.1)
-    - IdensicMobileSDK/EID (= 1.34.1)
-    - IdensicMobileSDK/MRTDReader (= 1.34.1)
-    - IdensicMobileSDK/VideoIdent (= 1.34.1)
   - flutter_image_compress_common (1.0.0):
     - Flutter
     - Mantle
@@ -51,19 +47,6 @@ PODS:
   - IdensicMobileSDK/Core (1.34.1)
   - IdensicMobileSDK/Default (1.34.1):
     - IdensicMobileSDK/Core
-  - IdensicMobileSDK/EID (1.34.1):
-    - AuthadaAuthenticationLibrary (= 1.3.4)
-    - IdensicMobileSDK/Core
-  - IdensicMobileSDK/MRTDReader (1.34.1):
-    - IdensicMobileSDK/MRTDReader-latest
-  - IdensicMobileSDK/MRTDReader-latest (1.34.1):
-    - IdensicMobileSDK/Core
-    - OpenSSL-Universal (>= 3.1.5001)
-  - IdensicMobileSDK/VideoIdent (1.34.1):
-    - IdensicMobileSDK/VideoIdent-latest
-  - IdensicMobileSDK/VideoIdent-latest (1.34.1):
-    - IdensicMobileSDK/Core
-    - TwilioVideo (>= 5.8.2)
   - image_picker_ios (0.0.1):
     - Flutter
   - libwebp (1.5.0):
@@ -109,7 +92,6 @@ PODS:
     - nanopb/encode (= 3.30910.0)
   - nanopb/decode (3.30910.0)
   - nanopb/encode (3.30910.0)
-  - OpenSSL-Universal (3.3.2000)
   - OrderedSet (6.0.3)
   - path_provider_foundation (0.0.1):
     - Flutter
@@ -129,7 +111,6 @@ PODS:
   - sqflite (0.0.3):
     - Flutter
     - FlutterMacOS
-  - TwilioVideo (5.9.0)
   - video_player_avfoundation (0.0.1):
     - Flutter
     - FlutterMacOS
@@ -152,7 +133,6 @@ DEPENDENCIES:
 
 SPEC REPOS:
   https://github.com/SumSubstance/Specs.git:
-    - AuthadaAuthenticationLibrary
     - IdensicMobileSDK
   trunk:
     - GoogleDataTransport
@@ -167,12 +147,10 @@ SPEC REPOS:
     - MLKitCommon
     - MLKitVision
     - nanopb
-    - OpenSSL-Universal
     - OrderedSet
     - PromisesObjC
     - SDWebImage
     - SDWebImageWebPCoder
-    - TwilioVideo
 
 EXTERNAL SOURCES:
   app_settings:
@@ -206,10 +184,9 @@ EXTERNAL SOURCES:
 
 SPEC CHECKSUMS:
   app_settings: 58017cd26b604ae98c3e65acbdd8ba173703cc82
-  AuthadaAuthenticationLibrary: 716df56f6296af3f2220ec9e78459f71fd8ef22e
   camera_avfoundation: dd002b0330f4981e1bbcb46ae9b62829237459a4
   Flutter: e0871f40cf51350855a761d2e70bf5af5b9b5de7
-  flutter_idensic_mobile_sdk_plugin: 1e4d71d9913e06d7c6066ecc0d5259cc8c98bac7
+  flutter_idensic_mobile_sdk_plugin: fc99835b36441407e1f93bd4bcf1dd5dbe8c6807
   flutter_image_compress_common: ec1d45c362c9d30a3f6a0426c297f47c52007e3e
   flutter_inappwebview_ios: 6f63631e2c62a7c350263b13fa5427aedefe81d4
   GoogleDataTransport: aae35b7ea0c09004c3797d53c8c41f66f219d6a7
@@ -228,7 +205,6 @@ SPEC CHECKSUMS:
   MLKitVision: 45e79d68845a2de77e2dd4d7f07947f0ed157b0e
   mobile_scanner: fd0054c52ede661e80bf5a4dea477a2467356bee
   nanopb: fad817b59e0457d11a5dfbde799381cd727c1275
-  OpenSSL-Universal: b60a3702c9fea8b3145549d421fdb018e53ab7b4
   OrderedSet: e539b66b644ff081c73a262d24ad552a69be3a94
   path_provider_foundation: 2b6b4c569c0fb62ec74538f866245ac84301af46
   permission_handler_apple: 9878588469a2b0d0fc1e048d9f43605f92e6cec2
@@ -237,9 +213,8 @@ SPEC CHECKSUMS:
   SDWebImageWebPCoder: e38c0a70396191361d60c092933e22c20d5b1380
   shared_preferences_foundation: fcdcbc04712aee1108ac7fda236f363274528f78
   sqflite: 673a0e54cc04b7d6dba8d24fb8095b31c3a99eec
-  TwilioVideo: 4e8d54f4c5c84f8d9bf6e25fdafa44dece6e849a
   video_player_avfoundation: 7c6c11d8470e1675df7397027218274b6d2360b3
 
-PODFILE CHECKSUM: 6668b36e85df8f1fd03d65236c0f6d129b7dbf65
+PODFILE CHECKSUM: 4305caec6b40dde0ae97be1573c53de1882a07e5
 
 COCOAPODS: 1.16.2
