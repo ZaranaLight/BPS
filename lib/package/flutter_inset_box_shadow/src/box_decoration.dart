@@ -7,23 +7,15 @@ import './box_shadow.dart';
 
 class BoxDecoration extends painting.BoxDecoration {
   const BoxDecoration({
-    Color? color,
+    super.color,
     DecorationImage? image,
-    BoxBorder? border,
-    BorderRadiusGeometry? borderRadius,
-    List<BoxShadow>? boxShadow,
-    Gradient? gradient,
-    BlendMode? backgroundBlendMode,
-    BoxShape shape = BoxShape.rectangle,
-  }) : super(
-          color: color,
-          border: border,
-          borderRadius: borderRadius,
-          boxShadow: boxShadow,
-          gradient: gradient,
-          backgroundBlendMode: backgroundBlendMode,
-          shape: shape,
-        );
+    super.border,
+    super.borderRadius,
+    List<BoxShadow>? super.boxShadow,
+    super.gradient,
+    super.backgroundBlendMode,
+    super.shape,
+  });
 
   /// Creates a copy of this object but with the given fields replaced with the
   /// new values.

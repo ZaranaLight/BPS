@@ -7,19 +7,13 @@ import 'package:flutter/painting.dart' as painting;
 
 class BoxShadow extends painting.BoxShadow {
   const BoxShadow({
-    Color color = const Color(0xFF000000),
-    Offset offset = Offset.zero,
-    double blurRadius = 0.0,
-    double spreadRadius = 0.0,
-    BlurStyle blurStyle = BlurStyle.normal,
+    super.color,
+    super.offset,
+    super.blurRadius,
+    super.spreadRadius,
+    super.blurStyle,
     this.inset = false,
-  }) : super(
-          color: color,
-          offset: offset,
-          blurRadius: blurRadius,
-          spreadRadius: spreadRadius,
-          blurStyle: blurStyle,
-        );
+  });
 
   /// Wether this shadow should be inset or not.
   final bool inset;
@@ -146,8 +140,8 @@ Offset lerpOffsetWithPivot(Offset? a, Offset? b, double t) {
 
 Color lerpColorWithPivot(Color? a, Color? b, double t) {
   if (t < 0.5) {
-    return Color.lerp(a, a?.withOpacity(0), t * 2)!;
+    return Color.lerp(a, a?.withValues(alpha: 0), t * 2)!;
   }
 
-  return Color.lerp(b?.withOpacity(0), b, (t - 0.5) * 2)!;
+  return Color.lerp(b?.withValues(alpha: 0), b, (t - 0.5) * 2)!;
 }

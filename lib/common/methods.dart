@@ -15,8 +15,8 @@ import 'package:path_provider/path_provider.dart';
 
 Locale getLanStrToLocale(String lan) {
   if (lan.isEmpty) {
-    // return const Locale("en", "US");
-    return const Locale("es", "ES");
+    return const Locale("en", "US");
+    // return const Locale("es", "ES");
   }
   String lanCode = lan.split('_').first;
   String countryCode = lan.split('_').last;
