@@ -8,7 +8,9 @@ class KidsController extends GetxController {
 
   bool switchValue = false;
 
-  int amtIndex = 0;
+  int topUpAmtIndex = 0;
+
+  int deductAmtIndex = 0;
 
   int spendingLimit = 0;
 
@@ -16,7 +18,9 @@ class KidsController extends GetxController {
 
   CarouselSliderController carouselController = CarouselSliderController();
 
-  TextEditingController topUpAmt = TextEditingController();
+  TextEditingController topUpAmt = TextEditingController(text: "\$");
+  TextEditingController deductAmt = TextEditingController(text: "\$");
+  TextEditingController setLimit = TextEditingController(text: "\$");
 
   void onPageChanged({required int index}) {
     currentDotIndex = index;
@@ -56,7 +60,7 @@ class KidsController extends GetxController {
     }
   ];
 
-  List amt = [
+  List topUpAmtList = [
     "\$100",
     "\$200",
     "\$300",
@@ -64,14 +68,34 @@ class KidsController extends GetxController {
     "\$500",
   ];
 
-  void amtChange({required int index}) {
-    amtIndex = index;
+  List deductAmtList = [
+    "\$100",
+    "\$200",
+    "\$300",
+    "\$400",
+    "\$500",
+  ];
+
+  void topUpAmtChange({required int index}) {
+    topUpAmtIndex = index;
+    topUpAmt.text = topUpAmtList[index];
+    update(['kids']);
+  }
+
+  void deductAmtChange({required int index}) {
+    deductAmtIndex = index;
+    deductAmt.text = deductAmtList[index];
     update(['kids']);
   }
 
   void setSpendingLimit(int value) {
     spendingLimit = value.toInt();
-    topUpAmt.text = value.toInt().toString();
+    setLimit.text = "\$${value.toInt().toString()}";
+    update(["kids"]);
+  }
+
+  void setLimitWithText(int v) {
+    spendingLimit = v;
     update(["kids"]);
   }
 }

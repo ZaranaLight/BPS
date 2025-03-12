@@ -1,4 +1,3 @@
-import 'package:bps_mobile/common/widget/red_alert_dialog.dart';
 import 'package:get/get.dart';
 import '../../../utils/color_res.dart';
 import 'package:flutter/material.dart';
@@ -8,6 +7,7 @@ import 'package:bps_mobile/utils/asset_res.dart';
 import 'package:bps_mobile/common/extansions.dart';
 import 'package:bps_mobile/common/widget/sizer.dart';
 import 'package:bps_mobile/common/widget/common_widget.dart';
+import 'package:bps_mobile/common/widget/red_alert_dialog.dart';
 import 'package:bps_mobile/screens/kids/kids_screen/kids_controller.dart';
 import 'package:bps_mobile/screens/kids/kids_screen/widgets/carousel_kids.dart';
 import 'package:bps_mobile/screens/kids/kids_screen/widgets/transactions_kids.dart';
@@ -25,7 +25,15 @@ class KidsScreen extends StatelessWidget {
       id: 'kids',
       builder: (controller) {
         return Scaffold(
-          appBar: AppBar(),
+          appBar: AppBar(
+            backgroundColor: ColorRes.white,
+            title: Text("kid_details".tr, style: styleW600S20),
+            centerTitle: false,
+            automaticallyImplyLeading: false,
+            actions: [
+              backButton(),
+            ],
+          ),
           body: SingleChildScrollView(
             primary: true,
             child: Column(
@@ -35,7 +43,7 @@ class KidsScreen extends StatelessWidget {
                 5.hh.spaceVertical,
                 carouselDot(controller: controller),
                 Container(
-                  padding: const EdgeInsets.all(15),
+                  padding: const EdgeInsets.all(12),
                   margin: const EdgeInsets.all(15),
                   decoration: BoxDecoration(
                     color: ColorRes.lightGrey,
@@ -45,23 +53,19 @@ class KidsScreen extends StatelessWidget {
                     children: [
                       Row(
                         children: [
-                          const CircleAvatar(
-                            radius: 16,
-                            backgroundColor: ColorRes.grey14,
-                            child: Icon(
-                              Icons.person,
-                              color: ColorRes.grey10,
-                            ),
-                          ),
-                          20.hh.spaceHorizontal,
+                          const SvgAsset(imagePath: AssetRes.person),
+                          10.hh.spaceHorizontal,
                           Expanded(
                             child: Text(
                               "John Wick",
                               style: styleW600S15.copyWith(
-                                  color: ColorRes.buttonColor),
+                                color: ColorRes.buttonColor,
+                              ),
                             ),
                           ),
                           PopupMenuButton(
+                            color: ColorRes.white,
+                            borderRadius: BorderRadius.circular(9),
                             onSelected: (value) async {
                               if (value == "1") {
                                 await openRedAlertDialog(
@@ -74,19 +78,24 @@ class KidsScreen extends StatelessWidget {
                                 );
                               }
                             },
-                            icon: const Icon(Icons.more_vert),
+                            icon: const Icon(
+                              Icons.more_vert,
+                              color: ColorRes.grey10,
+                            ),
                             itemBuilder: (BuildContext bc) {
                               return [
                                 PopupMenuItem(
                                   value: '1',
                                   child: Row(
                                     children: [
-                                      const Icon(Icons.delete_forever_rounded,
-                                          color: ColorRes.red),
+                                      const SvgAsset(
+                                          imagePath: AssetRes.deleteIcon),
+                                      10.ww.spaceHorizontal,
                                       Text(
                                         "Remove account",
                                         style: styleW500S14.copyWith(
-                                            color: ColorRes.red),
+                                          color: ColorRes.red,
+                                        ),
                                       ),
                                     ],
                                   ),
@@ -102,7 +111,9 @@ class KidsScreen extends StatelessWidget {
                         children: [
                           Text(
                             "phone_number".tr,
-                            style: styleW400S12.copyWith(color: ColorRes.grey9),
+                            style: styleW400S12.copyWith(
+                              color: ColorRes.grey9,
+                            ),
                           ),
                           Text(
                             "1234567890",
@@ -118,7 +129,9 @@ class KidsScreen extends StatelessWidget {
                         children: [
                           Text(
                             "email_ID".tr,
-                            style: styleW400S12.copyWith(color: ColorRes.grey9),
+                            style: styleW400S12.copyWith(
+                              color: ColorRes.grey9,
+                            ),
                           ),
                           Text(
                             "demo@gmail.com",
@@ -144,12 +157,13 @@ class KidsScreen extends StatelessWidget {
                                 Text(
                                   "Total balance",
                                   style: styleW400S13.copyWith(
-                                      color: ColorRes.grey9),
+                                    color: ColorRes.grey9,
+                                  ),
                                 ),
                                 Container(
                                   padding: const EdgeInsets.symmetric(
-                                    horizontal: 7,
-                                    vertical: 2,
+                                    horizontal: 10,
+                                    vertical: 5,
                                   ),
                                   decoration: BoxDecoration(
                                     color: ColorRes.lightBlue3,
@@ -160,11 +174,12 @@ class KidsScreen extends StatelessWidget {
                                       Text(
                                         "USD",
                                         style: styleW600S10.copyWith(
-                                            color: ColorRes.grey9),
+                                          color: ColorRes.grey9,
+                                        ),
                                       ),
                                       const Icon(
                                         Icons.keyboard_arrow_down_outlined,
-                                        size: 14,
+                                        size: 15,
                                       )
                                     ],
                                   ),
@@ -192,8 +207,9 @@ class KidsScreen extends StatelessWidget {
                             ),
                             Text(
                               "spending_limit".tr,
-                              style:
-                                  styleW400S13.copyWith(color: ColorRes.grey9),
+                              style: styleW400S13.copyWith(
+                                color: ColorRes.grey9,
+                              ),
                             ),
                             Text(
                               "\$504,000.00",
@@ -214,7 +230,10 @@ class KidsScreen extends StatelessWidget {
                               name: 'topUP'.tr,
                               svg: AssetRes.topUP,
                               onTap: () async {
-                                await openTopUpBottomSheet(context, controller);
+                                await openTopUpBottomSheet(
+                                  context,
+                                  controller,
+                                );
                               },
                             ),
                             commonButton(
@@ -222,7 +241,9 @@ class KidsScreen extends StatelessWidget {
                               svg: AssetRes.deductFund,
                               onTap: () async {
                                 await openDeductBottomSheet(
-                                    context, controller);
+                                  context,
+                                  controller,
+                                );
                               },
                             ),
                             commonButton(
@@ -230,7 +251,9 @@ class KidsScreen extends StatelessWidget {
                               svg: AssetRes.setLimit,
                               onTap: () async {
                                 await openSetLimitBottomSheet(
-                                    context, controller);
+                                  context,
+                                  controller,
+                                );
                               },
                             ),
                           ],
@@ -256,7 +279,9 @@ class KidsScreen extends StatelessWidget {
     );
   }
 
-  Widget carouselDot({required KidsController controller}) {
+  Widget carouselDot({
+    required KidsController controller,
+  }) {
     return Row(
       mainAxisAlignment: MainAxisAlignment.center,
       children: controller.carouselImages.asMap().entries.map((entry) {
@@ -276,8 +301,33 @@ class KidsScreen extends StatelessWidget {
     );
   }
 
-  Widget commonButton(
-      {required String name, required String svg, required Function()? onTap}) {
+  Widget backButton() {
+    /// Back Button
+    return Material(
+      color: Colors.transparent,
+      child: InkWell(
+        onTap: Get.back,
+        child: Padding(
+          padding: EdgeInsets.symmetric(
+            horizontal: 18.ww,
+            vertical: 13.hh,
+          ),
+          child: Text(
+            "back".tr,
+            style: styleW500S14.copyWith(
+              color: ColorRes.grey3,
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget commonButton({
+    required String name,
+    required String svg,
+    required Function()? onTap,
+  }) {
     return GestureDetector(
       onTap: onTap,
       child: Column(
@@ -289,7 +339,9 @@ class KidsScreen extends StatelessWidget {
           5.hh.spaceVertical,
           Text(
             name,
-            style: styleW500S12.copyWith(color: ColorRes.grey11),
+            style: styleW500S12.copyWith(
+              color: ColorRes.grey11,
+            ),
           ),
         ],
       ),
@@ -300,16 +352,23 @@ class KidsScreen extends StatelessWidget {
     return ListTile(
       title: Text(
         "lock_your_card_temporarily".tr,
-        style: styleW600S15.copyWith(color: ColorRes.buttonColor),
+        style: styleW600S15.copyWith(
+          color: ColorRes.buttonColor,
+        ),
       ),
       subtitle: Text(
         "switch_off_setting_pause_all_transactions".tr,
-        style: styleW400S11.copyWith(color: ColorRes.buttonColor),
+        style: styleW400S11.copyWith(
+          color: ColorRes.buttonColor,
+        ),
       ),
-      trailing: CupertinoSwitch(
-        value: controller.switchValue,
-        onChanged: (bool value) => controller.switchChanged(value: value),
-        activeTrackColor: CupertinoColors.activeGreen,
+      trailing: Transform.scale(
+        scale: 0.8,
+        child: CupertinoSwitch(
+          value: controller.switchValue,
+          onChanged: (bool value) => controller.switchChanged(value: value),
+          activeTrackColor: CupertinoColors.activeGreen,
+        ),
       ),
     );
   }

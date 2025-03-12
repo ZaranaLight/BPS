@@ -28,7 +28,9 @@ class AccessKidScreen extends StatelessWidget {
           child: CommonAppButton(
             title: "add_kid".tr,
             onTap: () {
-              Get.to(() => const AddNewKidScreen());
+              Get.to(
+                () => const AddNewKidScreen(),
+              );
             },
           ),
         ),
@@ -47,7 +49,9 @@ class AccessKidScreen extends StatelessWidget {
               style: styleW400S13,
             ),
             100.hh.spaceVertical,
-            Image.asset(AssetRes.girlReadingBook)
+            Image.asset(
+              AssetRes.girlReadingBook,
+            )
           ],
         ),
       ),

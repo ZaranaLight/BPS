@@ -1,17 +1,16 @@
+import 'package:get/get.dart';
+import 'package:oktoast/oktoast.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter/foundation.dart';
 import 'package:bps_mobile/common/methods.dart';
-import 'package:bps_mobile/screens/kids/access_kid_screen.dart';
-import 'package:bps_mobile/screens/kids/kids_access/kid_access_pass_screen.dart';
-import 'package:bps_mobile/screens/splash/splash_screen.dart';
-import 'package:bps_mobile/service/pref_service.dart';
-import 'package:bps_mobile/utils/app_localization.dart';
 import 'package:bps_mobile/utils/asset_res.dart';
 import 'package:bps_mobile/utils/color_res.dart';
 import 'package:bps_mobile/utils/constants.dart';
 import 'package:bps_mobile/utils/pref_keys.dart';
-import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
-import 'package:get/get.dart';
-import 'package:oktoast/oktoast.dart';
+import 'package:bps_mobile/service/pref_service.dart';
+import 'package:bps_mobile/utils/app_localization.dart';
+import 'package:bps_mobile/screens/splash/splash_screen.dart';
+import 'package:bps_mobile/screens/dashboard/dashboard_screen.dart';
 
 void main() async {
   try {
@@ -58,7 +57,7 @@ class _MyAppState extends State<MyApp> {
           ),
           fallbackLocale: const Locale('en', 'US'),
           // home: const SplashScreen(),
-          home: kDebugMode ? const AccessKidScreen() : const SplashScreen(),
+          home: kDebugMode ? const DashboardScreen() : const SplashScreen(),
         ),
       ),
     );

@@ -51,6 +51,7 @@ class AssetRes {
   static const smsIcon = "${icons}sms_icon.svg";
   static const callIcon = "${icons}call_icon.svg";
   static const editIcon2 = "${icons}edit_icon_2.svg";
+  static const deleteIcon = "${icons}delete_icon.svg";
 
   ///__________________________________ images __________________________________///
   static const appLoader = "${images}loader_lottie_img.json";
@@ -89,6 +90,7 @@ class AssetRes {
   static const miniCard = "${images}mini_card.svg";
   static const succesfullTick = "${images}succesfull_tick.svg";
   static const girlReadingBook = "${images}girl_reading_book.png";
+  static const person = "${images}person.svg";
 
   ///__________________________________ video __________________________________///
   static const splashVideo = "${video}splash_video.mp4";

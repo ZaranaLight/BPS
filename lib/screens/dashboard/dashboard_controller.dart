@@ -1,3 +1,5 @@
+import 'package:bps_mobile/screens/kids/access_kid_screen.dart';
+import 'package:bps_mobile/screens/kids/kids_access/kid_access_pass_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
@@ -56,5 +58,9 @@ class DashboardController extends GetxController {
 
   void onBusinessSelect() {}
 
-  void onKidsSelect() {}
+  void onKidsSelect() {
+    Get.to(
+      () => const AccessKidScreen(),
+    );
+  }
 }

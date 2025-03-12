@@ -1,10 +1,10 @@
-import 'package:bps_mobile/screens/kids/kids_screen/kids_controller.dart';
 import 'package:get/get.dart';
 import 'package:flutter/material.dart';
 import 'package:bps_mobile/common/styles.dart';
 import 'package:bps_mobile/utils/asset_res.dart';
 import 'package:bps_mobile/utils/color_res.dart';
 import 'package:bps_mobile/common/widget/common_widget.dart';
+import 'package:bps_mobile/screens/kids/kids_screen/kids_controller.dart';
 
 class KidsTransactions extends StatelessWidget {
   const KidsTransactions({super.key});
@@ -17,9 +17,12 @@ class KidsTransactions extends StatelessWidget {
         return ListView.builder(
           itemCount: 10,
           shrinkWrap: true,
+          padding: const EdgeInsets.symmetric(horizontal: 15),
           physics: const NeverScrollableScrollPhysics(),
           itemBuilder: (context, index) {
             return ListTile(
+              contentPadding: EdgeInsets.zero,
+              horizontalTitleGap: 0,
               leading: SvgAsset(
                 imagePath: index % 2 == 0 ? AssetRes.credit : AssetRes.debit,
               ),
@@ -29,7 +32,9 @@ class KidsTransactions extends StatelessWidget {
               ),
               subtitle: Text(
                 "11/29/2023, 3:30PM",
-                style: styleW400S11.copyWith(color: ColorRes.grey9),
+                style: styleW400S11.copyWith(
+                  color: ColorRes.grey9,
+                ),
               ),
               trailing: Padding(
                 padding: const EdgeInsets.only(top: 12),
@@ -44,7 +49,7 @@ class KidsTransactions extends StatelessWidget {
                     ),
                     Text(
                       index % 2 == 0 ? "credit".tr : "debit".tr,
-                      style: styleW400S12.copyWith(
+                      style: styleW600S12.copyWith(
                         color: index % 2 == 0 ? ColorRes.green3 : ColorRes.red4,
                       ),
                     ),

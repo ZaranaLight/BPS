@@ -21,6 +21,7 @@ class AddNewKidScreen extends StatelessWidget {
         return Scaffold(
           appBar: AppBar(
             centerTitle: false,
+            automaticallyImplyLeading: false,
             actions: [
               backButton(),
             ],
@@ -42,28 +43,40 @@ class AddNewKidScreen extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text("full_name".tr, style: styleW500S16),
+                Text(
+                  "full_name".tr,
+                  style: styleW500S16,
+                ),
                 8.hh.spaceVertical,
                 AppTextField(
                   controller: addNewKidController.fName,
                   hintText: "enter_full_name_of_the_kid".tr,
                 ),
                 16.hh.spaceVertical,
-                Text("email".tr, style: styleW500S16),
+                Text(
+                  "email".tr,
+                  style: styleW500S16,
+                ),
                 8.hh.spaceVertical,
                 AppTextField(
                   controller: addNewKidController.fName,
                   hintText: "enter_email_of_the_kid".tr,
                 ),
                 16.hh.spaceVertical,
-                Text("phone_number".tr, style: styleW500S16),
+                Text(
+                  "phone_number".tr,
+                  style: styleW500S16,
+                ),
                 8.hh.spaceVertical,
                 AppTextField(
                   controller: addNewKidController.fName,
                   hintText: "enter_phone_number_of_the_kid".tr,
                 ),
                 16.hh.spaceVertical,
-                Text("kid_DOB".tr, style: styleW500S16),
+                Text(
+                  "kid_DOB".tr,
+                  style: styleW500S16,
+                ),
                 8.hh.spaceVertical,
                 AppTextField(
                   controller: addNewKidController.fName,

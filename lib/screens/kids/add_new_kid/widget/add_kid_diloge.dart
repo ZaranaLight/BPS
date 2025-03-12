@@ -1,13 +1,12 @@
 import 'dart:ui';
-
-import 'package:bps_mobile/common/extansions.dart';
-import 'package:bps_mobile/common/styles.dart';
-import 'package:bps_mobile/common/widget/common_app_button.dart';
-import 'package:bps_mobile/common/widget/sizer.dart';
-import 'package:bps_mobile/screens/kids/kids_access/kid_access_pass_screen.dart';
-import 'package:bps_mobile/utils/color_res.dart';
-import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:flutter/material.dart';
+import 'package:bps_mobile/common/styles.dart';
+import 'package:bps_mobile/utils/color_res.dart';
+import 'package:bps_mobile/common/extansions.dart';
+import 'package:bps_mobile/common/widget/sizer.dart';
+import 'package:bps_mobile/common/widget/common_app_button.dart';
+import 'package:bps_mobile/screens/kids/kids_access/kid_access_pass_screen.dart';
 
 class AddKidDialog {
   static Future<void> show() async {
@@ -69,7 +68,10 @@ class AddKidDialog {
                         padding: EdgeInsets.zero,
                         bgColor: ColorRes.buttonColor,
                         onTap: () {
-                          Get.to(() => const KidAccessPassScreen());
+                          Get.back();
+                          Future.delayed(const Duration(milliseconds: 200), () {
+                            Get.to(() => const KidAccessPassScreen());
+                          });
                         },
                       ),
                     ),

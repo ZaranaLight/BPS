@@ -335,5 +335,7 @@ Map<String, String> enUs = {
       "your_top-up_of_\$300_has_been_successful": "Your top-up of \$300 has been successful.",
       "remove": "Remove",
       "are_you_sure_you_want_to_remove_your_kid": "Are you sure, you want to  remove your kid.",
+      "kid_details": "Kid details",
+      "no_transaction": "No transaction",
 
 };

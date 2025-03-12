@@ -15,7 +15,15 @@ class GenerateSmartCardScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(),
+      appBar: AppBar(
+        backgroundColor: ColorRes.white,
+        title: Text("kid_details".tr, style: styleW600S20),
+        centerTitle: false,
+        automaticallyImplyLeading: false,
+        actions: [
+          backButton(),
+        ],
+      ),
       body: SingleChildScrollView(
         primary: true,
         child: Column(
@@ -23,7 +31,7 @@ class GenerateSmartCardScreen extends StatelessWidget {
           children: [
             Container(
               padding: const EdgeInsets.all(15),
-              margin: const EdgeInsets.all(15),
+              margin: const EdgeInsets.only(bottom: 15, left: 15, right: 15),
               decoration: BoxDecoration(
                 color: ColorRes.lightGrey,
                 borderRadius: BorderRadius.circular(8),
@@ -35,12 +43,9 @@ class GenerateSmartCardScreen extends StatelessWidget {
                       const CircleAvatar(
                         radius: 16,
                         backgroundColor: ColorRes.grey14,
-                        child: Icon(
-                          Icons.person,
-                          color: ColorRes.grey10,
-                        ),
+                        child: SvgAsset(imagePath: AssetRes.person),
                       ),
-                      20.hh.spaceHorizontal,
+                      9.hh.spaceHorizontal,
                       Expanded(
                         child: Text(
                           "John Wick",
@@ -115,7 +120,9 @@ class GenerateSmartCardScreen extends StatelessWidget {
                                 ),
                                 Container(
                                   padding: const EdgeInsets.symmetric(
-                                      horizontal: 7, vertical: 2),
+                                    horizontal: 7,
+                                    vertical: 2,
+                                  ),
                                   decoration: BoxDecoration(
                                     color: ColorRes.lightBlue3,
                                     borderRadius: BorderRadius.circular(20),
@@ -173,18 +180,23 @@ class GenerateSmartCardScreen extends StatelessWidget {
                       ClipRRect(
                         borderRadius: BorderRadius.circular(5),
                         child: BackdropFilter(
-                          filter: ImageFilter.blur(sigmaX: 10, sigmaY: 10),
+                          filter: ImageFilter.blur(
+                            sigmaX: 10,
+                            sigmaY: 10,
+                          ),
                           child: Container(
                             width: double.infinity,
                             height: 150,
-                            color: Colors.white.withValues(alpha: 0.2),
+                            color: Colors.white.withValues(
+                              alpha: 0.2,
+                            ),
                           ),
                         ),
                       ),
                       const GenerateSmartCardDialogBox(),
                     ],
                   ),
-                  16.hh.spaceVertical,
+                  12.hh.spaceVertical,
                   Padding(
                     padding: const EdgeInsets.symmetric(horizontal: 20),
                     child: Row(
@@ -212,14 +224,36 @@ class GenerateSmartCardScreen extends StatelessWidget {
               ),
             ),
             Padding(
-              padding: const EdgeInsets.all(15),
+              padding: const EdgeInsets.symmetric(horizontal: 15),
               child: Text(
-                "Transaction".tr,
+                "Transactions".tr,
                 style: styleW500S16,
               ),
             ),
             trans(),
           ],
+        ),
+      ),
+    );
+  }
+
+  Widget backButton() {
+    /// Back Button
+    return Material(
+      color: Colors.transparent,
+      child: InkWell(
+        onTap: Get.back,
+        child: Padding(
+          padding: EdgeInsets.symmetric(
+            horizontal: 18.ww,
+            vertical: 13.hh,
+          ),
+          child: Text(
+            "back".tr,
+            style: styleW500S14.copyWith(
+              color: ColorRes.grey3,
+            ),
+          ),
         ),
       ),
     );
@@ -245,7 +279,7 @@ class GenerateSmartCardScreen extends StatelessWidget {
           Text(
             name,
             style: styleW500S12.copyWith(
-              color: ColorRes.grey11,
+              color: ColorRes.grey18,
             ),
           ),
         ],
@@ -261,7 +295,20 @@ class GenerateSmartCardScreen extends StatelessWidget {
       itemBuilder: (context, index) {
         // if No transaction no found Image
         // Image.asset(AssetRes.noTransaction);
-        return Image.asset(AssetRes.noTransaction);
+        return Column(
+          children: [
+            Image.asset(
+              AssetRes.noTransaction,
+              height: 290,
+            ),
+            Text(
+              "no_transaction".tr,
+              style: styleW500S17.copyWith(
+                color: ColorRes.grey18,
+              ),
+            )
+          ],
+        );
         // ListTile(
         //   leading: SvgPicture.asset(
         //       index % 2 == 0 ? AssetRes.credit : AssetRes.debit),

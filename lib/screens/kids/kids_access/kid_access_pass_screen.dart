@@ -25,7 +25,11 @@ class KidAccessPassScreen extends StatelessWidget {
           appBar: AppBar(
             centerTitle: false,
             backgroundColor: Colors.transparent,
-            title: Text("kid".tr),
+            title: Text(
+              "kid".tr,
+              style: styleW600S24,
+            ),
+            automaticallyImplyLeading: false,
           ),
           bottomNavigationBar: SafeArea(
             top: false,
@@ -35,8 +39,12 @@ class KidAccessPassScreen extends StatelessWidget {
                 title: "add_kid".tr,
                 onTap: () {
                   kidsAccessController.tab
-                      ? Get.to(() => const GenerateSmartCardScreen())
-                      : Get.to(() => const KidsScreen());
+                      ? Get.to(
+                          () => const GenerateSmartCardScreen(),
+                        )
+                      : Get.to(
+                          () => const KidsScreen(),
+                        );
                 },
               ),
             ),
@@ -71,7 +79,9 @@ class KidAccessPassScreen extends StatelessWidget {
                         padding: const EdgeInsets.symmetric(vertical: 12),
                         decoration: BoxDecoration(
                           borderRadius: BorderRadius.circular(25),
-                          border: Border.all(color: ColorRes.buttonColor),
+                          border: Border.all(
+                            color: ColorRes.buttonColor,
+                          ),
                           color: kidsAccessController.tab
                               ? ColorRes.white
                               : ColorRes.buttonColor,
@@ -91,7 +101,9 @@ class KidAccessPassScreen extends StatelessWidget {
                       width: 100,
                       duration: 300.milliseconds,
                       decoration: BoxDecoration(
-                        border: Border.all(color: ColorRes.buttonColor),
+                        border: Border.all(
+                          color: ColorRes.buttonColor,
+                        ),
                         borderRadius: BorderRadius.circular(25),
                         color: kidsAccessController.tab
                             ? ColorRes.buttonColor
@@ -131,30 +143,30 @@ class KidAccessPassScreen extends StatelessWidget {
                   ),
                   child: Column(
                     children: [
-                      ListTile(
-                        contentPadding: EdgeInsets.zero,
-                        leading: const CircleAvatar(
-                          radius: 20,
-                          backgroundColor: ColorRes.grey14,
-                          child: Icon(
-                            Icons.person,
-                            color: ColorRes.grey10,
-                          ),
-                        ),
-                        title: Text(
-                          "John",
-                          style: styleW600S15.copyWith(
-                            color: ColorRes.white,
-                          ),
-                        ),
-                        subtitle: Text(
-                          "Active since 12 Dec 2023",
-                          style: styleW400S12.copyWith(
-                            color: ColorRes.white,
-                          ),
-                        ),
+                      Row(
+                        children: [
+                          const SvgAsset(imagePath: AssetRes.person),
+                          7.ww.spaceHorizontal,
+                          Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(
+                                "John",
+                                style: styleW600S16.copyWith(
+                                  color: ColorRes.white,
+                                ),
+                              ),
+                              Text(
+                                "Active since 12 Dec 2023",
+                                style: styleW400S12.copyWith(
+                                  color: ColorRes.white,
+                                ),
+                              ),
+                            ],
+                          )
+                        ],
                       ),
-                      20.hh.spaceVertical,
+                      if (!kidsAccessController.tab) 40.hh.spaceVertical,
                       if (kidsAccessController.tab)
                         const SizedBox.shrink()
                       else
@@ -178,8 +190,10 @@ class KidAccessPassScreen extends StatelessWidget {
                               alignment: Alignment.center,
                               child: Row(
                                 children: [
-                                  const SvgAsset(imagePath: AssetRes.miniCard),
-                                  25.hh.spaceHorizontal,
+                                  const SvgAsset(
+                                    imagePath: AssetRes.miniCard,
+                                  ),
+                                  16.hh.spaceHorizontal,
                                   Column(
                                     crossAxisAlignment:
                                         CrossAxisAlignment.start,
@@ -200,14 +214,15 @@ class KidAccessPassScreen extends StatelessWidget {
                             );
                           },
                         ),
-                      16.hh.spaceVertical,
+                      14.hh.spaceVertical,
                       Container(
                         width: MediaQuery.of(context).size.width,
                         alignment: Alignment.center,
-                        padding: const EdgeInsets.symmetric(vertical: 8),
+                        padding: const EdgeInsets.symmetric(vertical: 6),
                         decoration: BoxDecoration(
                           color: ColorRes.white,
-                          borderRadius: BorderRadius.circular(5),
+                          borderRadius: BorderRadius.circular(6),
+                          border: Border.all(color: ColorRes.grey18),
                         ),
                         child: Text(
                           "view".tr,
