@@ -1,6 +1,7 @@
 import 'dart:convert';
 import 'dart:io';
 
+import 'package:bps_mobile/common/methods.dart';
 import 'package:bps_mobile/common/model/app_response.dart';
 import 'package:bps_mobile/common/model/file_data_model.dart';
 import 'package:bps_mobile/common/widget/common_toast.dart';
@@ -84,5 +85,32 @@ class ProfileApi {
       showCatchToast(exception.toString(), exception, stack);
     }
     return null;
+  }
+
+  static Future<bool> deleteAccount() async {
+    try {
+      final response = await ApiService.deleteApi(
+        url: EndPoints.deleteAccount,
+        body: {
+          "id": userData?.id?.toString(),
+        },
+      );
+
+      if (response?.statusCode == 200) {
+        final model = appResponseFromJson(
+          response?.body ?? "",
+        );
+        if (model.isSuccess == true) {
+          showSuccessToast(model.message ?? "");
+          return true;
+        } else {
+          showErrorMsg(model.message ?? "");
+        }
+      }
+      return false;
+    } catch (exception, stack) {
+      showCatchToast(exception.toString(), exception, stack);
+    }
+    return false;
   }
 }

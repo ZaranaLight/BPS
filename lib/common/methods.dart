@@ -23,6 +23,10 @@ Locale getLanStrToLocale(String lan) {
   return Locale(lanCode, countryCode);
 }
 
+String getLanLocaleToStr(Locale locale) {
+  return "${locale.languageCode}_${locale.countryCode}";
+}
+
 void hideKeyboard() {
   if (navigatorKey.currentContext == null) {
     return;

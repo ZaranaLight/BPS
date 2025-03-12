@@ -1,14 +1,30 @@
+import 'package:bps_mobile/common/methods.dart';
+import 'package:bps_mobile/common/model/locale_model.dart';
+import 'package:bps_mobile/common/widget/common_toast.dart';
 import 'package:bps_mobile/common/widget/red_alert_dialog.dart';
 import 'package:bps_mobile/screens/auth/login/login_screen.dart';
 import 'package:bps_mobile/screens/dashboard/profile/api.dart';
 import 'package:bps_mobile/screens/dashboard/profile/profile_detail/profile_detail_screen.dart';
+import 'package:bps_mobile/screens/dashboard/profile/widget/language_dialog.dart';
 import 'package:bps_mobile/service/pref_service.dart';
+import 'package:bps_mobile/utils/color_res.dart';
+import 'package:bps_mobile/utils/pref_keys.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter_idensic_mobile_sdk_plugin/flutter_idensic_mobile_sdk_plugin.dart';
 import 'package:get/get.dart';
 
 class ProfileController extends GetxController {
   bool loader = false;
+  List<LocaleModel> get language => [
+    LocaleModel(
+      languageName: "english".tr,
+      locale: const Locale("en", "US"),
+    ),
+    LocaleModel(
+      languageName: "spanish".tr,
+      locale: const Locale("es", "ES"),
+    ),
+  ];
 
   void kycOnTap() {
 /*    if(!PrefService.getBool(PrefKeys.isKYCVerified) && (PrefService.getString(PrefKeys.kycStatus) == "REJECT")){
@@ -26,7 +42,11 @@ class ProfileController extends GetxController {
     }*/
 
     // open SumSub sdk for auth
-    launchSamSubSdk();
+    if (userData?.isKycVerified != true) {
+      launchSamSubSdk();
+    } else {
+      showSuccessToast("your_kyc_process_is_already_completed".tr);
+    }
   }
 
   void launchSamSubSdk() async {
@@ -82,12 +102,43 @@ class ProfileController extends GetxController {
     );
 
     if (result) {
-      logoutUser();
+      try {
+        loader = true;
+        update(["profile"]);
+
+        final result = await ProfileApi.deleteAccount();
+        if (result) {
+          logoutUser();
+        }
+      } catch (e, stack) {
+        showCatchToast(e.toString(), e, stack);
+      }
+      loader = false;
+      update(["profile"]);
     }
   }
 
   void logoutUser() {
     PrefService.clear();
     Get.offAll(() => const LoginScreen());
+  }
+
+  void onChangeLanguageTap() {
+    Get.dialog(
+      const LanguageDialog(),
+      barrierDismissible: true,
+      barrierColor: ColorRes.black.withValues(alpha: 0.25),
+    );
+  }
+
+  Future<void> onLanguageChange(LocaleModel model) async {
+    if (model.locale != null) {
+      await Get.updateLocale(model.locale!);
+      await PrefService.set(
+        PrefKeys.localLanguage,
+        getLanLocaleToStr(model.locale!),
+      );
+      update(['profile','language_dialog']);
+    }
   }
 }

@@ -105,8 +105,8 @@ class ProfileScreen extends StatelessWidget {
                         child: Column(
                           children: [
                             ContentRow(
-                              title: "Lorem Ipsum",
-                              onTap: () {},
+                              title: "change_languages".tr,
+                              onTap: profileController.onChangeLanguageTap,
                             ),
                             const CommonDivider(),
                             ContentRow(

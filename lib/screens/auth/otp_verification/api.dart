@@ -21,7 +21,7 @@ class OTPVerificationApi {
           await ApiService.putApi(url: EndPoints.verify, body: body);
 
       Map<String, dynamic> result = jsonDecode(response!.body);
-      if (result["data"] != null && result["data"].isNotEmpty) {
+      if (result["data"]?["token"] != null) {
         await PrefService.set(
             PrefKeys.accessToken, result["data"]["token"] ?? "");
       }

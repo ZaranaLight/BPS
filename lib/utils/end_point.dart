@@ -19,6 +19,7 @@ class EndPoints {
   static const biometric = "$v1User/biometric";
   static const forgotPin = "$v1User/forgot-pin";
   static const loginBiometric = "$v1User/login/biometric";
+  static const deleteAccount = "$v1User/delete";
 
   /// --------------------------------- vault ---------------------------------
   static const vaultKyc = "$v1/vault/kyc";
