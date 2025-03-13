@@ -5,6 +5,7 @@ import 'package:bps_mobile/common/widget/sizer.dart';
 import 'package:bps_mobile/screens/dashboard/trade/trade_controller.dart';
 import 'package:bps_mobile/screens/dashboard/trade/trade_search_screen.dart';
 import 'package:bps_mobile/screens/dashboard/trade/widgets/crypto_item.dart';
+import 'package:bps_mobile/screens/dashboard/trade/widgets/crypto_list.dart';
 import 'package:bps_mobile/utils/asset_res.dart';
 import 'package:bps_mobile/utils/color_res.dart';
 import 'package:flutter/material.dart';
@@ -100,38 +101,27 @@ class TradeScreen extends StatelessWidget {
                   ),
                 ),
                 Expanded(
-                  child: ListView.separated(
-                    itemBuilder: (context, index) {
-                      if (index >=
-                          (controller.tradeCoinModel?.data ?? []).length) {
-                        if ((controller.tradeCoinModel?.totalPages ?? 0) <=
-                            (int.tryParse(
-                                    controller.tradeCoinModel?.page ?? "") ??
-                                0)) {
-                          return const SizedBox();
-                        }
-                        if (!controller.isApiCalling) {
-                          controller.getCoinList();
-                        }
-                        return SizedBox(
-                          height: 100.hh,
-                          child: const SmallLoader(),
-                        );
-                      }
-                      return CryptoItem(
-                        coinData: controller.tradeCoinModel?.data?[index],
-                        fromSearch: false,
-                      );
-                    },
-                    separatorBuilder: (context, index) {
-                      return const Divider(
-                        color: ColorRes.grey9,
-                        thickness: 1,
-                        height: 0,
-                      );
-                    },
-                    itemCount:
-                        (controller.tradeCoinModel?.data?.length ?? 0) + 1,
+                  child: TabBarView(
+                    controller: controller.tabController,
+                    children: [
+                      CryptoList(
+                        coinModel: controller.tradeCoinModel,
+                        atLastIndexReached: () {
+                          if (!controller.tradeApiCalling) {
+                            controller.getCoinList();
+                          }
+                        },
+                      ),
+                      CryptoList(
+                        coinModel: controller.favoritesModel,
+                        atLastIndexReached: () {
+                          if (!controller.favoriteApiCalling) {
+                            controller.getFavCoinList();
+                          }
+                        },
+                      ),
+                      const SizedBox(),
+                    ],
                   ),
                 ),
               ],

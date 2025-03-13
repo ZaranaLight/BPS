@@ -57,27 +57,32 @@ class TradeCoinModel {
 }
 
 class TradeCoinData {
-  String? pairSlug;
-  String? baseCurrencySlug;
-  String? baseCurrencyShortName;
-  String? baseCurrencyType;
-  int? baseCurrencyDecimals;
-  String? baseCurrencyIconUrl;
-  int? baseCurrencyTotalsPrecision;
-  int? baseCurrencyRoundingPrecision;
-  String? baseCurrencyEurPrice;
-  String? quoteCurrencySlug;
-  String? quoteCurrencyShortName;
-  String? quoteCurrencyType;
-  int? quoteCurrencyDecimals;
-  String? quoteCurrencyIconUrl;
-  int? quoteCurrencyTotalsPrecision;
-  int? quoteCurrencyRoundingPrecision;
-  String? quoteCurrencyEurPrice;
-  double? price;
+  final int? id;
+  final String? baseCurrencySlug;
+  final String? baseCurrencyShortName;
+  final String? baseCurrencyType;
+  final int? baseCurrencyDecimals;
+  final String? baseCurrencyIconUrl;
+  final int? baseCurrencyTotalsPrecision;
+  final int? baseCurrencyRoundingPrecision;
+  final String? baseCurrencyEurPrice;
+  final String? quoteCurrencySlug;
+  final String? quoteCurrencyShortName;
+  final String? quoteCurrencyType;
+  final int? quoteCurrencyDecimals;
+  final String? quoteCurrencyIconUrl;
+  final int? quoteCurrencyTotalsPrecision;
+  final int? quoteCurrencyRoundingPrecision;
+  final String? quoteCurrencyEurPrice;
+  final String? pairSlug;
+  final bool? status;
+  final double? price;
+  final dynamic change24H;
+  final DateTime? createdAt;
+  final DateTime? updatedAt;
 
   TradeCoinData({
-    this.pairSlug,
+    this.id,
     this.baseCurrencySlug,
     this.baseCurrencyShortName,
     this.baseCurrencyType,
@@ -94,11 +99,16 @@ class TradeCoinData {
     this.quoteCurrencyTotalsPrecision,
     this.quoteCurrencyRoundingPrecision,
     this.quoteCurrencyEurPrice,
+    this.pairSlug,
+    this.status,
     this.price,
+    this.change24H,
+    this.createdAt,
+    this.updatedAt,
   });
 
   TradeCoinData copyWith({
-    String? pairSlug,
+    int? id,
     String? baseCurrencySlug,
     String? baseCurrencyShortName,
     String? baseCurrencyType,
@@ -115,76 +125,90 @@ class TradeCoinData {
     int? quoteCurrencyTotalsPrecision,
     int? quoteCurrencyRoundingPrecision,
     String? quoteCurrencyEurPrice,
+    String? pairSlug,
+    bool? status,
     double? price,
+    dynamic change24H,
+    DateTime? createdAt,
+    DateTime? updatedAt,
   }) =>
       TradeCoinData(
-        pairSlug: pairSlug ?? this.pairSlug,
+        id: id ?? this.id,
         baseCurrencySlug: baseCurrencySlug ?? this.baseCurrencySlug,
-        baseCurrencyShortName:
-            baseCurrencyShortName ?? this.baseCurrencyShortName,
+        baseCurrencyShortName: baseCurrencyShortName ?? this.baseCurrencyShortName,
         baseCurrencyType: baseCurrencyType ?? this.baseCurrencyType,
         baseCurrencyDecimals: baseCurrencyDecimals ?? this.baseCurrencyDecimals,
         baseCurrencyIconUrl: baseCurrencyIconUrl ?? this.baseCurrencyIconUrl,
-        baseCurrencyTotalsPrecision:
-            baseCurrencyTotalsPrecision ?? this.baseCurrencyTotalsPrecision,
-        baseCurrencyRoundingPrecision:
-            baseCurrencyRoundingPrecision ?? this.baseCurrencyRoundingPrecision,
+        baseCurrencyTotalsPrecision: baseCurrencyTotalsPrecision ?? this.baseCurrencyTotalsPrecision,
+        baseCurrencyRoundingPrecision: baseCurrencyRoundingPrecision ?? this.baseCurrencyRoundingPrecision,
         baseCurrencyEurPrice: baseCurrencyEurPrice ?? this.baseCurrencyEurPrice,
         quoteCurrencySlug: quoteCurrencySlug ?? this.quoteCurrencySlug,
-        quoteCurrencyShortName:
-            quoteCurrencyShortName ?? this.quoteCurrencyShortName,
+        quoteCurrencyShortName: quoteCurrencyShortName ?? this.quoteCurrencyShortName,
         quoteCurrencyType: quoteCurrencyType ?? this.quoteCurrencyType,
-        quoteCurrencyDecimals:
-            quoteCurrencyDecimals ?? this.quoteCurrencyDecimals,
+        quoteCurrencyDecimals: quoteCurrencyDecimals ?? this.quoteCurrencyDecimals,
         quoteCurrencyIconUrl: quoteCurrencyIconUrl ?? this.quoteCurrencyIconUrl,
-        quoteCurrencyTotalsPrecision:
-            quoteCurrencyTotalsPrecision ?? this.quoteCurrencyTotalsPrecision,
-        quoteCurrencyRoundingPrecision: quoteCurrencyRoundingPrecision ??
-            this.quoteCurrencyRoundingPrecision,
-        quoteCurrencyEurPrice:
-            quoteCurrencyEurPrice ?? this.quoteCurrencyEurPrice,
+        quoteCurrencyTotalsPrecision: quoteCurrencyTotalsPrecision ?? this.quoteCurrencyTotalsPrecision,
+        quoteCurrencyRoundingPrecision: quoteCurrencyRoundingPrecision ?? this.quoteCurrencyRoundingPrecision,
+        quoteCurrencyEurPrice: quoteCurrencyEurPrice ?? this.quoteCurrencyEurPrice,
+        pairSlug: pairSlug ?? this.pairSlug,
+        status: status ?? this.status,
         price: price ?? this.price,
+        change24H: change24H ?? this.change24H,
+        createdAt: createdAt ?? this.createdAt,
+        updatedAt: updatedAt ?? this.updatedAt,
       );
 
   factory TradeCoinData.fromJson(Map<String, dynamic> json) => TradeCoinData(
-        pairSlug: json["pairSlug"],
-        baseCurrencySlug: json["baseCurrencySlug"],
-        baseCurrencyShortName: json["baseCurrencyShortName"],
-        baseCurrencyType: json["baseCurrencyType"],
-        baseCurrencyDecimals: json["baseCurrencyDecimals"],
-        baseCurrencyIconUrl: json["baseCurrencyIconUrl"],
-        baseCurrencyTotalsPrecision: json["baseCurrencyTotalsPrecision"],
-        baseCurrencyRoundingPrecision: json["baseCurrencyRoundingPrecision"],
-        baseCurrencyEurPrice: json["baseCurrencyEurPrice"],
-        quoteCurrencySlug: json["quoteCurrencySlug"],
-        quoteCurrencyShortName: json["quoteCurrencyShortName"],
-        quoteCurrencyType: json["quoteCurrencyType"],
-        quoteCurrencyDecimals: json["quoteCurrencyDecimals"],
-        quoteCurrencyIconUrl: json["quoteCurrencyIconUrl"],
-        quoteCurrencyTotalsPrecision: json["quoteCurrencyTotalsPrecision"],
-        quoteCurrencyRoundingPrecision: json["quoteCurrencyRoundingPrecision"],
-        quoteCurrencyEurPrice: json["quoteCurrencyEurPrice"],
-        price: json["price"]?.toDouble(),
-      );
+    id: json["id"],
+    baseCurrencySlug: json["baseCurrencySlug"],
+    baseCurrencyShortName: json["baseCurrencyShortName"],
+    baseCurrencyType: json["baseCurrencyType"],
+    baseCurrencyDecimals: json["baseCurrencyDecimals"],
+    baseCurrencyIconUrl: json["baseCurrencyIconUrl"],
+    baseCurrencyTotalsPrecision: json["baseCurrencyTotalsPrecision"],
+    baseCurrencyRoundingPrecision: json["baseCurrencyRoundingPrecision"],
+    baseCurrencyEurPrice: json["baseCurrencyEurPrice"],
+    quoteCurrencySlug: json["quoteCurrencySlug"],
+    quoteCurrencyShortName: json["quoteCurrencyShortName"],
+    quoteCurrencyType: json["quoteCurrencyType"],
+    quoteCurrencyDecimals: json["quoteCurrencyDecimals"],
+    quoteCurrencyIconUrl: json["quoteCurrencyIconUrl"],
+    quoteCurrencyTotalsPrecision: json["quoteCurrencyTotalsPrecision"],
+    quoteCurrencyRoundingPrecision: json["quoteCurrencyRoundingPrecision"],
+    quoteCurrencyEurPrice: json["quoteCurrencyEurPrice"],
+    pairSlug: json["pairSlug"],
+    status: json["status"],
+    price: json["price"]?.toDouble(),
+    change24H: json["change24h"],
+    createdAt: json["createdAt"] == null ? null : DateTime.parse(json["createdAt"]),
+    updatedAt: json["updatedAt"] == null ? null : DateTime.parse(json["updatedAt"]),
+  );
 
   Map<String, dynamic> toJson() => {
-        "pairSlug": pairSlug,
-        "baseCurrencySlug": baseCurrencySlug,
-        "baseCurrencyShortName": baseCurrencyShortName,
-        "baseCurrencyType": baseCurrencyType,
-        "baseCurrencyDecimals": baseCurrencyDecimals,
-        "baseCurrencyIconUrl": baseCurrencyIconUrl,
-        "baseCurrencyTotalsPrecision": baseCurrencyTotalsPrecision,
-        "baseCurrencyRoundingPrecision": baseCurrencyRoundingPrecision,
-        "baseCurrencyEurPrice": baseCurrencyEurPrice,
-        "quoteCurrencySlug": quoteCurrencySlug,
-        "quoteCurrencyShortName": quoteCurrencyShortName,
-        "quoteCurrencyType": quoteCurrencyType,
-        "quoteCurrencyDecimals": quoteCurrencyDecimals,
-        "quoteCurrencyIconUrl": quoteCurrencyIconUrl,
-        "quoteCurrencyTotalsPrecision": quoteCurrencyTotalsPrecision,
-        "quoteCurrencyRoundingPrecision": quoteCurrencyRoundingPrecision,
-        "quoteCurrencyEurPrice": quoteCurrencyEurPrice,
-        "price": price,
-      };
+    "id": id,
+    "baseCurrencySlug": baseCurrencySlug,
+    "baseCurrencyShortName": baseCurrencyShortName,
+    "baseCurrencyType": baseCurrencyType,
+    "baseCurrencyDecimals": baseCurrencyDecimals,
+    "baseCurrencyIconUrl": baseCurrencyIconUrl,
+    "baseCurrencyTotalsPrecision": baseCurrencyTotalsPrecision,
+    "baseCurrencyRoundingPrecision": baseCurrencyRoundingPrecision,
+    "baseCurrencyEurPrice": baseCurrencyEurPrice,
+    "quoteCurrencySlug": quoteCurrencySlug,
+    "quoteCurrencyShortName": quoteCurrencyShortName,
+    "quoteCurrencyType": quoteCurrencyType,
+    "quoteCurrencyDecimals": quoteCurrencyDecimals,
+    "quoteCurrencyIconUrl": quoteCurrencyIconUrl,
+    "quoteCurrencyTotalsPrecision": quoteCurrencyTotalsPrecision,
+    "quoteCurrencyRoundingPrecision": quoteCurrencyRoundingPrecision,
+    "quoteCurrencyEurPrice": quoteCurrencyEurPrice,
+    "pairSlug": pairSlug,
+    "status": status,
+    "price": price,
+    "change24h": change24H,
+    "createdAt": createdAt?.toIso8601String(),
+    "updatedAt": updatedAt?.toIso8601String(),
+  };
 }
+
+

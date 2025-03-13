@@ -56,7 +56,8 @@ class ProfileController extends GetxController {
 
     loader = true;
     update(["profile"]);
-    String? accessToken = await ProfileApi.sumSubTokenApi();
+    // String? accessToken = await ProfileApi.sumSubTokenApi();
+    String? accessToken = "_act-sbx-jwt-eyJhbGciOiJub25lIn0.eyJqdGkiOiJfYWN0LXNieC02ZjJlMWJhMC0wMDAzLTQ3MmEtOWM4ZS1jM2EzZGZmYTliMzMtdjIiLCJ1cmwiOiJodHRwczovL2FwaS5zdW1zdWIuY29tIn0.-v2";
     loader = false;
     update(["profile"]);
 

@@ -25,4 +25,5 @@ class EndPoints {
   static const vaultKyc = "$v1/vault/kyc";
   static const userProfile = "$v1/vault/user-profile";
   static const currencyPairList = "$v1/vault/currency/pair-list";
+  static const favouritePair = "$v1/vault/favourite-pair";
 }

@@ -114,7 +114,7 @@ class TradeSearchScreen extends StatelessWidget {
                                 0)) {
                           return const SizedBox();
                         }
-                        if (!controller.isApiCalling) {
+                        if (!controller.tradeApiCalling) {
                           controller.getCoinList();
                         }
                         return SizedBox(

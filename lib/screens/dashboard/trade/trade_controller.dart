@@ -82,8 +82,11 @@ class TradeController extends GetxController
         volume: 789.36),
   ];
   TradeCoinModel? tradeCoinModel;
+  TradeCoinModel? favoritesModel;
   bool loader = false;
-  bool isApiCalling = false;
+  bool tradeApiCalling = false;
+
+  bool favoriteApiCalling = false;
 
   @override
   void onInit() {
@@ -93,7 +96,10 @@ class TradeController extends GetxController
   }
 
   Future<void> init() async {
-    await getCoinList(showLoader: true, resetData: true);
+    await Future.wait([
+      getCoinList(showLoader: true, resetData: true),
+      getFavCoinList(showLoader: true, resetData: true),
+    ]);
   }
 
   Future<void> getCoinList({
@@ -101,8 +107,8 @@ class TradeController extends GetxController
     bool resetData = false,
   }) async {
     try {
-      if (isApiCalling) return;
-      isApiCalling = true;
+      if (tradeApiCalling) return;
+      tradeApiCalling = true;
       if (showLoader) {
         loader = true;
         update(["trade_controller"]);
@@ -126,7 +132,41 @@ class TradeController extends GetxController
       showCatchToast(exception.toString(), exception, stack);
     }
     loader = false;
-    isApiCalling = false;
+    tradeApiCalling = false;
+    update(["trade_controller"]);
+  }
+
+  Future<void> getFavCoinList({
+    bool showLoader = false,
+    bool resetData = false,
+  }) async {
+    try {
+      if (favoriteApiCalling) return;
+      favoriteApiCalling = true;
+      if (showLoader) {
+        loader = true;
+        update(["trade_controller"]);
+      }
+      final int currentPage = int.tryParse(favoritesModel?.page ?? "") ?? 1;
+      final model = await TradeApi.getFavCoinList(
+        page: resetData ? 1 : currentPage + 1,
+      );
+      if (model != null) {
+        if (resetData || favoritesModel == null) {
+          favoritesModel = model.copyWith();
+        } else {
+          final List<TradeCoinData> oldDataList =
+              List.from(favoritesModel?.data ?? []);
+          favoritesModel = model.copyWith(
+            data: List.from(oldDataList + (model.data ?? [])),
+          );
+        }
+      }
+    } catch (exception, stack) {
+      showCatchToast(exception.toString(), exception, stack);
+    }
+    loader = false;
+    favoriteApiCalling = false;
     update(["trade_controller"]);
   }
 }

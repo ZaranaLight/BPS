@@ -36,4 +36,36 @@ class TradeApi {
     }
     return null;
   }
+
+  static Future<TradeCoinModel?> getFavCoinList({
+    int page = 1,
+    int pageSize = 10,
+  }) async {
+    try {
+      final response = await ApiService.getApi(
+        url: EndPoints.favouritePair,
+        queryParams: {
+          "currencyType": "CRYPTO",
+          "page": page,
+          "pageSize": pageSize,
+        },
+      );
+
+      if (response != null && response.statusCode == 200) {
+        final model = appResponseFromJson(
+          response.body,
+          converter: (json) => TradeCoinModel.fromJson(json),
+        );
+        if (model.isSuccess) {
+          return model.data;
+        }
+      }
+
+      return null;
+    } catch (e, stack) {
+      showCatchToast(e.toString(), e, stack);
+    }
+    return null;
+  }
+
 }
