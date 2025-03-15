@@ -20,7 +20,7 @@ class ProfileApi {
 
       if (result["status"] == "SUCCESS") {
         debugPrint('sumSubToken => ${result["data"]["sumSubToken"]}');
-        token = result["data"]["sumSubToken"];
+        token = result["data"]["token"];
       }
 
       return token;
