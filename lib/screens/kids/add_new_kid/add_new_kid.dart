@@ -64,16 +64,6 @@ class AddNewKidScreen extends StatelessWidget {
                 ),
                 16.hh.spaceVertical,
                 Text(
-                  "phone_number".tr,
-                  style: styleW500S16,
-                ),
-                8.hh.spaceVertical,
-                AppTextField(
-                  controller: addNewKidController.fName,
-                  hintText: "enter_phone_number_of_the_kid".tr,
-                ),
-                16.hh.spaceVertical,
-                Text(
                   "kid_DOB".tr,
                   style: styleW500S16,
                 ),

@@ -1,4 +1,5 @@
 import 'package:auto_size_text/auto_size_text.dart';
+import 'package:bps_mobile/common/extansions.dart';
 import 'package:bps_mobile/common/methods.dart';
 import 'package:bps_mobile/common/styles.dart';
 import 'package:bps_mobile/common/widget/app_logo_widget.dart';
@@ -97,112 +98,8 @@ class HomeScreen extends StatelessWidget {
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.center,
                           children: [
-                            DropdownSearch<String>(
-                              items: (f, cs) => homeController.currencyList,
-                              popupProps: PopupProps.menu(
-                                disabledItemFn: (item) => item == 'Item 3',
-                                fit: FlexFit.loose,
-                                itemBuilder: (con, value, res1, isSelected) {
-                                  bool isSelected =
-                                      homeController.selectedCurrency == value;
-                                  return Container(
-                                    decoration: BoxDecoration(
-                                      color: isSelected
-                                          ? ColorRes.buttonColor
-                                              .withValues(alpha: 0.1)
-                                          : Colors.transparent,
-                                      borderRadius: BorderRadius.circular(4),
-                                    ),
-                                    padding: const EdgeInsets.symmetric(
-                                      horizontal: 7,
-                                      vertical: 10,
-                                    ),
-                                    child: Text(
-                                      value,
-                                      style: styleW500S12.copyWith(
-                                        color: isSelected
-                                            ? ColorRes.buttonColor
-                                            : ColorRes.grey7,
-                                      ),
-                                    ),
-                                  );
-                                },
-                                listViewProps: ListViewProps(
-                                  padding: EdgeInsets.all(8.ww),
-                                ),
-                                itemClickProps: ClickProps(
-                                  borderRadius: BorderRadius.circular(4),
-                                ),
-                                menuProps: MenuProps(
-                                  borderRadius: BorderRadius.circular(9),
-                                  positionCallback:
-                                      (RenderBox popupButtonObject,
-                                          RenderBox overlay) {
-                                    Offset first = popupButtonObject.size
-                                        .bottomLeft(Offset.zero);
-                                    first = Offset(first.dx, first.dy - 35);
-                                    return RelativeRect.fromSize(
-                                      Rect.fromPoints(
-                                        popupButtonObject.localToGlobal(first,
-                                            ancestor: overlay),
-                                        popupButtonObject.localToGlobal(
-                                            popupButtonObject.size
-                                                .bottomRight(Offset.zero),
-                                            ancestor: overlay),
-                                      ),
-                                      Size(overlay.size.width,
-                                          overlay.size.height),
-                                    );
-                                  },
-                                ),
-                                containerBuilder: (con, child) {
-                                  return Container(
-                                    decoration: BoxDecoration(
-                                      borderRadius: BorderRadius.circular(9),
-                                      color: ColorRes.white,
-                                      border:
-                                          Border.all(color: ColorRes.grey12),
-                                    ),
-                                    child: child,
-                                  );
-                                },
-                              ),
-                              dropdownBuilder: (con, value) {
-                                return Center(
-                                  child: Container(
-                                    decoration: BoxDecoration(
-                                      borderRadius: BorderRadius.circular(500),
-                                      color: ColorRes.black
-                                          .withValues(alpha: 0.14),
-                                    ),
-                                    padding: const EdgeInsets.symmetric(
-                                      horizontal: 12,
-                                      vertical: 4,
-                                    ),
-                                    child: Row(
-                                      mainAxisSize: MainAxisSize.min,
-                                      children: [
-                                        Text(
-                                          value ?? "-",
-                                          style: styleW600S13,
-                                        ),
-                                        const SizedBox(width: 9.11),
-                                        const SvgAsset(
-                                          imagePath: AssetRes.downArrowIcon2,
-                                          height: 19.55,
-                                        ),
-                                      ],
-                                    ),
-                                  ),
-                                );
-                              },
-                              decoratorProps: const DropDownDecoratorProps(
-                                  decoration: InputDecoration(
-                                border: InputBorder.none,
-                              )),
-                              onChanged: homeController.onCurrencySelect,
-                              selectedItem: homeController.selectedCurrency,
-                            ),
+                            dropDown(controller: homeController),
+                            23.hh.spaceVertical,
                             Text("total_balance".tr, style: styleW400S14),
                             SizedBox(height: 5.hh),
                             AutoSizeText(
@@ -297,6 +194,57 @@ class HomeScreen extends StatelessWidget {
                 ),
               )
             ],
+          ),
+        );
+      },
+    );
+  }
+
+  Widget dropDown({
+    required HomeController controller,
+  }) {
+    return DropdownSearch<String>(
+      clickProps: ClickProps(
+        borderRadius: BorderRadius.circular(20),
+      ),
+      mode: Mode.custom,
+      items: (f, cs) => controller.currencyList,
+      popupProps: PopupProps.menu(
+        menuProps: const MenuProps(align: MenuAlign.bottomCenter),
+        constraints: const BoxConstraints(minWidth: 128),
+        fit: FlexFit.loose,
+        itemBuilder: (context, item, isDisabled, isSelected) => Padding(
+          padding: const EdgeInsets.all(8.0),
+          child: Text(
+            item,
+            style: styleW500S16,
+          ),
+        ),
+      ),
+      dropdownBuilder: (ctx, selectedItem) {
+        return Center(
+          child: Container(
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(500),
+              color: ColorRes.black.withValues(alpha: 0.14),
+            ),
+            padding: const EdgeInsets.symmetric(
+              horizontal: 12,
+              vertical: 6,
+            ),
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Text(
+                  selectedItem ?? controller.currencyList[0],
+                  style: styleW600S13,
+                ),
+                const SizedBox(width: 9.11),
+                const SvgAsset(
+                  imagePath: AssetRes.downArrowIcon2,
+                ),
+              ],
+            ),
           ),
         );
       },

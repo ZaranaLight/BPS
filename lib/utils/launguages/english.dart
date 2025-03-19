@@ -343,4 +343,11 @@ Map<String, String> enUs = {
       "Are you sure, you want to  remove your kid.",
   "kid_details": "Kid details",
   "no_transaction": "No transaction",
+
+//Asset Screen
+  "smart_wallet": "SmartWallet",
+  "withdraw": "Withdraw",
+  "balances": "Balances",
+  "search": "Search",
+
 };

@@ -1,6 +1,7 @@
 import 'package:bps_mobile/common/styles.dart';
 import 'package:bps_mobile/common/widget/common_widget.dart';
 import 'package:bps_mobile/common/widget/sizer.dart';
+import 'package:bps_mobile/screens/asset_screen/assets_screen.dart';
 import 'package:bps_mobile/screens/dashboard/dashboard_controller.dart';
 import 'package:bps_mobile/screens/dashboard/home/home_screen.dart';
 import 'package:bps_mobile/screens/dashboard/trade/trade_screen.dart';
@@ -28,9 +29,10 @@ class DashboardScreen extends StatelessWidget {
               if (controller.currentPage == 0) {
                 return const HomeScreen();
               } else if (controller.currentPage == 1) {
-                return InkWell(
-                  child: tempPageData("Build number 13"),
-                );
+                return const AssetsScreen();
+                // InkWell(
+                //   child: tempPageData("Build number 13"),
+                // );
               } else if (controller.currentPage == 2) {
                 return const TradeScreen();
               } else if (controller.currentPage == 3) {
@@ -54,7 +56,7 @@ class DashboardScreen extends StatelessWidget {
         boxShadow: [
           BoxShadow(
             offset: const Offset(0, -4),
-            color: ColorRes.black.withValues(alpha:0.12),
+            color: ColorRes.black.withValues(alpha: 0.12),
             blurRadius: 10,
           ),
         ],
