@@ -1,26 +1,41 @@
 import 'package:get/get.dart';
+import 'package:intl/intl.dart';
 import 'package:flutter/material.dart';
+import 'package:bps_mobile/screens/kids/add_new_kid/widget/add_kid_diloge.dart';
 
 class AddNewKidController extends GetxController {
   final TextEditingController fName = TextEditingController();
+  final TextEditingController lName = TextEditingController();
   final TextEditingController email = TextEditingController();
-  final TextEditingController phoneNo = TextEditingController();
   final TextEditingController dob = TextEditingController();
 
   String fNameError = "";
+  String lNameError = "";
   String emailError = "";
-  String phoneNoError = "";
   String dobError = "";
 
+  DateTime? kidDOB;
+
+  void datepick() {
+    if (kidDOB != null) {
+      dob.text = DateFormat('yyyy/MM/dd').format(kidDOB!);
+      update(['kids']);
+    }
+  }
+
   bool validation() {
-    /// First Name Validation
     if (fName.text.trim().isEmpty) {
       fNameError = "first_name_error".tr;
     } else {
       fNameError = "";
     }
 
-    /// Email Validation
+    if (lName.text.trim().isEmpty) {
+      lNameError = "last_name_error".tr;
+    } else {
+      lNameError = "";
+    }
+
     if (email.text.trim().isEmpty) {
       emailError = "email_error".tr;
     } else if (!GetUtils.isEmail(email.text.trim())) {
@@ -29,33 +44,23 @@ class AddNewKidController extends GetxController {
       emailError = "";
     }
 
-    /// Phone Number Validation
-    if (phoneNo.text.trim().isEmpty) {
-      phoneNoError = "phone_number_error".tr;
-    } else if (phoneNo.text.length <= 7) {
-      phoneNoError = "valid_phone_number_error".tr;
-    } else if (phoneNo.text.length > 15) {
-      phoneNoError = "valid_phone_number_error".tr;
-    } else {
-      phoneNoError = "";
-    }
-
-    /// Date of Birth (DOB) Validation
     if (dob.text.trim().isEmpty) {
       dobError = "dob_error".tr;
     } else {
       dobError = "";
     }
 
-    update(['register']);
+    update(['kids']);
 
     return (fNameError.isEmpty &&
+        lNameError.isEmpty &&
         emailError.isEmpty &&
-        phoneNoError.isEmpty &&
         dobError.isEmpty);
   }
 
   Future<void> addKidBtn() async {
-    if (validation()) {}
+    if (validation()) {
+      await AddKidDialog.show();
+    }
   }
 }

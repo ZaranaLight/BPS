@@ -9,6 +9,7 @@ import 'package:get/get_utils/get_utils.dart';
 class AppTextField extends StatelessWidget {
   final TextEditingController? controller;
   final Function(String)? onChange;
+  final Function()? onTap;
   final String? header;
   final String? hintText;
   final String? errorText;
@@ -27,6 +28,7 @@ class AppTextField extends StatelessWidget {
     this.header,
     this.controller,
     this.onChange,
+     this.onTap,
     this.hintText,
     this.errorText,
     this.textInputType,
@@ -62,6 +64,7 @@ class AppTextField extends StatelessWidget {
           style: styleW500S17,
           keyboardType: textInputType,
           onChanged: onChange,
+          onTap: onTap,
           obscureText: obscure ?? false,
           inputFormatters: inputFormatters,
           minLines: minLines,

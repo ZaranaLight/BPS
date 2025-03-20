@@ -7,7 +7,6 @@ import 'package:bps_mobile/common/widget/sizer.dart';
 import 'package:bps_mobile/common/widget/app_textfield.dart';
 import 'package:bps_mobile/common/widget/common_app_button.dart';
 import 'package:bps_mobile/screens/kids/add_new_kid/add_new_kid_con.dart';
-import 'package:bps_mobile/screens/kids/add_new_kid/widget/add_kid_diloge.dart';
 
 class AddNewKidScreen extends StatelessWidget {
   const AddNewKidScreen({super.key});
@@ -34,7 +33,9 @@ class AddNewKidScreen extends StatelessWidget {
               padding: EdgeInsets.symmetric(horizontal: 16.ww),
               child: CommonAppButton(
                 title: "add".tr,
-                onTap: AddKidDialog.show,
+                onTap: () {
+                  addNewKidController.addKidBtn();
+                },
               ),
             ),
           ),
@@ -44,13 +45,27 @@ class AddNewKidScreen extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  "full_name".tr,
+                  "first_name".tr,
                   style: styleW500S16,
                 ),
                 8.hh.spaceVertical,
                 AppTextField(
                   controller: addNewKidController.fName,
-                  hintText: "enter_full_name_of_the_kid".tr,
+                  hintText: "enter_first_name_of_the_kid".tr,
+                  errorText: addNewKidController.fNameError,
+                  textInputType: TextInputType.text,
+                ),
+                16.hh.spaceVertical,
+                Text(
+                  "last_name".tr,
+                  style: styleW500S16,
+                ),
+                8.hh.spaceVertical,
+                AppTextField(
+                  controller: addNewKidController.lName,
+                  hintText: "enter_last_name_of_the_kid".tr,
+                  errorText: addNewKidController.lNameError,
+                  textInputType: TextInputType.text,
                 ),
                 16.hh.spaceVertical,
                 Text(
@@ -59,8 +74,10 @@ class AddNewKidScreen extends StatelessWidget {
                 ),
                 8.hh.spaceVertical,
                 AppTextField(
-                  controller: addNewKidController.fName,
+                  controller: addNewKidController.email,
                   hintText: "enter_email_of_the_kid".tr,
+                  textInputType: TextInputType.emailAddress,
+                  errorText: addNewKidController.emailError,
                 ),
                 16.hh.spaceVertical,
                 Text(
@@ -69,8 +86,19 @@ class AddNewKidScreen extends StatelessWidget {
                 ),
                 8.hh.spaceVertical,
                 AppTextField(
-                  controller: addNewKidController.fName,
+                  controller: addNewKidController.dob,
+                  readOnly: true,
                   hintText: "enter_your_kid_date_of_birth".tr,
+                  errorText: addNewKidController.dobError,
+                  onTap: () async {
+                    addNewKidController.kidDOB = await showDatePicker(
+                      context: Get.context!,
+                      initialDate: DateTime.now(),
+                      firstDate: DateTime(2015, 8),
+                      lastDate: DateTime.now(),
+                    );
+                    addNewKidController.datepick();
+                  },
                 ),
               ],
             ),

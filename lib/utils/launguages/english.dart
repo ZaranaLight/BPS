@@ -194,7 +194,8 @@ Map<String, String> enUs = {
   "yes_remove": "Yes, Remove",
   "yes_delete": "Yes, Delete",
   "no": "No",
-  "your_kyc_process_is_already_completed": "Your KYC process is already completed",
+  "your_kyc_process_is_already_completed":
+      "Your KYC process is already completed",
 
   // Bottom-bar
   "home": "Home",
@@ -251,32 +252,32 @@ Map<String, String> enUs = {
   "pay": "Pay",
 
   // "Confirm order"
-  "confirm_order":"Confirm order",
-  "you'll_receive":"You’ll receive",
-  "payment_secured":"Payment\nSecured",
-  "network":"Network",
-  "withdrawal_amount":"Withdrawal Amount",
+  "confirm_order": "Confirm order",
+  "you'll_receive": "You’ll receive",
+  "payment_secured": "Payment\nSecured",
+  "network": "Network",
+  "withdrawal_amount": "Withdrawal Amount",
   "network_fee": "Network fee",
-  "wallet":"Wallet",
-  "confirm_order_info": "Ensure that the address is correct and on the same network, Transaction cannot be cancelled.",
-
+  "wallet": "Wallet",
+  "confirm_order_info":
+      "Ensure that the address is correct and on the same network, Transaction cannot be cancelled.",
 
   // Success Page
 
-  "transaction_completed":"Transaction has been completed!",
-  "transaction_completed_desc":"Thank you for using BPS smart wallet",
-  "dismiss":"Dismiss",
-  "scan_qr":"Scan QR code",
-  "upload_qr":"Upload QR photo",
-  "receive":"Receive",
-  "select_crypto":"Select crypto currency",
-  "wallet_address":"Wallet address",
-  "copy":"Copy",
-  "share":"Share",
-  "coin":"Coin",
-  "receive_biometrics":"Receive funds through biometrics",
-  "success_message":"Your transaction was completed successfully.",
-  "choose_network":"Choose Network",
+  "transaction_completed": "Transaction has been completed!",
+  "transaction_completed_desc": "Thank you for using BPS smart wallet",
+  "dismiss": "Dismiss",
+  "scan_qr": "Scan QR code",
+  "upload_qr": "Upload QR photo",
+  "receive": "Receive",
+  "select_crypto": "Select crypto currency",
+  "wallet_address": "Wallet address",
+  "copy": "Copy",
+  "share": "Share",
+  "coin": "Coin",
+  "receive_biometrics": "Receive funds through biometrics",
+  "success_message": "Your transaction was completed successfully.",
+  "choose_network": "Choose Network",
 
   // Profile Page
   "add_name": "Add Name",
@@ -310,6 +311,11 @@ Map<String, String> enUs = {
       "Switch off your usage setting and pause all outgoing transactions. You can unlock anytime.",
   "current_balance": "Current balance",
   "Are_you_sure_you_want_to_add_kid": "Are you sure you want to add kid?",
+  "first_name": "First Name",
+  "last_name": "Last Name",
+  "dob_error": "Please Enter Your Kid DOB",
+  "enter_first_name_of_the_kid": "Enter First Name Of The Kid",
+  "enter_last_name_of_the_kid": "Enter Last Name Of The Kid",
 
   //kids Page
   "email_ID": "Email ID",
@@ -349,5 +355,4 @@ Map<String, String> enUs = {
   "withdraw": "Withdraw",
   "balances": "Balances",
   "search": "Search",
-
 };
