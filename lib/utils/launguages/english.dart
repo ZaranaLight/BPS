@@ -355,4 +355,7 @@ Map<String, String> enUs = {
   "withdraw": "Withdraw",
   "balances": "Balances",
   "search": "Search",
+
+//smart card screen  
+  "smart_card": "Smart Card",
 };

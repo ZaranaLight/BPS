@@ -6,6 +6,7 @@ import 'package:bps_mobile/screens/dashboard/dashboard_controller.dart';
 import 'package:bps_mobile/screens/dashboard/home/home_screen.dart';
 import 'package:bps_mobile/screens/dashboard/trade/trade_screen.dart';
 import 'package:bps_mobile/screens/dashboard/widget/more_shit.dart';
+import 'package:bps_mobile/screens/smart_card/smart_card_screen.dart';
 import 'package:bps_mobile/utils/asset_res.dart';
 import 'package:bps_mobile/utils/color_res.dart';
 import 'package:flutter/material.dart';
@@ -30,13 +31,10 @@ class DashboardScreen extends StatelessWidget {
                 return const HomeScreen();
               } else if (controller.currentPage == 1) {
                 return const AssetsScreen();
-                // InkWell(
-                //   child: tempPageData("Build number 13"),
-                // );
               } else if (controller.currentPage == 2) {
                 return const TradeScreen();
               } else if (controller.currentPage == 3) {
-                return tempPageData("Smart card");
+                return const SmartCardScreen();
               }
               return const SizedBox();
             },

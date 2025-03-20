@@ -14,11 +14,12 @@ class KidsTransactions extends StatelessWidget {
     return GetBuilder<KidsController>(
       id: 'kids',
       builder: (controller) {
-        return ListView.builder(
+        return ListView.separated(
           itemCount: 10,
           shrinkWrap: true,
           padding: const EdgeInsets.symmetric(horizontal: 15),
           physics: const NeverScrollableScrollPhysics(),
+          separatorBuilder: (context, index) => const Divider(),
           itemBuilder: (context, index) {
             return ListTile(
               contentPadding: EdgeInsets.zero,
