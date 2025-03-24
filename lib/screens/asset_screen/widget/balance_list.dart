@@ -31,18 +31,18 @@ class CoinBalancesListView extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 const SvgAsset(
-                  imagePath: AssetRes.bnb,
+                  imagePath: AssetRes.eth,
                 ),
                 10.ww.spaceHorizontal,
                 Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      "BNB",
+                      "ETH",
                       style: styleW600S16,
                     ),  
                     Text(
-                      "BNB",
+                      "ETH",
                       style: styleW400S14.copyWith(
                         color: ColorRes.black2.withValues(alpha: 0.5),
                       ),

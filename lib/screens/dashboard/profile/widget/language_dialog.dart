@@ -43,7 +43,8 @@ class LanguageDialog extends StatelessWidget {
                   mainAxisSize: MainAxisSize.min,
                   children: [
                     /// Title
-                    Text("${"languages".tr}:", style: styleW500S16),
+                    Text("${"Languages"}:", style: styleW500S16),
+                    // Text("${"languages".tr}:", style: styleW500S16),
 
                     /// Space
                     SizedBox(height: 25.ww),

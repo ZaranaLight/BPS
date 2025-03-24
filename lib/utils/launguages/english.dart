@@ -194,8 +194,8 @@ Map<String, String> enUs = {
   "yes_remove": "Yes, Remove",
   "yes_delete": "Yes, Delete",
   "no": "No",
-  "your_kyc_process_is_already_completed":
-      "Your KYC process is already completed",
+  "your_kyc_process_is_already_completed": "Your KYC process is already completed",
+  "you_are_not_eligible_to_proceed_with_KYC": "You are not eligible to proceed with KYC",
 
   // Bottom-bar
   "home": "Home",
@@ -214,6 +214,7 @@ Map<String, String> enUs = {
   "buy": "Buy",
   "markets": "Markets",
   "total_balance": "Total balance",
+  "you_are_not_eligible_to_buy_or_sell": "You are not eligible to buy or sell",
 
   //trade screen
   "search_coin": "search coin/token name",
@@ -297,6 +298,7 @@ Map<String, String> enUs = {
   "languages": "Languages",
   "english": "English",
   "spanish": "Spanish",
+  "you_are_not_eligible_to_change_any_name_or_your_profile_photo": "You are not eligible to change any name or your profile photo",
 
   //add new kids page
   "full_name": "Full Name",
@@ -351,11 +353,8 @@ Map<String, String> enUs = {
   "no_transaction": "No transaction",
 
 //Asset Screen
-  "smart_wallet": "SmartWallet",
+  "smart_wallet": "Smart Wallet",
   "withdraw": "Withdraw",
   "balances": "Balances",
   "search": "Search",
-
-//smart card screen  
-  "smart_card": "Smart Card",
 };

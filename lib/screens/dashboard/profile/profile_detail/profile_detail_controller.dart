@@ -3,6 +3,7 @@ import 'dart:io';
 
 import 'package:bps_mobile/common/methods.dart';
 import 'package:bps_mobile/common/widget/app_image_cropper.dart';
+import 'package:bps_mobile/common/widget/common_toast.dart' show showSuccessToast;
 import 'package:bps_mobile/common/widget/media_picker.dart';
 import 'package:bps_mobile/screens/auth/model/login_with_pin_model.dart';
 import 'package:bps_mobile/screens/dashboard/profile/api.dart';
@@ -46,6 +47,11 @@ class ProfileDetailController extends GetxController {
   }
 
   Future<void> onProfileImgSelect() async {
+    if(userData?.role == "KID"){
+      showSuccessToast("you_are_not_eligible_to_change_any_name_or_your_profile_photo".tr);
+      return;
+    }
+
     loader = true;
     update(['loader']);
 
@@ -73,6 +79,11 @@ class ProfileDetailController extends GetxController {
   }
 
   Future<void> onAddNameTap() async {
+    if(userData?.role == "KID"){
+      showSuccessToast("you_are_not_eligible_to_change_any_name_or_your_profile_photo".tr);
+      return;
+    }
+
     final result = await openEditNameDialog(
       fName: firstName,
       lName: lastName,

@@ -4,6 +4,7 @@ import 'package:bps_mobile/common/widget/common_widget.dart';
 import 'package:bps_mobile/common/widget/sizer.dart';
 import 'package:bps_mobile/screens/buy_sell/buy_sell_page.dart';
 import 'package:bps_mobile/screens/dashboard/trade/model/trade_coin_model.dart';
+import 'package:bps_mobile/screens/dashboard/trade/trade_controller.dart';
 import 'package:bps_mobile/utils/color_res.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -21,12 +22,13 @@ class CryptoItem extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     const isPositive = true;
+    final TradeController controller = Get.find<TradeController>();
     return InkWell(
       onTap: () {
         if (fromSearch == true) {
           Get.back();
         }
-        Get.to(() => const BuySellPage());
+        controller.onItemTap(coinData);
       },
       child: Padding(
         padding: const EdgeInsets.all(12),
@@ -52,7 +54,7 @@ class CryptoItem extends StatelessWidget {
                     style: styleW600S13.copyWith(color: ColorRes.darkBlue3),
                   ),
                   Text(
-                    'Vol \$${coinData?.price ?? 0}',
+                    (coinData?.price ?? 0).toString(),
                     style: styleW400S12.copyWith(color: ColorRes.grey10),
                   ),
                 ],

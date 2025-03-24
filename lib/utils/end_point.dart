@@ -11,8 +11,7 @@ class EndPoints {
   static const login = "$v1User/login";
   static const loginOtp = "$v1User/login/otp";
   static const loginPin = "$v1User/login/pin";
-  static const supports =
-      "$v1User/supports"; // this api is for get list of all ticket
+  static const supports = "$v1User/supports"; // this api is for get list of all ticket
   static const support = "$v1User/support"; // this api is for create ticket
   static const kyc = "$v1User/kyc";
   static const changePin = "$v1User/change-pin";

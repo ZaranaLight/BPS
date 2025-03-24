@@ -150,6 +150,7 @@ Map<String, String> esES = {
   "yes_delete": "Si, eliminar",
   "no": "No",
   "your_kyc_process_is_already_completed": "Su proceso de KYC ya está completado",
+  "you_are_not_eligible_to_proceed_with_KYC": "No es elegible para continuar con KYC",
   "home": "Hogar",
   "asset": "Activos",
   "trade": "Comercio",
@@ -160,6 +161,8 @@ Map<String, String> esES = {
   "kids": "Niños",
   "sendPay": "Enviar",
   "sell": "Vender",
+  "you_are_not_eligible_to_buy_or_sell": "No eres elegible para comprar o vender",
+  "you_are_not_eligible_to_change_any_name_or_your_profile_photo": "No eres elegible para cambiar ningún nombre ni tu foto de perfil",
   "deposit": "Depósito",
   "buy": "Comprar",
   "markets": "Mercados",
@@ -265,5 +268,9 @@ Map<String, String> esES = {
   "your_top-up_of_\$300_has_been_successful": "Su recarga de \$300 ha tenido éxito.",
   "are_you_sure_you_want_to_remove_your_kid": "¿Estás seguro, quieres quitar a tu hijo?",
   "kid_details": "Detalles del niño",
-  "no_transaction": "Sin transacción"
+  "no_transaction": "Sin transacción",
+  "smart_wallet": "Cartera inteligente",
+  "withdraw": "Retirar",
+  "balances": "Saldos",
+  "search": "Buscar"
 };

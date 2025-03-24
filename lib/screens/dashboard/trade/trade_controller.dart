@@ -1,6 +1,8 @@
 import 'package:bps_mobile/common/widget/common_toast.dart';
+import 'package:bps_mobile/screens/buy_sell/buy_sell_page.dart';
 import 'package:bps_mobile/screens/dashboard/trade/api.dart';
 import 'package:bps_mobile/screens/dashboard/trade/model/trade_coin_model.dart';
+import 'package:bps_mobile/utils/global_data.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
@@ -87,10 +89,21 @@ class TradeController extends GetxController
   bool tradeApiCalling = false;
 
   bool favoriteApiCalling = false;
+  int currentTabIndex = 0;
 
   @override
   void onInit() {
-    tabController = TabController(length: 3, vsync: this);
+    tabController = TabController(length: 3, vsync: this)
+      ..addListener(() {
+        if (currentTabIndex != tabController.index) {
+          currentTabIndex = tabController.index;
+          if (currentTabIndex == 0) {
+            getCoinList(resetData: true);
+          } else if (currentTabIndex == 1) {
+            getFavCoinList(resetData: true);
+          }
+        }
+      });
     init();
     super.onInit();
   }
@@ -113,7 +126,7 @@ class TradeController extends GetxController
         loader = true;
         update(["trade_controller"]);
       }
-      final int currentPage = int.tryParse(tradeCoinModel?.page ?? "") ?? 1;
+      final int currentPage = tradeCoinModel?.page ?? 1;
       final model = await TradeApi.getCoinList(
         page: resetData ? 1 : currentPage + 1,
       );
@@ -147,7 +160,7 @@ class TradeController extends GetxController
         loader = true;
         update(["trade_controller"]);
       }
-      final int currentPage = int.tryParse(favoritesModel?.page ?? "") ?? 1;
+      final int currentPage = favoritesModel?.page ?? 1;
       final model = await TradeApi.getFavCoinList(
         page: resetData ? 1 : currentPage + 1,
       );
@@ -168,6 +181,17 @@ class TradeController extends GetxController
     loader = false;
     favoriteApiCalling = false;
     update(["trade_controller"]);
+  }
+
+  Future<void> onItemTap(TradeCoinData? tradeCoinData) async {
+    GlobalData.favoriteCoinValue = false;
+    await Get.to(
+      () => const BuySellPage(),
+      arguments: tradeCoinData,
+    );
+    if (GlobalData.favoriteCoinValue) {
+      getFavCoinList(resetData: true);
+    }
   }
 }
 

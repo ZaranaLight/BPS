@@ -16,43 +16,46 @@ class SelectNetworkBottomsheet extends StatelessWidget {
         color: Colors.white,
         borderRadius: BorderRadius.vertical(top: Radius.circular(25)),
       ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Center(
-            child: Container(
-              height: 6.hh,
-              width: 64.ww,
-              decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(8),
-                color: ColorRes.black2,
+      child: SafeArea(
+        top: false,
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Center(
+              child: Container(
+                height: 6.hh,
+                width: 64.ww,
+                decoration: BoxDecoration(
+                  borderRadius: BorderRadius.circular(8),
+                  color: ColorRes.black2,
+                ),
               ),
             ),
-          ),
-          SizedBox(height: 31.hh),
-          Center(
-            child: Text(
-              "choose_network".tr,
-              style: styleW600S24.copyWith(color: ColorRes.darkBlue3),
+            SizedBox(height: 31.hh),
+            Center(
+              child: Text(
+                "choose_network".tr,
+                style: styleW600S24.copyWith(color: ColorRes.darkBlue3),
+              ),
             ),
-          ),
-          SizedBox(height: 31.hh),
-          const _Tile(
-            title: "BTC(SegWit)",
-            subTitle: "1 block confirmation/s\nMin. deposit>0.00000002 BTC",
-          ),
-          SizedBox(height: 31.hh),
-          const _Tile(
-            title: "Bitcoin",
-            subTitle: "1 block confirmation/s\nMin. deposit>0.00000002 BTC",
-          ),
-          SizedBox(height: 31.hh),
-          const _Tile(
-            title: "Lightning network",
-            subTitle: "1 block confirmation/s\nMin. deposit>0.00000002 BTC",
-          ),
-        ],
+            SizedBox(height: 31.hh),
+            const _Tile(
+              title: "BTC(SegWit)",
+              subTitle: "1 block confirmation/s\nMin. deposit>0.00000002 BTC",
+            ),
+            SizedBox(height: 31.hh),
+            const _Tile(
+              title: "Bitcoin",
+              subTitle: "1 block confirmation/s\nMin. deposit>0.00000002 BTC",
+            ),
+            SizedBox(height: 31.hh),
+            const _Tile(
+              title: "Lightning network",
+              subTitle: "1 block confirmation/s\nMin. deposit>0.00000002 BTC",
+            ),
+          ],
+        ),
       ),
     );
   }

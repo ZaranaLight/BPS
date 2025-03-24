@@ -11,7 +11,7 @@ import 'package:dropdown_search/dropdown_search.dart';
 import 'package:bps_mobile/screens/pay/scan_pay_page.dart';
 import 'package:bps_mobile/common/widget/common_widget.dart';
 import 'package:bps_mobile/screens/receive/receive_page.dart';
-import 'package:bps_mobile/screens/asset_screen/asset_con.dart';
+import 'package:bps_mobile/screens/asset_screen/asset_controller.dart';
 import 'package:bps_mobile/screens/asset_screen/widget/balance_list.dart';
 import 'package:bps_mobile/screens/dashboard/home/widget/home_decorated_box.dart';
 
@@ -29,22 +29,11 @@ class AssetsScreen extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Row(
+              const Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  const SvgAsset(
+                  SvgAsset(
                     imagePath: AssetRes.appLogo,
-                  ),
-                  InkWell(
-                    onTap: () {
-                      Get.back();
-                    },
-                    child: Text(
-                      "back".tr,
-                      style: styleW500S14.copyWith(
-                        color: ColorRes.grey,
-                      ),
-                    ),
                   ),
                 ],
               ),
@@ -112,86 +101,96 @@ class AssetsScreen extends StatelessWidget {
                 ),
               ),
               16.hh.spaceVertical,
-              controller.isSearching
-                  ? TextFormField(
-                      controller: controller.searchController,
-                      autofocus: true,
-                      decoration: InputDecoration(
-                        hintText: "eg. BTC, ETH...",
-                        hintStyle: styleW400S16,
-                        prefixIcon: SizedBox(
-                          height: 22.hh,
-                          width: 22.hh,
-                          child: const Center(
-                            child: SvgAsset(
-                              imagePath: AssetRes.searchIcon,
-                            ),
-                          ),
-                        ),
-                        suffixIcon: InkWell(
-                          onTap: () {
-                            controller.onChangeSearching();
-                          },
-                          child: Container(
-                            margin: const EdgeInsets.all(14),
-                            padding: const EdgeInsets.all(5),
-                            decoration: BoxDecoration(
-                              shape: BoxShape.circle,
-                              border: Border.all(
-                                color: ColorRes.black,
-                              ),
-                            ),
-                            child: const SvgAsset(
-                              imagePath: AssetRes.closeIcon,
-                            ),
-                          ),
-                        ),
-                        fillColor: ColorRes.lightBlue,
-                        filled: true,
-                        contentPadding: EdgeInsets.zero,
-                        border: const OutlineInputBorder(
-                          borderSide: BorderSide(
-                            color: ColorRes.grey13,
-                            width: 1,
-                          ),
-                          borderRadius: BorderRadius.all(Radius.circular(10)),
-                        ),
-                        focusedErrorBorder: const OutlineInputBorder(
-                          borderSide: BorderSide(
-                            color: ColorRes.grey13,
-                            width: 1,
-                          ),
-                          borderRadius: BorderRadius.all(Radius.circular(10)),
-                        ),
-                      ),
-                    )
-                  : Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: [
-                        Text("balances".tr, style: styleW600S16),
-                        InkWell(
-                          onTap: () {
-                            controller.onChangeSearching();
-                          },
-                          child: Row(
-                            children: [
-                              SvgAsset(
+              AnimatedSwitcher(
+                duration: const Duration(milliseconds: 300),
+                transitionBuilder: (child, animation) {
+                  return FadeTransition(opacity: animation, child: child);
+                },
+                child: controller.isSearching
+                    ? TextFormField(
+                        key: const ValueKey(1),
+                        controller: controller.searchController,
+                        autofocus: true,
+                        decoration: InputDecoration(
+                          hintText: "eg. BTC, ETH...",
+                          hintStyle: styleW400S16,
+                          prefixIcon: SizedBox(
+                            height: 22.hh,
+                            width: 22.hh,
+                            child: const Center(
+                              child: SvgAsset(
                                 imagePath: AssetRes.searchIcon,
-                                color: ColorRes.black2.withValues(alpha: 0.5),
-                                height: 18.ww,
                               ),
-                              SizedBox(width: 3.ww),
-                              Text(
-                                "search".tr,
-                                style: styleW400S14.copyWith(
-                                  color: ColorRes.black2.withValues(alpha: 0.5),
+                            ),
+                          ),
+                          suffixIcon: InkWell(
+                            onTap: () {
+                              controller.onChangeSearching();
+                            },
+                            child: Container(
+                              margin: const EdgeInsets.all(14),
+                              padding: const EdgeInsets.all(5),
+                              decoration: BoxDecoration(
+                                shape: BoxShape.circle,
+                                border: Border.all(
+                                  color: ColorRes.black,
                                 ),
                               ),
-                            ],
+                              child: const SvgAsset(
+                                imagePath: AssetRes.closeIcon,
+                              ),
+                            ),
+                          ),
+                          fillColor: ColorRes.lightBlue,
+                          filled: true,
+                          contentPadding: EdgeInsets.zero,
+                          border: const OutlineInputBorder(
+                            borderSide: BorderSide(
+                              color: ColorRes.grey13,
+                              width: 1,
+                            ),
+                            borderRadius: BorderRadius.all(Radius.circular(10)),
+                          ),
+                          focusedErrorBorder: const OutlineInputBorder(
+                            borderSide: BorderSide(
+                              color: ColorRes.grey13,
+                              width: 1,
+                            ),
+                            borderRadius: BorderRadius.all(Radius.circular(10)),
                           ),
                         ),
-                      ],
-                    ),
+                      )
+                    : Row(
+                        key: const ValueKey(2),
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          Text("balances".tr, style: styleW600S16),
+                          InkWell(
+                            onTap: () {
+                              controller.onChangeSearching();
+                            },
+                            child: Row(
+                              children: [
+                                SvgAsset(
+                                  imagePath: AssetRes.searchIcon,
+                                  color:
+                                      ColorRes.black2.withValues(alpha: 0.5),
+                                  height: 18.ww,
+                                ),
+                                SizedBox(width: 3.ww),
+                                Text(
+                                  "search".tr,
+                                  style: styleW400S14.copyWith(
+                                    color:
+                                        ColorRes.black2.withValues(alpha: 0.5),
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+                        ],
+                      ),
+              ),
               5.hh.spaceVertical,
               const CoinBalancesListView()
             ],

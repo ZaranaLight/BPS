@@ -1,5 +1,5 @@
+import 'package:bps_mobile/common/methods.dart';
 import 'package:bps_mobile/common/widget/common_widget.dart';
-import 'package:bps_mobile/common/widget/red_alert_dialog.dart';
 import 'package:bps_mobile/screens/kids/kids_screen/kids_controller.dart';
 import 'package:bps_mobile/screens/kids/kids_screen/widgets/deduct_bottom_sheet.dart';
 import 'package:bps_mobile/screens/kids/kids_screen/widgets/setlimit_bottom_sheet.dart';
@@ -37,17 +37,6 @@ class SmartCardScreen extends StatelessWidget {
                       Text(
                         "smart_card".tr,
                         style: styleW600S20,
-                      ),
-                      InkWell(
-                        onTap: () {
-                          Get.back();
-                        },
-                        child: Text(
-                          "back".tr,
-                          style: styleW500S14.copyWith(
-                            color: ColorRes.grey,
-                          ),
-                        ),
                       ),
                     ],
                   ),
@@ -144,6 +133,7 @@ class SmartCardScreen extends StatelessWidget {
                         ),
                       ),
                       12.hh.spaceVertical,
+                      userData?.role == "KID" ? const SizedBox():
                       Padding(
                         padding: const EdgeInsets.symmetric(horizontal: 20),
                         child: Row(

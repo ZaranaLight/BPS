@@ -1,3 +1,4 @@
+import 'package:bps_mobile/common/methods.dart';
 import 'package:bps_mobile/common/styles.dart';
 import 'package:bps_mobile/common/widget/common_widget.dart';
 import 'package:bps_mobile/common/widget/sizer.dart';
@@ -70,6 +71,7 @@ class MoreShit extends StatelessWidget {
                               "business".tr,
                               controller.onBusinessSelect,
                             ),
+                            userData?.role == "KID" ? const SizedBox():
                             decoratedTile(
                               AssetRes.kidsIcon,
                               "kids".tr,

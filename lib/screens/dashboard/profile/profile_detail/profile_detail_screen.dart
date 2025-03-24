@@ -33,6 +33,7 @@ class ProfileDetailScreen extends StatelessWidget {
               ),
               child: CommonAppButton(
                 height: 61,
+                padding: EdgeInsets.zero,
                 title: "continue".tr,
                 enabled: controller.isContinueBtnEnable,
                 onTap: controller.onContinueTap,

@@ -1,12 +1,13 @@
 import 'dart:math';
 
+import 'package:bps_mobile/common/extansions.dart';
+import 'package:bps_mobile/common/loader.dart' show StackedLoader;
 import 'package:bps_mobile/common/styles.dart';
 import 'package:bps_mobile/common/widget/app_logo_widget.dart';
 import 'package:bps_mobile/common/widget/common_app_button.dart';
 import 'package:bps_mobile/common/widget/common_widget.dart';
 import 'package:bps_mobile/common/widget/sizer.dart';
 import 'package:bps_mobile/screens/buy_sell/buy_sell_controller.dart';
-import 'package:bps_mobile/screens/dashboard/trade/trade_controller.dart';
 import 'package:bps_mobile/utils/asset_res.dart';
 import 'package:bps_mobile/utils/color_res.dart';
 import 'package:flutter/material.dart';
@@ -14,309 +15,303 @@ import 'package:flutter_inappwebview/flutter_inappwebview.dart';
 import 'package:get/get.dart';
 
 class BuySellPage extends StatelessWidget {
-  const BuySellPage({super.key, this.crypto});
-  final Crypto? crypto;
+  const BuySellPage({super.key,});
+
 
   @override
   Widget build(BuildContext context) {
     Get.put(BuySellController());
     return Scaffold(
       body: GetBuilder<BuySellController>(
-        id: "buy_sell_controller",
+        id: "buy_sell",
         init: BuySellController(),
         builder: (controller) {
           return SafeArea(
             bottom: false,
-            child: Stack(
-              alignment: Alignment.bottomCenter,
-              children: [
-                Column(
-                  children: [
-                    Padding(
-                      padding: const EdgeInsets.all(16.0),
-                      child: Row(
-                        children: [
-                          const AppLogoWidget(),
-                          const Spacer(),
-                          TextButton(
-                              onPressed: () {
-                                Get.back();
-                              },
-                              child: Text(
-                                "back".tr,
-                                style: styleW500S14.copyWith(
-                                    color: ColorRes.grey11),
-                              ))
-                        ],
-                      ),
-                    ),
-                    Expanded(
-                      child: ListView(
-                        shrinkWrap: true,
-                        padding: const EdgeInsets.symmetric(horizontal: 16),
-                        children: [
-                          Row(
-                            children: [
-                              SizedBox(
-                                width: 50.ww,
-                                height: 30.hh,
-                                child: const Stack(
-                                  children: [
-                                    Positioned(
-                                      left: 20,
-                                      child: CircleAvatar(
-                                        radius: 15,
-                                        backgroundColor: Colors.red,
-                                      ),
-                                    ),
-                                    Positioned(
-                                      left: 0,
-                                      child: CircleAvatar(
-                                        radius: 15,
-                                        backgroundColor: Colors.blue,
-                                      ),
-                                    ),
-                                  ],
-                                ),
-                              ),
-                              SizedBox(
-                                width: 8.ww,
-                              ),
-                              Text(
-                                "Solana (SOL) / Theter (USDT)",
-                                style: styleW600S16.copyWith(
-                                    color: ColorRes.darkBlue3),
-                              ),
-                            ],
-                          ),
-                          const SizedBox(
-                            height: 10,
-                          ),
-                          Row(
-                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                            children: [
-                              Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                mainAxisSize: MainAxisSize.min,
-                                children: [
-                                  Text(
-                                    "\$3,458.23",
-                                    style: styleW600S24.copyWith(fontSize: 32),
-                                  ),
-                                  Row(
-                                    mainAxisSize: MainAxisSize.min,
-                                    children: [
-                                      const SvgAsset(
-                                          imagePath: AssetRes.chartIcon),
-                                      Text(
-                                        "\$1,321.41(27.05%)",
-                                        style: styleW400S14.copyWith(
-                                          color: ColorRes.green6,
-                                        ),
-                                      ),
-                                    ],
-                                  ),
-                                ],
-                              ),
-                              SizedBox(
-                                width: 128.ww,
-                                child: Column(
-                                  children: [
-                                    Row(
-                                        mainAxisAlignment:
-                                            MainAxisAlignment.spaceBetween,
-                                        children: [
-                                          Text(
-                                            "24h Vol",
-                                            style: styleW400S10.copyWith(
-                                              color: ColorRes.grey9,
-                                            ),
-                                          ),
-                                          Text(
-                                            "\$1,928,868,652",
-                                            style: styleW600S10.copyWith(
-                                              color: ColorRes.grey9,
-                                            ),
-                                          ),
-                                        ]),
-                                    const SizedBox(height: 4),
-                                    Row(
-                                        mainAxisAlignment:
-                                            MainAxisAlignment.spaceBetween,
-                                        children: [
-                                          Text(
-                                            "24h Vol",
-                                            style: styleW400S10.copyWith(
-                                              color: ColorRes.grey9,
-                                            ),
-                                          ),
-                                          Text(
-                                            "\$1,928,868,652",
-                                            style: styleW600S10.copyWith(
-                                              color: ColorRes.grey9,
-                                            ),
-                                          ),
-                                        ]),
-                                    const SizedBox(height: 4),
-                                    Row(
-                                        mainAxisAlignment:
-                                            MainAxisAlignment.spaceBetween,
-                                        children: [
-                                          Text(
-                                            "24h Vol",
-                                            style: styleW400S10.copyWith(
-                                              color: ColorRes.grey9,
-                                            ),
-                                          ),
-                                          Text(
-                                            "\$1,928,868,652",
-                                            style: styleW600S10.copyWith(
-                                              color: ColorRes.grey9,
-                                            ),
-                                          ),
-                                        ]),
-                                  ],
-                                ),
-                              )
-                            ],
-                          ),
-
-                          SizedBox(
-                            height: 400,
-                            width: MediaQuery.of(context).size.width,
-                            child: InAppWebView(
-                              initialData: InAppWebViewInitialData(data: controller.chartScript),
-                            ),
-                          ),
-
-                         /* const Divider(),
-                          Builder(builder: (context) {
-                            Map<String, double> data = {
-                              'Today': 0.25,
-                              '7d': 8.83,
-                              '30d': 70.64,
-                              '90d': 202.29,
-                              '180d': 182.09,
-                              '1y': 344.51,
-                            };
-
-                            return Row(
-                              mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                              children: List.generate(
-                                data.length,
-                                (index) {
-                                  return Column(
-                                    crossAxisAlignment:
-                                        CrossAxisAlignment.start,
-                                    children: [
-                                      Text(data.keys.toList()[index],
-                                          style: styleW400S10.copyWith(
-                                            color: ColorRes.grey3,
-                                          )),
-                                      Text(
-                                        "${data.values.toList()[index]}%",
-                                        style: styleW400S10.copyWith(
-                                          color: ColorRes.green3,
-                                        ),
-                                      ),
-                                    ],
-                                  );
+            child: StackedLoader(
+              loading: controller.loader,
+              child: Stack(
+                alignment: Alignment.bottomCenter,
+                children: [
+                  Column(
+                    children: [
+                      Padding(
+                        padding: const EdgeInsets.all(16.0),
+                        child: Row(
+                          children: [
+                            const AppLogoWidget(),
+                            const Spacer(),
+                            TextButton(
+                                onPressed: () {
+                                  Get.back();
                                 },
-                              ),
-                            );
-                          }),
-                          const SizedBox(height: 15),
-                          Container(
-                            height: 48.hh,
-                            decoration: BoxDecoration(
-                              color: ColorRes.buttonColor.withValues(alpha:0.23),
-                              borderRadius: BorderRadius.circular(10),
-                              boxShadow: const [
-                                BoxShadow(
-                                  color: Color(
-                                      0x26FFFFFF), // The hexadecimal value #FFFFFF26
-                                  offset: Offset(0, 1.61), // X and Y offset
-                                  blurRadius: 5.65, // Blur radius
-                                  spreadRadius: 0, // Spread radius
+                                child: Text(
+                                  "back".tr,
+                                  style: styleW500S14.copyWith(
+                                      color: ColorRes.grey11),
+                                ))
+                          ],
+                        ),
+                      ),
+                      Expanded(
+                        child: ListView(
+                          shrinkWrap: true,
+                          padding: const EdgeInsets.symmetric(horizontal: 16),
+                          children: [
+                            Row(
+                              children: [
+                                SvgNetwork(
+                                  url: controller.coinData?.baseCurrencyIconUrl,
+                                  height: 25,
+                                ),
+                                SizedBox(
+                                  width: 8.ww,
+                                ),
+                                Text(
+                                  controller.coinData?.getPairSlugFormat ?? "",
+                                  style: styleW600S16.copyWith(
+                                      color: ColorRes.darkBlue3),
+                                ),
+                                const Spacer(),
+                                InkWell(
+                                  onTap: () {
+                                    controller.addRemoveFavoriteBtn(id: (controller.coinData?.id ?? 0).toString());
+                                  },
+                                  child: const SvgAsset(
+                                      imagePath: AssetRes.favouriteOutlineIcon,
+                                  ),
                                 ),
                               ],
                             ),
-                            child: Row(
-                              mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                              children: List.generate(
-                                controller.timeFilters.length,
-                                (index) {
-                                  bool isSelected =
-                                      controller.timeFilters[index] ==
-                                          controller.selectedTimeFilter;
-                                  return InkWell(
-                                    onTap: () {
-                                      controller.selectedTimeFilter =
-                                          controller.timeFilters[index];
-                                      controller
-                                          .update(["buy_sell_controller"]);
-                                    },
-                                    child: Container(
-                                      width: 55,
-                                      height: 33,
-                                      decoration: isSelected
-                                          ? BoxDecoration(
-                                              color: ColorRes.buttonColor,
-                                              borderRadius:
-                                                  BorderRadius.circular(8),
-                                            )
-                                          : null,
-                                      child: Center(
-                                        child: Text(
-                                          controller.timeFilters[index],
-                                          style: styleW500S13.copyWith(
-                                            color: isSelected
-                                                ? ColorRes.white
-                                                : ColorRes.black2,
+                            const SizedBox(
+                              height: 10,
+                            ),
+                            Row(
+                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                              children: [
+                                Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  mainAxisSize: MainAxisSize.min,
+                                  children: [
+                                    Text(
+                                      (controller.coinData?.price ?? 0).toString(),
+                                      style: styleW600S24.copyWith(fontSize: 32),
+                                    ),
+                                    Row(
+                                      mainAxisSize: MainAxisSize.min,
+                                      children: [
+                                        const SvgAsset(
+                                            imagePath: AssetRes.chartIcon),
+                                        Text(
+                                          "\$1,321.41(27.05%)",
+                                          style: styleW400S14.copyWith(
+                                            color: ColorRes.green6,
+                                          ),
+                                        ),
+                                      ],
+                                    ),
+                                  ],
+                                ),
+                                SizedBox(
+                                  width: 128.ww,
+                                  child: Column(
+                                    children: [
+                                      Row(
+                                          mainAxisAlignment:
+                                              MainAxisAlignment.spaceBetween,
+                                          children: [
+                                            Text(
+                                              "24h Vol",
+                                              style: styleW400S10.copyWith(
+                                                color: ColorRes.grey9,
+                                              ),
+                                            ),
+                                            Text(
+                                              "\$1,928,868,652",
+                                              style: styleW600S10.copyWith(
+                                                color: ColorRes.grey9,
+                                              ),
+                                            ),
+                                          ]),
+                                      const SizedBox(height: 4),
+                                      Row(
+                                          mainAxisAlignment:
+                                              MainAxisAlignment.spaceBetween,
+                                          children: [
+                                            Text(
+                                              "24h Vol",
+                                              style: styleW400S10.copyWith(
+                                                color: ColorRes.grey9,
+                                              ),
+                                            ),
+                                            Text(
+                                              "\$1,928,868,652",
+                                              style: styleW600S10.copyWith(
+                                                color: ColorRes.grey9,
+                                              ),
+                                            ),
+                                          ]),
+                                      const SizedBox(height: 4),
+                                      Row(
+                                          mainAxisAlignment:
+                                              MainAxisAlignment.spaceBetween,
+                                          children: [
+                                            Text(
+                                              "24h Vol",
+                                              style: styleW400S10.copyWith(
+                                                color: ColorRes.grey9,
+                                              ),
+                                            ),
+                                            Text(
+                                              "\$1,928,868,652",
+                                              style: styleW600S10.copyWith(
+                                                color: ColorRes.grey9,
+                                              ),
+                                            ),
+                                          ]),
+                                    ],
+                                  ),
+                                )
+                              ],
+                            ),
+                            SizedBox(
+                              height: 400,
+                              width: MediaQuery.of(context).size.width,
+                              child: InAppWebView(
+                                initialData: InAppWebViewInitialData(
+                                    data: controller.chartScript),
+                              ),
+                            ),
+
+                            /* const Divider(),
+                            Builder(builder: (context) {
+                              Map<String, double> data = {
+                                'Today': 0.25,
+                                '7d': 8.83,
+                                '30d': 70.64,
+                                '90d': 202.29,
+                                '180d': 182.09,
+                                '1y': 344.51,
+                              };
+
+                              return Row(
+                                mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                                children: List.generate(
+                                  data.length,
+                                  (index) {
+                                    return Column(
+                                      crossAxisAlignment:
+                                          CrossAxisAlignment.start,
+                                      children: [
+                                        Text(data.keys.toList()[index],
+                                            style: styleW400S10.copyWith(
+                                              color: ColorRes.grey3,
+                                            )),
+                                        Text(
+                                          "${data.values.toList()[index]}%",
+                                          style: styleW400S10.copyWith(
+                                            color: ColorRes.green3,
+                                          ),
+                                        ),
+                                      ],
+                                    );
+                                  },
+                                ),
+                              );
+                            }),
+                            const SizedBox(height: 15),
+                            Container(
+                              height: 48.hh,
+                              decoration: BoxDecoration(
+                                color: ColorRes.buttonColor.withValues(alpha:0.23),
+                                borderRadius: BorderRadius.circular(10),
+                                boxShadow: const [
+                                  BoxShadow(
+                                    color: Color(
+                                        0x26FFFFFF), // The hexadecimal value #FFFFFF26
+                                    offset: Offset(0, 1.61), // X and Y offset
+                                    blurRadius: 5.65, // Blur radius
+                                    spreadRadius: 0, // Spread radius
+                                  ),
+                                ],
+                              ),
+                              child: Row(
+                                mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                                children: List.generate(
+                                  controller.timeFilters.length,
+                                  (index) {
+                                    bool isSelected =
+                                        controller.timeFilters[index] ==
+                                            controller.selectedTimeFilter;
+                                    return InkWell(
+                                      onTap: () {
+                                        controller.selectedTimeFilter =
+                                            controller.timeFilters[index];
+                                        controller
+                                            .update(["buy_sell_controller"]);
+                                      },
+                                      child: Container(
+                                        width: 55,
+                                        height: 33,
+                                        decoration: isSelected
+                                            ? BoxDecoration(
+                                                color: ColorRes.buttonColor,
+                                                borderRadius:
+                                                    BorderRadius.circular(8),
+                                              )
+                                            : null,
+                                        child: Center(
+                                          child: Text(
+                                            controller.timeFilters[index],
+                                            style: styleW500S13.copyWith(
+                                              color: isSelected
+                                                  ? ColorRes.white
+                                                  : ColorRes.black2,
+                                            ),
                                           ),
                                         ),
                                       ),
-                                    ),
-                                  );
-                                },
+                                    );
+                                  },
+                                ),
                               ),
+                            ),*/
+                            SizedBox(
+                              height: 16.hh,
                             ),
-                          ),*/
-                          SizedBox(
-                            height: 16.hh,
-                          ),
-                          Container(
-                            clipBehavior: Clip.antiAlias,
-                            decoration: BoxDecoration(
-                                color: ColorRes.white,
-                                borderRadius: BorderRadius.circular(11)),
-                            child: Row(
-                              children: List.generate(
-                                TabEnum.values.length,
-                                (index) => Expanded(
-                                  child: InkWell(
-                                    onTap: () {
-                                      controller.selectedTab =
-                                          TabEnum.values[index];
-                                      controller
-                                          .update(["buy_sell_controller"]);
-                                    },
-                                    child: Container(
-                                      padding: const EdgeInsets.symmetric(
-                                          vertical: 12),
-                                      color: controller.selectedTab ==
-                                              TabEnum.values[index]
-                                          ? ColorRes.buttonColor
-                                              .withValues(alpha:.23)
-                                          : Colors.white,
-                                      child: Center(
-                                        child: Text(
-                                          TabEnum.values[index].name.tr,
-                                          style: styleW400S11.copyWith(
-                                            color: controller.selectedTab ==
-                                                    TabEnum.values[index]
-                                                ? ColorRes.buttonColor
-                                                : ColorRes.grey10,
+                            Container(
+                              clipBehavior: Clip.antiAlias,
+                              decoration: BoxDecoration(
+                                  color: ColorRes.white,
+                                  borderRadius: BorderRadius.circular(11),),
+                              child: Row(
+                                children: List.generate(
+                                  TabEnum.values.length,
+                                  (index) => Expanded(
+                                    child: InkWell(
+                                      onTap: () {
+                                        controller.selectedTab =
+                                            TabEnum.values[index];
+                                        controller
+                                            .update(["buy_sell_controller"]);
+                                      },
+                                      child: Container(
+                                        padding: const EdgeInsets.symmetric(
+                                            vertical: 12),
+                                        color: controller.selectedTab ==
+                                                TabEnum.values[index]
+                                            ? ColorRes.buttonColor
+                                                .withValues(alpha: .23)
+                                            : Colors.white,
+                                        child: Center(
+                                          child: Text(
+                                            TabEnum.values[index].name.tr,
+                                            style: styleW400S11.copyWith(
+                                              color: controller.selectedTab ==
+                                                      TabEnum.values[index]
+                                                  ? ColorRes.buttonColor
+                                                  : ColorRes.grey10,
+                                            ),
                                           ),
                                         ),
                                       ),
@@ -325,68 +320,68 @@ class BuySellPage extends StatelessWidget {
                                 ),
                               ),
                             ),
-                          ),
-                          if (controller.selectedTab == TabEnum.orderBook)
-                            _OrderBookWidget(),
-                          if (controller.selectedTab == TabEnum.openOrder)
-                            TradeDataTable(),
-                          if (controller.selectedTab == TabEnum.tradeHistory)
-                            _TradeHistoryWidget(),
-                          SizedBox(
-                            height: 88.hh,
-                          ),
-                        ],
-                      ),
-                    ),
-                  ],
-                ),
-                Container(
-                  padding:
-                      const EdgeInsets.symmetric(vertical: 18, horizontal: 21),
-                  height: 88.hh,
-                  width: 100.w,
-                  decoration: const BoxDecoration(
-                    color: ColorRes.white,
-                    borderRadius: BorderRadius.vertical(
-                      top: Radius.circular(16),
-                    ),
-                    boxShadow: [
-                      BoxShadow(
-                        color: Color(
-                            0x24000000), // The hexadecimal value #00000024
-                        offset: Offset(0, -9), // X and Y offset
-                        blurRadius: 47.1, // Blur radius
-                        spreadRadius: 0, // Spread radius
+                            if (controller.selectedTab == TabEnum.orderBook)
+                              _OrderBookWidget(),
+                            if (controller.selectedTab == TabEnum.openOrder)
+                              TradeDataTable(),
+                            if (controller.selectedTab == TabEnum.tradeHistory)
+                              _TradeHistoryWidget(),
+                            SizedBox(
+                              height: 88.hh,
+                            ),
+                          ],
+                        ),
                       ),
                     ],
                   ),
-                  child: Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceAround,
-                    children: [
-                      CommonAppButton(
-                        title: "sell".tr,
-                        height: 52.hh,
-                        width: 153.ww,
-                        padding: EdgeInsets.zero,
-                        bgColor: ColorRes.lightBlue2,
-                        style:
-                            styleW500S14.copyWith(color: ColorRes.buttonColor),
-                        onTap: controller.onSellClicked,
+                  Container(
+                    padding:
+                        const EdgeInsets.symmetric(vertical: 18, horizontal: 21),
+                    height: 88.hh,
+                    width: 100.w,
+                    decoration: const BoxDecoration(
+                      color: ColorRes.white,
+                      borderRadius: BorderRadius.vertical(
+                        top: Radius.circular(16),
                       ),
-                      CommonAppButton(
-                        title: "buy".tr,
-                        height: 52.hh,
-                        width: 153.ww,
-                        padding: EdgeInsets.zero,
-                        bgColor: ColorRes.buttonColor,
-                        style:
-                            styleW500S14.copyWith(color: ColorRes.lightBlue2),
-                        onTap: controller.onBuyClicked,
-                      ),
-                    ],
+                      boxShadow: [
+                        BoxShadow(
+                          color: Color(
+                              0x24000000), // The hexadecimal value #00000024
+                          offset: Offset(0, -9), // X and Y offset
+                          blurRadius: 47.1, // Blur radius
+                          spreadRadius: 0, // Spread radius
+                        ),
+                      ],
+                    ),
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceAround,
+                      children: [
+                        CommonAppButton(
+                          title: "sell".tr,
+                          height: 52.hh,
+                          width: 153.ww,
+                          padding: EdgeInsets.zero,
+                          bgColor: ColorRes.lightBlue2,
+                          style:
+                              styleW500S14.copyWith(color: ColorRes.buttonColor),
+                          onTap: controller.onSellClicked,
+                        ),
+                        CommonAppButton(
+                          title: "buy".tr,
+                          height: 52.hh,
+                          width: 153.ww,
+                          padding: EdgeInsets.zero,
+                          bgColor: ColorRes.buttonColor,
+                          style:
+                              styleW500S14.copyWith(color: ColorRes.lightBlue2),
+                          onTap: controller.onBuyClicked,
+                        ),
+                      ],
+                    ),
                   ),
-                ),
-              ],
+                ],
+              ),
             ),
           );
         },
@@ -682,6 +677,7 @@ class OrderTile extends StatelessWidget {
     required this.num2,
     required this.isItGreen,
   });
+
   final double num1;
   final double num2;
   final bool isItGreen;
@@ -736,6 +732,7 @@ class TradeTile extends StatelessWidget {
     required this.num3,
     required this.isItGreen,
   });
+
   final double num1;
   final double num2;
   final double num3;
@@ -750,11 +747,11 @@ class TradeTile extends StatelessWidget {
         gradient: LinearGradient(
           colors: [
             isItGreen
-                ? ColorRes.green2.withValues(alpha:.20)
-                : ColorRes.red3.withValues(alpha:.20),
+                ? ColorRes.green2.withValues(alpha: .20)
+                : ColorRes.red3.withValues(alpha: .20),
             isItGreen
-                ? ColorRes.green2.withValues(alpha:.20)
-                : ColorRes.red3.withValues(alpha:.20),
+                ? ColorRes.green2.withValues(alpha: .20)
+                : ColorRes.red3.withValues(alpha: .20),
             Colors.transparent,
             Colors.transparent,
           ],

@@ -7,14 +7,13 @@ import 'package:bps_mobile/utils/end_point.dart';
 class TradeApi {
   static Future<TradeCoinModel?> getCoinList({
     int page = 1,
-    int pageSize = 10,
+    int pageSize = 100,
   }) async {
     try {
       final response = await ApiService.getApi(
         url: EndPoints.currencyPairList,
         queryParams: {
-          "maxPrice": 0.23,
-          "currencySlug": "TRX",
+          "currencyType": "CRYPTO",
           "page": page,
           "pageSize": pageSize,
         },
@@ -39,7 +38,7 @@ class TradeApi {
 
   static Future<TradeCoinModel?> getFavCoinList({
     int page = 1,
-    int pageSize = 10,
+    int pageSize = 50,
   }) async {
     try {
       final response = await ApiService.getApi(

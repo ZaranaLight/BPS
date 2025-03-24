@@ -141,6 +141,7 @@ class ProfilePictureBox extends StatelessWidget {
                       child: Row(
                         mainAxisSize: MainAxisSize.min,
                         children: [
+                          userData?.role == "KID" ? const SizedBox():
                           SvgAsset(
                             imagePath: !controller.isNameEditMode
                                 ? AssetRes.addCircleIcon

@@ -21,7 +21,7 @@ class CryptoList extends StatelessWidget {
       itemBuilder: (context, index) {
         if (index >= (coinModel?.data ?? []).length) {
           if ((coinModel?.totalPages ?? 0) <=
-              (int.tryParse(coinModel?.page ?? "") ?? 0)) {
+              (coinModel?.page ?? 0)) {
             return const SizedBox();
           }
           atLastIndexReached?.call();

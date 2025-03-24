@@ -50,6 +50,7 @@ class UserModel {
   dynamic bitCoinWalletAddress;
   bool? isActive;
   bool? isDeleted;
+  String? role;
   String? token;
 
   UserModel({
@@ -71,6 +72,7 @@ class UserModel {
     this.bitCoinWalletAddress,
     this.isActive,
     this.isDeleted,
+    this.role,
     this.token,
   });
 
@@ -93,6 +95,7 @@ class UserModel {
     dynamic bitCoinWalletAddress,
     bool? isActive,
     bool? isDeleted,
+    String? role,
     String? token,
   }) =>
       UserModel(
@@ -114,6 +117,7 @@ class UserModel {
         bitCoinWalletAddress: bitCoinWalletAddress ?? this.bitCoinWalletAddress,
         isActive: isActive ?? this.isActive,
         isDeleted: isDeleted ?? this.isDeleted,
+        role: role ?? this.role,
         token: token ?? this.token,
       );
 
@@ -136,6 +140,7 @@ class UserModel {
         bitCoinWalletAddress: json["BitCoinWalletAddress"],
         isActive: json["isActive"],
         isDeleted: json["isDeleted"],
+        role: json["role"],
         token: json["token"],
       );
 
@@ -158,6 +163,7 @@ class UserModel {
         "BitCoinWalletAddress": bitCoinWalletAddress,
         "isActive": isActive,
         "isDeleted": isDeleted,
+        "role": role,
         "token": token,
       };
 }

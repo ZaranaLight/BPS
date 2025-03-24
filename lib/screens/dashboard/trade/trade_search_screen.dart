@@ -109,9 +109,7 @@ class TradeSearchScreen extends StatelessWidget {
                       if (index >=
                           (controller.tradeCoinModel?.data ?? []).length) {
                         if ((controller.tradeCoinModel?.totalPages ?? 0) <=
-                            (int.tryParse(
-                                controller.tradeCoinModel?.page ?? "") ??
-                                0)) {
+                            (controller.tradeCoinModel?.page ?? 0)) {
                           return const SizedBox();
                         }
                         if (!controller.tradeApiCalling) {

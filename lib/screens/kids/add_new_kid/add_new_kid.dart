@@ -99,7 +99,7 @@ class AddNewKidScreen extends StatelessWidget {
                       addNewKidController.kidDOB = await showDatePicker(
                         context: Get.context!,
                         initialDate: DateTime.now(),
-                        firstDate: DateTime(2015, 8),
+                        firstDate: DateTime(2006, 8),
                         lastDate: DateTime.now(),
                       );
                       addNewKidController.datepick();

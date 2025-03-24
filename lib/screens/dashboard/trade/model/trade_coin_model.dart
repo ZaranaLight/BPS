@@ -8,8 +8,8 @@ String tradeCoinModelToJson(TradeCoinModel data) => json.encode(data.toJson());
 class TradeCoinModel {
   int? total;
   int? totalPages;
-  String? page;
-  String? pageSize;
+  int? page;
+  int? pageSize;
   List<TradeCoinData>? data;
 
   TradeCoinModel({
@@ -23,8 +23,8 @@ class TradeCoinModel {
   TradeCoinModel copyWith({
     int? total,
     int? totalPages,
-    String? page,
-    String? pageSize,
+    int? page,
+    int? pageSize,
     List<TradeCoinData>? data,
   }) =>
       TradeCoinModel(

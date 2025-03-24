@@ -1,10 +1,15 @@
+import 'package:bps_mobile/common/methods.dart';
 import 'package:bps_mobile/common/styles.dart';
+import 'package:bps_mobile/common/widget/common_toast.dart';
 import 'package:bps_mobile/screens/buy_sell/bottomsheet/fee_info_bottomsheet.dart';
 import 'package:bps_mobile/screens/buy_sell/bottomsheet/limit_bottomsheet.dart';
 import 'package:bps_mobile/screens/buy_sell/bottomsheet/transaction_summary_bottomsheet.dart';
 import 'package:bps_mobile/screens/buy_sell/buy_sell_page.dart';
+import 'package:bps_mobile/screens/buy_sell/buy_shell_api.dart';
 import 'package:bps_mobile/screens/buy_sell/success_page.dart';
+import 'package:bps_mobile/screens/dashboard/trade/model/trade_coin_model.dart';
 import 'package:bps_mobile/utils/color_res.dart';
+import 'package:bps_mobile/utils/global_data.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:oktoast/oktoast.dart';
@@ -31,6 +36,7 @@ enum OrderType {
 enum TabEnum { orderBook, openOrder, tradeHistory }
 
 class BuySellController extends GetxController {
+  bool loader = false;
   BuyType selectedBuyType = BuyType.limit;
   OrderType selectedOrderType = OrderType.gtc;
   TabEnum selectedTab = TabEnum.orderBook;
@@ -39,6 +45,7 @@ class BuySellController extends GetxController {
   double quantity = 59;
   double limit = 59;
   double trigger = 59;
+  TradeCoinData? coinData;
 
   bool didAgree = true;
 
@@ -52,7 +59,7 @@ class BuySellController extends GetxController {
   "symbol": "NASDAQ:AAPL",
   "interval": "D",
   "timezone": "Etc/UTC",
-  "theme": "dark",
+  "theme": "white",
   "style": "1",
   "locale": "en",
   "allow_symbol_change": true,
@@ -90,7 +97,13 @@ class BuySellController extends GetxController {
 
   @override
   void onInit() {
+    GlobalData.favoriteCoinValue = false;
     selectedTimeFilter = timeFilters[0];
+
+    if(Get.arguments is TradeCoinData){
+      coinData = Get.arguments;
+      update(["buy_sell"]);
+    }
     data = [
       ChartData('CHN', 12),
       ChartData('GER', 15),
@@ -172,6 +185,9 @@ class BuySellController extends GetxController {
   }
 
   void onBuyClicked() {
+    if(userData?.role == "KID"){
+      showSuccessToast("you_are_not_eligible_to_buy_or_sell".tr);
+    }
     isBuying = true;
     update();
     Get.bottomSheet(
@@ -181,6 +197,9 @@ class BuySellController extends GetxController {
   }
 
   void onSellClicked() {
+    if(userData?.role == "KID"){
+      showSuccessToast("you_are_not_eligible_to_buy_or_sell".tr);
+    }
     isBuying = false;
     update();
     Get.bottomSheet(
@@ -262,5 +281,16 @@ class BuySellController extends GetxController {
       const FeeInfoBottomsheet(),
       isScrollControlled: true,
     );
+  }
+
+  void addRemoveFavoriteBtn({required String id})async{
+    loader = true;
+    update(['buy_sell']);
+
+    await BuyShellApi.addRemoveFavouriteApiFunction(id: id);
+
+    GlobalData.favoriteCoinValue = true;
+    loader = false;
+    update(['buy_sell']);
   }
 }
