@@ -106,6 +106,7 @@ class TradeScreen extends StatelessWidget {
                     children: [
                       CryptoList(
                         coinModel: controller.tradeCoinModel,
+                        onRefresh: () => controller.getCoinList(resetData: true),
                         atLastIndexReached: () {
                           if (!controller.tradeApiCalling) {
                             controller.getCoinList();
@@ -114,6 +115,7 @@ class TradeScreen extends StatelessWidget {
                       ),
                       CryptoList(
                         coinModel: controller.favoritesModel,
+                        onRefresh: () => controller.getFavCoinList(resetData: true),
                         atLastIndexReached: () {
                           if (!controller.favoriteApiCalling) {
                             controller.getFavCoinList();

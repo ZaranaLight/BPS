@@ -42,7 +42,7 @@ class TradeApi {
   }) async {
     try {
       final response = await ApiService.getApi(
-        url: EndPoints.favouritePair,
+        url: EndPoints.getFavouritePairs,
         queryParams: {
           "currencyType": "CRYPTO",
           "page": page,

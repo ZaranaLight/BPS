@@ -77,8 +77,11 @@ class BuySellPage extends StatelessWidget {
                                   onTap: () {
                                     controller.addRemoveFavoriteBtn(id: (controller.coinData?.id ?? 0).toString());
                                   },
-                                  child: const SvgAsset(
-                                      imagePath: AssetRes.favouriteOutlineIcon,
+                                  child: SvgAsset(
+                                    imagePath:
+                                        controller.coinData?.isFav == true
+                                            ? AssetRes.favouriteIcon
+                                            : AssetRes.favouriteOutlineIcon,
                                   ),
                                 ),
                               ],

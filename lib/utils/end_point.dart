@@ -23,10 +23,17 @@ class EndPoints {
   /// --------------------------------- vault ---------------------------------
   static const vaultKyc = "$v1/vault/kyc";
   static const userProfile = "$v1/vault/user-profile";
-  static const currencyPairList = "$v1/vault/currency/pair-list";
-  static const favouritePair = "$v1/vault/favourite-pair";
+  // static const currencyPairList = "$v1/vault/currency/pair-list";
+  static const currencyPairList = "$v1/pair/pairs";
+  // static const favouritePair = "$v1/vault/favourite-pair";
+  static const getFavouritePairs = "$v1/pair/favourite-pairs";
+  static const setFavouritePair = "$v1/pair/favourite-pair";
 
   /// -------------------------------------------------------------------
 
   static const addNewKid = "$v1/kid/kid";
+
+  static const pairDetail = "$v1/pair";
+
+
 }

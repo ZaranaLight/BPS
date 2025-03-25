@@ -21,6 +21,7 @@ enum BuyType {
   stopMarket('Stop-loss Market');
 
   final String value;
+
   const BuyType(this.value);
 }
 
@@ -30,6 +31,7 @@ enum OrderType {
   ioc('IOC');
 
   final String value;
+
   const OrderType(this.value);
 }
 
@@ -71,6 +73,7 @@ class BuySellController extends GetxController {
 <!-- TradingView Widget END -->''';
 
   late List<ChartData> data;
+
   // late TooltipBehavior tooltip;
 
   List<String> typeFilters = [
@@ -100,9 +103,10 @@ class BuySellController extends GetxController {
     GlobalData.favoriteCoinValue = false;
     selectedTimeFilter = timeFilters[0];
 
-    if(Get.arguments is TradeCoinData){
+    if (Get.arguments is TradeCoinData) {
       coinData = Get.arguments;
       update(["buy_sell"]);
+      getPairDetail();
     }
     data = [
       ChartData('CHN', 12),
@@ -185,7 +189,7 @@ class BuySellController extends GetxController {
   }
 
   void onBuyClicked() {
-    if(userData?.role == "KID"){
+    if (userData?.role == "KID") {
       showSuccessToast("you_are_not_eligible_to_buy_or_sell".tr);
     }
     isBuying = true;
@@ -197,7 +201,7 @@ class BuySellController extends GetxController {
   }
 
   void onSellClicked() {
-    if(userData?.role == "KID"){
+    if (userData?.role == "KID") {
       showSuccessToast("you_are_not_eligible_to_buy_or_sell".tr);
     }
     isBuying = false;
@@ -283,11 +287,28 @@ class BuySellController extends GetxController {
     );
   }
 
-  void addRemoveFavoriteBtn({required String id})async{
+  void addRemoveFavoriteBtn({required String id}) async {
     loader = true;
     update(['buy_sell']);
 
-    await BuyShellApi.addRemoveFavouriteApiFunction(id: id);
+    final model = await BuyShellApi.addRemoveFavouriteApiFunction(id: id);
+
+    if (model?.isSuccess == true) {
+      GlobalData.favoriteCoinValue = true;
+      await getPairDetail();
+    }
+
+    loader = false;
+    update(['buy_sell']);
+  }
+
+  Future<void> getPairDetail() async {
+    loader = true;
+    update(['buy_sell']);
+
+    coinData = await BuyShellApi.pairApiFunction(
+      id: coinData?.id?.toString() ?? "0",
+    );
 
     GlobalData.favoriteCoinValue = true;
     loader = false;

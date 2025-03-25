@@ -69,29 +69,37 @@ class KidAccessPassScreen extends StatelessWidget {
                 16.hh.spaceVertical,
                 Row(
                   children: [
-                    GestureDetector(
-                      onTap: () =>
-                          kidsAccessController.onTabChanged(value: false),
-                      child: AnimatedContainer(
-                        duration: 300.milliseconds,
-                        width: 100,
-                        alignment: Alignment.center,
-                        padding: const EdgeInsets.symmetric(vertical: 12),
-                        decoration: BoxDecoration(
-                          borderRadius: BorderRadius.circular(25),
-                          border: Border.all(
-                            color: ColorRes.buttonColor,
-                          ),
-                          color: kidsAccessController.tab
-                              ? ColorRes.white
-                              : ColorRes.buttonColor,
+                    AnimatedContainer(
+                      width: 100,
+                      duration: 300.milliseconds,
+                      decoration: BoxDecoration(
+                        border: Border.all(
+                          color: ColorRes.buttonColor,
                         ),
-                        child: Text(
-                          "active".tr,
-                          style: styleW600S16.copyWith(
-                            color: kidsAccessController.tab
-                                ? ColorRes.black
-                                : ColorRes.white,
+                        borderRadius: BorderRadius.circular(25),
+                        color: kidsAccessController.tab
+                            ? ColorRes.white
+                            : ColorRes.buttonColor,
+                      ),
+                      child: Material(
+                        color: Colors.transparent,
+                        borderRadius: BorderRadius.circular(25),
+                        child: InkWell(
+                          onTap: () =>
+                              kidsAccessController.onTabChanged(value: false),
+                          borderRadius: BorderRadius.circular(25),
+                          child: Padding(
+                            padding: const EdgeInsets.symmetric(vertical: 12),
+                            child: Center(
+                              child: Text(
+                                "active".tr,
+                                style: styleW600S16.copyWith(
+                                  color: kidsAccessController.tab
+                                      ? ColorRes.black
+                                      : ColorRes.white,
+                                ),
+                              ),
+                            ),
                           ),
                         ),
                       ),

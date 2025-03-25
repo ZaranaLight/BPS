@@ -2,6 +2,7 @@ import 'package:bps_mobile/common/extansions.dart';
 import 'package:bps_mobile/common/styles.dart';
 import 'package:bps_mobile/common/widget/common_widget.dart';
 import 'package:bps_mobile/common/widget/sizer.dart';
+import 'package:bps_mobile/screens/buy_sell/buy_sell_controller.dart';
 import 'package:bps_mobile/screens/buy_sell/buy_sell_page.dart';
 import 'package:bps_mobile/screens/dashboard/trade/model/trade_coin_model.dart';
 import 'package:bps_mobile/screens/dashboard/trade/trade_controller.dart';
@@ -23,11 +24,12 @@ class CryptoItem extends StatelessWidget {
   Widget build(BuildContext context) {
     const isPositive = true;
     final TradeController controller = Get.find<TradeController>();
+
     return InkWell(
       onTap: () {
-        if (fromSearch == true) {
-          Get.back();
-        }
+        // if (fromSearch == true) {
+        //   Get.back();
+        // }
         controller.onItemTap(coinData);
       },
       child: Padding(

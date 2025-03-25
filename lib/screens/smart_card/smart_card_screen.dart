@@ -1,19 +1,19 @@
-import 'package:bps_mobile/common/methods.dart';
-import 'package:bps_mobile/common/widget/common_widget.dart';
-import 'package:bps_mobile/screens/kids/kids_screen/kids_controller.dart';
-import 'package:bps_mobile/screens/kids/kids_screen/widgets/deduct_bottom_sheet.dart';
-import 'package:bps_mobile/screens/kids/kids_screen/widgets/setlimit_bottom_sheet.dart';
-import 'package:bps_mobile/screens/kids/kids_screen/widgets/topup_bottom_sheet.dart';
-import 'package:bps_mobile/screens/kids/kids_screen/widgets/transactions_kids.dart';
-import 'package:bps_mobile/utils/asset_res.dart';
-import 'package:flutter/cupertino.dart';
 import 'package:get/get.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/cupertino.dart';
 import 'package:bps_mobile/common/styles.dart';
+import 'package:bps_mobile/common/methods.dart';
+import 'package:bps_mobile/utils/asset_res.dart';
 import 'package:bps_mobile/utils/color_res.dart';
 import 'package:bps_mobile/common/extansions.dart';
 import 'package:bps_mobile/common/widget/sizer.dart';
+import 'package:bps_mobile/common/widget/common_widget.dart';
+import 'package:bps_mobile/screens/kids/kids_screen/kids_controller.dart';
 import 'package:bps_mobile/screens/smart_card/widget/smart_card_carousel.dart';
+import 'package:bps_mobile/screens/kids/kids_screen/widgets/transactions_kids.dart';
+import 'package:bps_mobile/screens/kids/kids_screen/widgets/topup_bottom_sheet.dart';
+import 'package:bps_mobile/screens/kids/kids_screen/widgets/deduct_bottom_sheet.dart';
+import 'package:bps_mobile/screens/kids/kids_screen/widgets/setlimit_bottom_sheet.dart';
 
 class SmartCardScreen extends StatelessWidget {
   const SmartCardScreen({super.key});

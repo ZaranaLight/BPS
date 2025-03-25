@@ -41,3 +41,24 @@ class StackedLoader extends StatelessWidget {
     );
   }
 }
+
+class AppRefreshIndicator extends StatelessWidget {
+  final Widget child;
+  final Future<void> Function()? onRefresh;
+
+  const AppRefreshIndicator({
+    super.key,
+    required this.child,
+    required this.onRefresh,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    if (onRefresh == null) return child;
+    return RefreshIndicator(
+      onRefresh: onRefresh!,
+      strokeWidth: 4,
+      child: child,
+    );
+  }
+}

@@ -71,16 +71,16 @@ class AddNewKidController extends GetxController {
         dobError.isEmpty);
   }
 
-
   Future<bool> addKidApi() async {
     loader = true;
     update(['kids']);
 
     final response = await AddNewKidApi.addNewKidAPIFunction(
-        fName: fName.text,
-        lName: lName.text,
-        email: email.text,
-        dob: dob.text,);
+      fName: fName.text,
+      lName: lName.text,
+      email: email.text,
+      dob: dob.text,
+    );
 
     loader = false;
     update(['kids']);
@@ -93,7 +93,7 @@ class AddNewKidController extends GetxController {
     }
   }
 
-    Future<void> show() async {
+  Future<void> show() async {
     await Get.dialog(
       BackdropFilter(
         filter: ImageFilter.blur(sigmaX: 7, sigmaY: 7),
@@ -151,17 +151,14 @@ class AddNewKidController extends GetxController {
                         title: "Yes, Add".tr,
                         padding: EdgeInsets.zero,
                         bgColor: ColorRes.buttonColor,
-                        onTap: ()async {
-
-                          Get.back();
-                          Future.delayed(const Duration(milliseconds: 200), () async{
-
-                            if(await addKidApi()){
-                              Get.to(() => const KidAccessPassScreen());
-                            }
-
-
-                          });
+                        onTap: () async {
+                          Get.to(() => const KidAccessPassScreen());
+                          // Get.back();
+                          // Future.delayed(const Duration(milliseconds: 200), () async{
+                          //   if(await addKidApi()){
+                          //     Get.to(() => const KidAccessPassScreen());
+                          //   }
+                          // });
                         },
                       ),
                     ),

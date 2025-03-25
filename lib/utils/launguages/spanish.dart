@@ -48,7 +48,8 @@ Map<String, String> esES = {
   "support": "Apoyo",
   "back": "Atrás",
   "get_help": "Obtener ayuda",
-  "get_help_sentence": "Estamos aquí para ayudar, así que póngase en contacto con nosotros.",
+  "get_help_sentence":
+      "Estamos aquí para ayudar, así que póngase en contacto con nosotros.",
   "create_new_ticket": "Crear nuevo boleto",
   "all_tickets": "Todas las entradas",
   "chat_with_us": "Chatear con nosotros",
@@ -57,7 +58,8 @@ Map<String, String> esES = {
   "ticket_id": "ID de boleto:",
   "help_n_support": "Ayuda",
   "send_your_queries": "Envía tus consultas",
-  "send_your_queries_sentence": "Cuando los clientes tienen problemas, abren\n Boletos de apoyo.",
+  "send_your_queries_sentence":
+      "Cuando los clientes tienen problemas, abren\n Boletos de apoyo.",
   "select_title": "Seleccionar título",
   "title_validation": "Seleccione el título",
   "request_type": "Tipo de solicitud",
@@ -66,9 +68,11 @@ Map<String, String> esES = {
   "priority_status_validation": "Seleccione el estado de prioridad",
   "enter_query": "Ingrese la consulta",
   "successful": "¡Exitoso!",
-  "please_go_to_setting_to_enable_biometrics": "Vaya a Configuración para habilitar\nBiometría.",
+  "please_go_to_setting_to_enable_biometrics":
+      "Vaya a Configuración para habilitar\nBiometría.",
   "enable_biometrics": "Habilitar biometría",
-  "your_query_was_submitted_successfully": "Su consulta fue presentada con éxito.",
+  "your_query_was_submitted_successfully":
+      "Su consulta fue presentada con éxito.",
   "cancel": "Cancelar",
   "done": "Hecho",
   "high": "ALTO",
@@ -87,29 +91,36 @@ Map<String, String> esES = {
   "customer_helpdesk": "Desk de asistencia del cliente",
   "type_a_message": "Escriba un mensaje",
   "refresh": "Refrescar",
-  "enter_your_email_address_or_phone_number": "Ingrese su dirección de correo electrónico o número de teléfono para obtener instrucciones.",
+  "enter_your_email_address_or_phone_number":
+      "Ingrese su dirección de correo electrónico o número de teléfono para obtener instrucciones.",
   "your_email_address": "Su dirección de correo electrónico",
   "your_phone_number": "Tu número de teléfono",
   "send_6_digit_code": "Enviar código de 6 dígitos",
   "all_done": "Todo hecho",
   "pin_code_has_been_reset": "El código PIN ha sido reiniciado.",
   "raise_complaint": "Presentar una queja",
-  "this_complain_will_redirect_to_admin": "Esta queja redirigirá al equipo de soporte administrativo, que luego se conectará con usted.",
+  "this_complain_will_redirect_to_admin":
+      "Esta queja redirigirá al equipo de soporte administrativo, que luego se conectará con usted.",
   "enter_your_issues": "Ingrese sus problemas",
   "type_here": "Escribe aquí",
   "complain_sent": "Que se queja enviado!",
   "okay": "Bueno",
-  "your_complaint_has_been_sent": "Su queja ha sido enviada al equipo de apoyo administrativo.",
+  "your_complaint_has_been_sent":
+      "Su queja ha sido enviada al equipo de apoyo administrativo.",
   "please_enter_your_message": "Por favor ingrese su mensaje",
   "it_should_take_few_minutes": "Debería tomar unos minutos",
-  "use_your_device_to_take_photograph": "Use su dispositivo para tomar fotografías",
+  "use_your_device_to_take_photograph":
+      "Use su dispositivo para tomar fotografías",
   "choose_document": "Elija documento",
   "your_identity_document": "Su documento de identidad",
   "your_face": "Tu cara",
-  "make_sure_your_details_are_clear_and_unobstructed": "Asegúrese de que sus datos estén claros y sin obstrucciones",
+  "make_sure_your_details_are_clear_and_unobstructed":
+      "Asegúrese de que sus datos estén claros y sin obstrucciones",
   "front": "Frente",
-  "please_upload_your_front_photo_of_your_doc": "Sube tu foto delantera de tu documento",
-  "please_upload_your_back_photo_of_your_doc": "Por favor, suba la foto de su documento",
+  "please_upload_your_front_photo_of_your_doc":
+      "Sube tu foto delantera de tu documento",
+  "please_upload_your_back_photo_of_your_doc":
+      "Por favor, suba la foto de su documento",
   "upload_document": "Cargar documento",
   "use_clean_and_valid_documents": "Utilice documentos claros y válidos",
   "choose_your_document": "Elija su documento",
@@ -118,24 +129,30 @@ Map<String, String> esES = {
   "passport": "Pasaporte",
   "residence_permit": "Permiso de residencia",
   "allow_camera_access": "Permitir acceso a la cámara",
-  "you_must_enable_camera_access": "Cuando se promueva, debe habilitar el acceso de la cámara para continuar.",
+  "you_must_enable_camera_access":
+      "Cuando se promueva, debe habilitar el acceso de la cámara para continuar.",
   "enable_camera": "Habilitar cámara",
   "we_can_not_you_without_your_camera": "No podemos tú sin tu cámara",
   "camera_access_denied": "Acceso a la cámara denegado",
   "we_can_not_verify_you": "No podemos verificarte sin tu cámara",
-  "you_can_recover_camera_access": "Puede recuperar el acceso de la cámara a través de la configuración de su dispositivo",
+  "you_can_recover_camera_access":
+      "Puede recuperar el acceso de la cámara a través de la configuración de su dispositivo",
   "go_to_app_setting": "Ir a la configuración de la aplicación",
-  "enable_camera_access_for_this_app": "Habilitar el acceso a la cámara para esta aplicación",
+  "enable_camera_access_for_this_app":
+      "Habilitar el acceso a la cámara para esta aplicación",
   "enable_in_setting": "Habilitar en la configuración",
-  "you_will_be_verified_once_your_profile_is_verified": "Se verificará una vez que el administrador verifique su perfil.",
+  "you_will_be_verified_once_your_profile_is_verified":
+      "Se verificará una vez que el administrador verifique su perfil.",
   "verify_your_selfie": "Verifique tu selfie",
   "please_upload_your_selfie": "Por favor suba tu selfie",
-  "make_sure_entire_face_is_visible": "Asegúrese de que la cara completa sea visible",
+  "make_sure_entire_face_is_visible":
+      "Asegúrese de que la cara completa sea visible",
   "upload_selfie": "Subir selfie",
   "retake": "Volver a tomar",
   "take_selfie": "Tomar una selfie",
   "we_will_compare_it_with_your_document": "Lo compararemos con su documento.",
-  "face_forward_and_make_sure_your_eyes_sare_clearly_visible": "Cara hacia adelante y asegúrese de que sus ojos estén claramente visibles",
+  "face_forward_and_make_sure_your_eyes_sare_clearly_visible":
+      "Cara hacia adelante y asegúrese de que sus ojos estén claramente visibles",
   "remove_your_glasses_if_necessary": "Retire las gafas, si es necesario",
   "next": "Próximo",
   "profile": "Perfil",
@@ -186,8 +203,10 @@ Map<String, String> esES = {
   "sold": "Vendido",
   "view_transaction": "Ver transacción",
   "card_fee": "2,99% de tarifa de tarjeta",
-  "card_details": "Se requiere una tarifa del 2.99% para cubrir los costos de procesamiento adicionales.",
-  "card_agree": "Entiendo que se requiere una tarifa del 2.99% para cada compra de tarjetas.",
+  "card_details":
+      "Se requiere una tarifa del 2.99% para cubrir los costos de procesamiento adicionales.",
+  "card_agree":
+      "Entiendo que se requiere una tarifa del 2.99% para cada compra de tarjetas.",
   "continue": "Continuar",
   "scan_pay": "Escanear",
   "wallet_balance": "Equilibrio de billetera",
@@ -202,7 +221,8 @@ Map<String, String> esES = {
   "withdrawal_amount": "Monto del retiro",
   "network_fee": "Tarifa de red",
   "wallet": "Billetera",
-  "confirm_order_info": "Asegúrese de que la dirección sea correcta y en la misma red, la transacción no puede cancelarse.",
+  "confirm_order_info":
+      "Asegúrese de que la dirección sea correcta y en la misma red, la transacción no puede cancelarse.",
   "transaction_completed": "¡La transacción se ha completado!",
   "transaction_completed_desc": "Gracias por usar BPS Smart Wallet",
   "dismiss": "Despedir",
@@ -242,9 +262,11 @@ Map<String, String> esES = {
   "enter_your_kid_date_of_birth": "Ingrese a su hijo la fecha de nacimiento",
   "add_new_kid": "Agregar chico nuevo",
   "lock_your_card_temporarily": "Bloquea su tarjeta temporalmente",
-  "switch_off_setting_pause_all_transactions": "Apague su configuración de uso y pause todas las transacciones salientes. Puedes desbloquear en cualquier momento.",
+  "switch_off_setting_pause_all_transactions":
+      "Apague su configuración de uso y pause todas las transacciones salientes. Puedes desbloquear en cualquier momento.",
   "current_balance": "Saldo actual",
-  "Are_you_sure_you_want_to_add_kid": "¿Estás seguro de que quieres agregar a Kid?",
+  "Are_you_sure_you_want_to_add_kid":
+      "¿Estás seguro de que quieres agregar a Kid?",
   "email_ID": "ID de correo electrónico",
   "spending_limit": "Límite de gastos",
   "topUP": "Recarga",
@@ -264,13 +286,24 @@ Map<String, String> esES = {
   "access_pass": "Pase de acceso",
   "generate_smart_card": "Generar tarjeta inteligente",
   "generating_card": "Tarjeta generadora",
-  "are_you_sure_you_want_to_generate_the_smart_card": "¿Estás seguro, quieres generar la tarjeta inteligente?",
-  "your_top-up_of_\$300_has_been_successful": "Su recarga de \$300 ha tenido éxito.",
-  "are_you_sure_you_want_to_remove_your_kid": "¿Estás seguro, quieres quitar a tu hijo?",
+  "are_you_sure_you_want_to_generate_the_smart_card":
+      "¿Estás seguro, quieres generar la tarjeta inteligente?",
+  "your_top-up_of_\$300_has_been_successful":
+      "Su recarga de \$300 ha tenido éxito.",
+  "are_you_sure_you_want_to_remove_your_kid":
+      "¿Estás seguro, quieres quitar a tu hijo?",
   "kid_details": "Detalles del niño",
   "no_transaction": "Sin transacción",
   "smart_wallet": "Cartera inteligente",
   "withdraw": "Retirar",
   "balances": "Saldos",
-  "search": "Buscar"
+  "search": "Buscar",
+
+//-----------------------------------------------------------------------------------------
+
+  //add new kids page
+  "dob_error": "Por favor ingrese a su hija DOB",
+  "enter_first_name_of_the_kid": "Ingrese el nombre del niño",
+  "enter_last_name_of_the_kid": "Ingrese el apellido de la niña",
+
 };
