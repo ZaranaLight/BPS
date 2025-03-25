@@ -265,7 +265,7 @@ Map<String, String> esES = {
   "switch_off_setting_pause_all_transactions":
       "Apague su configuración de uso y pause todas las transacciones salientes. Puedes desbloquear en cualquier momento.",
   "current_balance": "Saldo actual",
-  "Are_you_sure_you_want_to_add_kid":
+  "are_you_sure_you_want_to_add_kid":
       "¿Estás seguro de que quieres agregar a Kid?",
   "email_ID": "ID de correo electrónico",
   "spending_limit": "Límite de gastos",

@@ -50,7 +50,7 @@
 //
 //                 /// Content Text
 //                 Text(
-//                   "Are_you_sure_you_want_to_add_kid".tr,
+//                   "are_you_sure_you_want_to_add_kid".tr,
 //                   style: styleW400S14.copyWith(
 //                     color: ColorRes.grey6,
 //                   ),

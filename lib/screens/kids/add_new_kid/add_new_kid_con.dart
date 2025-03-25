@@ -86,6 +86,7 @@ class AddNewKidController extends GetxController {
     update(['kids']);
 
     if (response?.isSuccess == true) {
+      Get.to(() => const KidAccessPassScreen());
       showCustomToast(response?.message ?? "");
       return true;
     } else {
@@ -134,7 +135,7 @@ class AddNewKidController extends GetxController {
 
                 /// Content Text
                 Text(
-                  "Are_you_sure_you_want_to_add_kid".tr,
+                  "are_you_sure_you_want_to_add_kid".tr,
                   style: styleW400S14.copyWith(
                     color: ColorRes.grey6,
                   ),
@@ -152,7 +153,8 @@ class AddNewKidController extends GetxController {
                         padding: EdgeInsets.zero,
                         bgColor: ColorRes.buttonColor,
                         onTap: () async {
-                          Get.to(() => const KidAccessPassScreen());
+                          Get.back();
+                          addKidApi();
                           // Get.back();
                           // Future.delayed(const Duration(milliseconds: 200), () async{
                           //   if(await addKidApi()){

@@ -312,9 +312,7 @@ Map<String, String> enUs = {
   "switch_off_setting_pause_all_transactions":
       "Switch off your usage setting and pause all outgoing transactions. You can unlock anytime.",
   "current_balance": "Current balance",
-  "Are_you_sure_you_want_to_add_kid": "Are you sure you want to add kid?",
-  "first_name": "First Name",
-  "last_name": "Last Name",
+  "are_you_sure_you_want_to_add_kid": "Are you sure you want to add kid?",
   "dob_error": "Please Enter Your Kid DOB",
   "enter_first_name_of_the_kid": "Enter First Name Of The Kid",
   "enter_last_name_of_the_kid": "Enter Last Name Of The Kid",
