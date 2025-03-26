@@ -1,24 +1,24 @@
 import 'dart:ui';
-
-import 'package:bps_mobile/common/extansions.dart';
-import 'package:bps_mobile/common/widget/sizer.dart';
-import 'package:bps_mobile/screens/kids/add_new_kid/widget/add_kid_diloge.dart';
+import 'package:bps_mobile/common/model/app_response.dart';
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
-import 'package:flutter/material.dart';
-import 'package:bps_mobile/screens/kids/add_new_kid/api.dart';
-
 import '../../../common/styles.dart';
-import '../../../common/widget/common_app_button.dart';
-import '../../../common/widget/common_toast.dart';
+import 'package:flutter/material.dart';
 import '../../../utils/color_res.dart';
+import '../../../common/widget/common_toast.dart';
+import 'package:bps_mobile/common/extansions.dart';
 import '../kids_access/kid_access_pass_screen.dart';
+import 'package:bps_mobile/common/widget/sizer.dart';
+import '../../../common/widget/common_app_button.dart';
+import 'package:bps_mobile/screens/kids/add_new_kid/api.dart';
 
 class AddNewKidController extends GetxController {
   final TextEditingController fName = TextEditingController();
   final TextEditingController lName = TextEditingController();
   final TextEditingController email = TextEditingController();
   final TextEditingController dob = TextEditingController();
+
+  Map? argsData;
 
   String fNameError = "";
   String lNameError = "";
@@ -28,6 +28,18 @@ class AddNewKidController extends GetxController {
   bool loader = false;
 
   DateTime? kidDOB;
+
+  @override
+  void onInit() {
+    argsData = Get.arguments;
+    if (argsData != null && argsData!['isUpdate']) {
+      fName.text = argsData!['fname'];
+      lName.text = argsData!['lname'];
+      email.text = argsData!['email'];
+      dob.text = DateFormat('yyyy/MM/dd').format(argsData!['dob']).toString();
+    }
+    super.onInit();
+  }
 
   void datepick() {
     if (kidDOB != null) {
@@ -74,24 +86,60 @@ class AddNewKidController extends GetxController {
   Future<bool> addKidApi() async {
     loader = true;
     update(['kids']);
+    AppResponse<void>? response;
 
-    final response = await AddNewKidApi.addNewKidAPIFunction(
-      fName: fName.text,
-      lName: lName.text,
-      email: email.text,
-      dob: dob.text,
-    );
+    if (argsData != null && argsData!['isUpdate']) {
+      response = await AddNewKidApi.updateKidAPIFunction(
+        id: "${argsData!['id']}",
+        fName: fName.text,
+        lName: lName.text,
+        email: email.text,
+        dob: dob.text,
+      );
 
-    loader = false;
-    update(['kids']);
-
-    if (response?.isSuccess == true) {
-      Get.to(() => const KidAccessPassScreen());
-      showCustomToast(response?.message ?? "");
-      return true;
+      loader = false;
+      update(['kids']);
+      if (response?.isSuccess == true) {
+        Get.back();
+        showCustomToast(response?.message ?? "");
+        return true;
+      } else {
+        return false;
+      }
     } else {
-      return false;
+      response = await AddNewKidApi.addNewKidAPIFunction(
+        fName: fName.text,
+        lName: lName.text,
+        email: email.text,
+        dob: dob.text,
+      );
+      loader = false;
+      update(['kids']);
+      if (response?.isSuccess == true) {
+        // Get.to(() => const KidAccessPassScreenen());
+        Get.back();
+        showCustomToast(response?.message ?? "");
+        return true;
+      } else {
+        return false;
+      }
     }
+
+    // loader = false;
+    // update(['kids']);
+
+    // fName.clear();
+    // lName.clear();
+    // email.clear();
+    // dob.clear();
+
+    // if (response?.isSuccess == true) {
+    //   Get.to(() => const KidAccessPassScreen());
+    //   showCustomToast(response?.message ?? "");
+    //   return true;
+    // } else {
+    //   return false;
+    // }
   }
 
   Future<void> show() async {
@@ -126,7 +174,9 @@ class AddNewKidController extends GetxController {
 
                 /// Title
                 Text(
-                  "add".tr,
+                  argsData != null && argsData!['isUpdate']
+                      ? "update".tr
+                      : "add".tr,
                   style: styleW500S25.copyWith(
                     color: ColorRes.buttonColor,
                   ),
@@ -135,7 +185,9 @@ class AddNewKidController extends GetxController {
 
                 /// Content Text
                 Text(
-                  "are_you_sure_you_want_to_add_kid".tr,
+                  argsData != null && argsData!['isUpdate']
+                      ? "are_you_sure_you_want_to_update_kid".tr
+                      : "are_you_sure_you_want_to_add_kid".tr,
                   style: styleW400S14.copyWith(
                     color: ColorRes.grey6,
                   ),
@@ -149,18 +201,14 @@ class AddNewKidController extends GetxController {
                     Expanded(
                       child: CommonAppButton(
                         height: 47,
-                        title: "Yes, Add".tr,
+                        title: argsData != null && argsData!['isUpdate']
+                            ? "Yes, update".tr
+                            : "Yes, Add".tr,
                         padding: EdgeInsets.zero,
                         bgColor: ColorRes.buttonColor,
                         onTap: () async {
                           Get.back();
                           addKidApi();
-                          // Get.back();
-                          // Future.delayed(const Duration(milliseconds: 200), () async{
-                          //   if(await addKidApi()){
-                          //     Get.to(() => const KidAccessPassScreen());
-                          //   }
-                          // });
                         },
                       ),
                     ),

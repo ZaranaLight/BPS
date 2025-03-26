@@ -32,6 +32,7 @@ class EndPoints {
   /// -------------------------------------------------------------------
 
   static const addNewKid = "$v1/kid/create";
+  static const updateKid = "$v1/kid/update";
   static const getKidList = "$v1/kid/kids";
 
   static const pairDetail = "$v1/pair";

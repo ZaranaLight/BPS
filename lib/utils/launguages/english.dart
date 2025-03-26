@@ -337,6 +337,9 @@ Map<String, String> enUs = {
   "all_cards": "All cards",
   "view": "View",
   "access_pass": "Access pass",
+  "update": "Update",
+  "are_you_sure_you_want_to_update_kid": "Are You sure you want to update kid",
+  "kid": "Kid",
 
   //generate smart carpage
   "generate_smart_card": "Generate smart card",

@@ -1,3 +1,5 @@
+import 'package:bps_mobile/common/widget/app_logo_widget.dart';
+import 'package:bps_mobile/common/widget/appbar_widget.dart';
 import 'package:get/get.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/cupertino.dart';
@@ -30,10 +32,17 @@ class SmartCardScreen extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Padding(
+                  padding: EdgeInsets.only(top: 10.ww, left: 16.ww,right: 16.ww),
+                  child: const AppBarWidget(isProfileShow: true),
+                ),
+                10.ww.spaceVertical,
+                Padding(
                   padding: const EdgeInsets.symmetric(horizontal: 15),
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
+
+
                       Text(
                         "smart_card".tr,
                         style: styleW600S20,
@@ -133,45 +142,48 @@ class SmartCardScreen extends StatelessWidget {
                         ),
                       ),
                       12.hh.spaceVertical,
-                      userData?.role == "KID" ? const SizedBox():
-                      Padding(
-                        padding: const EdgeInsets.symmetric(horizontal: 20),
-                        child: Row(
-                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                          children: [
-                            commonButton(
-                              name: 'topUP'.tr,
-                              svg: AssetRes.topUP,
-                              onTap: () async {
-                                await openTopUpBottomSheet(
-                                  context,
-                                  controller,
-                                );
-                              },
-                            ),
-                            commonButton(
-                              name: 'deduct_funds'.tr,
-                              svg: AssetRes.deductFund,
-                              onTap: () async {
-                                await openDeductBottomSheet(
-                                  context,
-                                  controller,
-                                );
-                              },
-                            ),
-                            commonButton(
-                              name: 'set_limit'.tr,
-                              svg: AssetRes.setLimit,
-                              onTap: () async {
-                                await openSetLimitBottomSheet(
-                                  context,
-                                  controller,
-                                );
-                              },
-                            ),
-                          ],
-                        ),
-                      )
+                      userData?.role == "KID"
+                          ? const SizedBox()
+                          : Padding(
+                              padding:
+                                  const EdgeInsets.symmetric(horizontal: 20),
+                              child: Row(
+                                mainAxisAlignment:
+                                    MainAxisAlignment.spaceBetween,
+                                children: [
+                                  commonButton(
+                                    name: 'topUP'.tr,
+                                    svg: AssetRes.topUP,
+                                    onTap: () async {
+                                      await openTopUpBottomSheet(
+                                        context,
+                                        controller,
+                                      );
+                                    },
+                                  ),
+                                  commonButton(
+                                    name: 'deduct_funds'.tr,
+                                    svg: AssetRes.deductFund,
+                                    onTap: () async {
+                                      await openDeductBottomSheet(
+                                        context,
+                                        controller,
+                                      );
+                                    },
+                                  ),
+                                  commonButton(
+                                    name: 'set_limit'.tr,
+                                    svg: AssetRes.setLimit,
+                                    onTap: () async {
+                                      await openSetLimitBottomSheet(
+                                        context,
+                                        controller,
+                                      );
+                                    },
+                                  ),
+                                ],
+                              ),
+                            )
                     ],
                   ),
                 ),

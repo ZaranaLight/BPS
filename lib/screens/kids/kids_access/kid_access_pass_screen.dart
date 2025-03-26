@@ -1,6 +1,8 @@
 import 'package:bps_mobile/common/loader.dart';
+import 'package:bps_mobile/common/widget/appbar_widget.dart';
 import 'package:bps_mobile/screens/kids/kids_access/widgtes/active_kids_screen.dart';
 import 'package:bps_mobile/screens/kids/kids_access/widgtes/pending_kids_list.dart';
+import 'package:bps_mobile/utils/constants.dart';
 import 'package:get/get.dart';
 import 'package:flutter/material.dart';
 import 'package:bps_mobile/common/styles.dart';
@@ -32,11 +34,15 @@ class KidAccessPassScreen extends StatelessWidget {
             appBar: AppBar(
               centerTitle: false,
               backgroundColor: Colors.transparent,
-              title: Text(
-                "kid".tr,
-                style: styleW600S24,
-              ),
+              title: const AppBarWidget(isProfileShow: false),
+              // Text(
+              //   "kid".tr,
+              //   style: styleW600S24,
+              // ),
               automaticallyImplyLeading: false,
+              // actions: [
+              //   backButton(),
+              // ],
             ),
             bottomNavigationBar: SafeArea(
               top: false,
@@ -55,8 +61,28 @@ class KidAccessPassScreen extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
+                  Row(
+                    children: [
+                      InkWell(
+                        onTap: Get.back,
+                        child: const Icon(
+                          Icons.arrow_back_ios_rounded,
+                          color: ColorRes.grey11,
+                          size: 20,
+                        ),
+                      ),
+                      5.ww.spaceHorizontal,
+                      Text(
+                        "kid".tr,
+                        style: styleW600S24.copyWith(
+                          color: ColorRes.black2,
+                        ),
+                      ),
+                    ],
+                  ),
+                  20.hh.spaceVertical,
                   Text(
-                    "Access".tr,
+                    "access_pass".tr,
                     style: styleW700S30.copyWith(
                       color: ColorRes.black2,
                     ),
@@ -168,6 +194,32 @@ class KidAccessPassScreen extends StatelessWidget {
           ),
         );
       },
+    );
+  }
+
+  Widget backButton() {
+    return Padding(
+      padding: EdgeInsets.symmetric(
+        horizontal: Constants.horizontalPadding,
+      ),
+      child: Material(
+        color: Colors.transparent,
+        child: InkWell(
+          onTap: Get.back,
+          child: Padding(
+            padding: EdgeInsets.symmetric(
+              horizontal: 15.ww,
+              vertical: 18.hh,
+            ),
+            child: Text(
+              "back".tr,
+              style: styleW500S14.copyWith(
+                color: ColorRes.grey11,
+              ),
+            ),
+          ),
+        ),
+      ),
     );
   }
 }

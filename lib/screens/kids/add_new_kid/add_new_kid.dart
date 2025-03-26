@@ -36,7 +36,10 @@ class AddNewKidScreen extends StatelessWidget {
               child: Padding(
                 padding: EdgeInsets.symmetric(horizontal: 16.ww),
                 child: CommonAppButton(
-                  title: "add".tr,
+                  title: (addNewKidController.argsData != null &&
+                          addNewKidController.argsData!.containsKey('isUpdate'))
+                      ? "update".tr
+                      : "add".tr,
                   onTap: () {
                     addNewKidController.addKidBtn();
                     // addNewKidController.show();

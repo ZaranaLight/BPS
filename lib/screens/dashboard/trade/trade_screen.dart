@@ -1,5 +1,6 @@
 import 'package:bps_mobile/common/loader.dart';
 import 'package:bps_mobile/common/widget/app_logo_widget.dart';
+import 'package:bps_mobile/common/widget/appbar_widget.dart';
 import 'package:bps_mobile/common/widget/common_widget.dart';
 import 'package:bps_mobile/common/widget/sizer.dart';
 import 'package:bps_mobile/screens/dashboard/trade/trade_controller.dart';
@@ -30,12 +31,14 @@ class TradeScreen extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Padding(
+                  padding:   EdgeInsets.only(top: 10.ww,left: 16.ww,right: 16.ww),
+                  child: const AppBarWidget(isProfileShow: true),
+                ),
+                Padding(
                   padding: const EdgeInsets.all(16),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      const AppLogoWidget(),
-                      SizedBox(height: 12.hh),
                       Row(
                         children: [
                           Text(

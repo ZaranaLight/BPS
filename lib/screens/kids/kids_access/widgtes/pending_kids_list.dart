@@ -4,6 +4,7 @@ import 'package:bps_mobile/common/styles.dart';
 import 'package:bps_mobile/common/widget/common_widget.dart';
 import 'package:bps_mobile/common/widget/custom_scrolls.dart';
 import 'package:bps_mobile/common/widget/sizer.dart';
+import 'package:bps_mobile/screens/kids/add_new_kid/add_new_kid.dart';
 import 'package:bps_mobile/screens/kids/kids_access/kid_access_controller.dart';
 import 'package:bps_mobile/utils/asset_res.dart';
 import 'package:bps_mobile/utils/color_res.dart';
@@ -48,7 +49,7 @@ class PendingKidsList extends StatelessWidget {
               }
               final model = controller.kidsModel?.data?[index];
               return InkWell(
-                onTap: (){
+                onTap: () {
                   Get.to(() => const GenerateSmartCardScreen());
                 },
                 child: Container(
@@ -60,9 +61,32 @@ class PendingKidsList extends StatelessWidget {
                   child: Column(
                     children: [
                       Row(
+                        crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          const SvgAsset(imagePath: AssetRes.person),
-                          7.ww.spaceHorizontal,
+                          if (controller.currentTab != 0)
+                            InkWell(
+                              onTap: () {
+                                Get.to(
+                                  () => const AddNewKidScreen(),
+                                  arguments: {
+                                    "isUpdate": true,
+                                    "id": model?.id ?? "",
+                                    "fname": model?.firstName ?? "",
+                                    "lname": model?.lastName ?? "",
+                                    "email": model?.email ?? "",
+                                    "dob": model?.dob ?? "",
+                                  },
+                                );
+                              },
+                              child: const Padding(
+                                padding: EdgeInsets.only(top: 6),
+                                child: SvgAsset(
+                                  imagePath: AssetRes.editIcon,
+                                  color: ColorRes.white2,
+                                ),
+                              ),
+                            ),
+                          10.ww.spaceHorizontal,
                           Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [

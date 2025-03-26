@@ -1,3 +1,5 @@
+import 'package:bps_mobile/common/widget/app_logo_widget.dart';
+import 'package:bps_mobile/common/widget/appbar_widget.dart';
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
 import 'package:flutter/material.dart';
@@ -25,18 +27,12 @@ class AssetsScreen extends StatelessWidget {
       id: "asset",
       builder: (controller) => SafeArea(
         child: Padding(
-          padding: const EdgeInsets.all(15),
+          padding: EdgeInsets.symmetric(horizontal: 16.ww),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              const Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  SvgAsset(
-                    imagePath: AssetRes.appLogo,
-                  ),
-                ],
-              ),
+              SizedBox(height: 10.hh),
+              const AppBarWidget(isProfileShow: true),
               10.hh.spaceVertical,
               Text("smart_wallet".tr, style: styleW600S22),
               Container(
@@ -173,8 +169,7 @@ class AssetsScreen extends StatelessWidget {
                               children: [
                                 SvgAsset(
                                   imagePath: AssetRes.searchIcon,
-                                  color:
-                                      ColorRes.black2.withValues(alpha: 0.5),
+                                  color: ColorRes.black2.withValues(alpha: 0.5),
                                   height: 18.ww,
                                 ),
                                 SizedBox(width: 3.ww),

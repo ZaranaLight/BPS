@@ -3,6 +3,7 @@ import 'package:bps_mobile/common/extansions.dart';
 import 'package:bps_mobile/common/methods.dart';
 import 'package:bps_mobile/common/styles.dart';
 import 'package:bps_mobile/common/widget/app_logo_widget.dart';
+import 'package:bps_mobile/common/widget/appbar_widget.dart';
 import 'package:bps_mobile/common/widget/common_widget.dart';
 import 'package:bps_mobile/common/widget/image_widgets.dart';
 import 'package:bps_mobile/common/widget/sizer.dart';
@@ -35,44 +36,50 @@ class HomeScreen extends StatelessWidget {
               SizedBox(height: 10.hh),
               Padding(
                 padding: EdgeInsets.symmetric(horizontal: 16.ww),
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    const AppLogoWidget(),
-
-                    /// profile img
-                    InkWell(
-                      onTap: homeController.onProfileTap,
-                      child: Stack(
-                        clipBehavior: Clip.none,
-                        children: [
-                          CachedImage(
-                            userData?.profileImage,
-                            height: 50.ww,
-                            width: 50.ww,
-                            boarderRadius: 500,
-                            fit: BoxFit.cover,
-                            errorWidget: Image.asset(
-                              AssetRes.userProfile,
-                              height: 50.ww,
-                              width: 50.ww,
-                            ),
-                          ),
-                          Positioned(
-                            right: 8,
-                            child: Container(
-                              height: 8.ww,
-                              width: 8.ww,
-                              decoration: const BoxDecoration(
-                                  shape: BoxShape.circle, color: ColorRes.red),
-                            ),
-                          )
-                        ],
-                      ),
-                    ),
-                  ],
-                ),
+                child: const AppBarWidget(isProfileShow: true),
               ),
+              // Padding(
+              //   padding: EdgeInsets.symmetric(horizontal: 16.ww),
+              //   child: const Row(
+              //     mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              //     children: [
+              //       // AppBarWidget( isProfileShow: true)
+              //
+              //       // const AppLogoWidget(),
+              //
+              //       /// profile img
+              //       // InkWell(
+              //       //   onTap: homeController.onProfileTap,
+              //       //   child: Stack(
+              //       //     clipBehavior: Clip.none,
+              //       //     children: [
+              //       //       CachedImage(
+              //       //         userData?.profileImage,
+              //       //         height: 50.ww,
+              //       //         width: 50.ww,
+              //       //         boarderRadius: 500,
+              //       //         fit: BoxFit.cover,
+              //       //         errorWidget: Image.asset(
+              //       //           AssetRes.userProfile,
+              //       //           height: 50.ww,
+              //       //           width: 50.ww,
+              //       //         ),
+              //       //       ),
+              //       //       Positioned(
+              //       //         right: 8,
+              //       //         child: Container(
+              //       //           height: 8.ww,
+              //       //           width: 8.ww,
+              //       //           decoration: const BoxDecoration(
+              //       //               shape: BoxShape.circle, color: ColorRes.red),
+              //       //         ),
+              //       //       )
+              //       //     ],
+              //       //   ),
+              //       // ),
+              //     ],
+              //   ),
+              // ),
               Expanded(
                 child: SingleChildScrollView(
                   padding: EdgeInsets.symmetric(horizontal: 16.ww),

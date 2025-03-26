@@ -305,5 +305,7 @@ Map<String, String> esES = {
   "dob_error": "Por favor ingrese a su hija DOB",
   "enter_first_name_of_the_kid": "Ingrese el nombre del niño",
   "enter_last_name_of_the_kid": "Ingrese el apellido de la niña",
+  "update": "Actualizar",
+  "are_you_sure_you_want_to_update_kid": "¿Estás segura de que quieres actualizar niña?",
 
 };
