@@ -15,6 +15,8 @@ import 'package:bps_mobile/screens/kids/kids_screen/kids_screen.dart';
 import 'package:bps_mobile/screens/kids/kids_access/kid_access_controller.dart';
 import 'package:bps_mobile/screens/kids/generate_smart_card/generate_smart_card_screen.dart';
 
+import '../add_new_kid/add_new_kid.dart';
+
 class KidAccessPassScreen extends StatelessWidget {
   const KidAccessPassScreen({super.key});
 
@@ -43,13 +45,7 @@ class KidAccessPassScreen extends StatelessWidget {
                 child: CommonAppButton(
                   title: "add_kid".tr,
                   onTap: () {
-                    kidsAccessController.currentTab == 1
-                        ? Get.to(
-                            () => const GenerateSmartCardScreen(),
-                          )
-                        : Get.to(
-                            () => const KidsScreen(),
-                          );
+                    Get.to(() => const AddNewKidScreen());
                   },
                 ),
               ),

@@ -60,8 +60,8 @@ class DashboardController extends GetxController {
 
   void onKidsSelect() {
     Get.to(
-      // () => const KidAccessPassScreen(),
-      () => const AccessKidScreen(),
+      () => const KidAccessPassScreen(),
+      // () => const AccessKidScreen(),
     );
   }
 }

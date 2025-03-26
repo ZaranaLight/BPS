@@ -190,7 +190,8 @@ class BuySellController extends GetxController {
 
   void onBuyClicked() {
     if (userData?.role == "KID") {
-      showSuccessToast("you_are_not_eligible_to_buy_or_sell".tr);
+      showErrorMsg("you_are_not_eligible_to_buy_or_sell".tr);
+      return;
     }
     isBuying = true;
     update();
@@ -202,7 +203,8 @@ class BuySellController extends GetxController {
 
   void onSellClicked() {
     if (userData?.role == "KID") {
-      showSuccessToast("you_are_not_eligible_to_buy_or_sell".tr);
+      showErrorMsg("you_are_not_eligible_to_buy_or_sell".tr);
+      return;
     }
     isBuying = false;
     update();

@@ -15,18 +15,19 @@ import 'package:get/get.dart';
 
 class ProfileController extends GetxController {
   bool loader = false;
+
   List<LocaleModel> get language => [
-    LocaleModel(
-      // languageName: "english".tr,
-      languageName: "English",
-      locale: const Locale("en", "US"),
-    ),
-    LocaleModel(
-      // languageName: "spanish".tr,
-      languageName: "Spanish",
-      locale: const Locale("es", "ES"),
-    ),
-  ];
+        LocaleModel(
+          // languageName: "english".tr,
+          languageName: "English",
+          locale: const Locale("en", "US"),
+        ),
+        LocaleModel(
+          // languageName: "spanish".tr,
+          languageName: "Spanish",
+          locale: const Locale("es", "ES"),
+        ),
+      ];
 
   void kycOnTap() {
 /*    if(!PrefService.getBool(PrefKeys.isKYCVerified) && (PrefService.getString(PrefKeys.kycStatus) == "REJECT")){
@@ -44,10 +45,10 @@ class ProfileController extends GetxController {
     }*/
 
     // open SumSub sdk for auth
-    if (userData?.isKycVerified != true) {
+    if (userData?.role == "KID") {
+      showErrorMsg("you_are_not_eligible_to_proceed_with_KYC".tr);
+    } else if (userData?.isKycVerified != true) {
       launchSamSubSdk();
-    } else if(userData?.role == "KID"){
-      showSuccessToast("you_are_not_eligible_to_proceed_with_KYC".tr);
     } else {
       showSuccessToast("your_kyc_process_is_already_completed".tr);
     }
@@ -143,7 +144,7 @@ class ProfileController extends GetxController {
         PrefKeys.localLanguage,
         getLanLocaleToStr(model.locale!),
       );
-      update(['profile','language_dialog']);
+      update(['profile', 'language_dialog']);
     }
   }
 }
