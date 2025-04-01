@@ -8,6 +8,8 @@ import 'package:get/get.dart';
 
 class TradeController extends GetxController
     with GetSingleTickerProviderStateMixin {
+
+   TextEditingController searchController = TextEditingController();
   late TabController tabController;
   List<Crypto> tradeList = [
     Crypto(
@@ -85,6 +87,7 @@ class TradeController extends GetxController
   ];
   TradeCoinModel? tradeCoinModel;
   TradeCoinModel? favoritesModel;
+  TradeCoinModel? searchCoinModel;
   bool loader = false;
   bool tradeApiCalling = false;
 
@@ -115,6 +118,10 @@ class TradeController extends GetxController
     ]);
   }
 
+  void clearController()  {
+    searchController.clear();
+    update(["trade_controller"]);
+  }
   Future<void> getCoinList({
     bool showLoader = false,
     bool resetData = false,
@@ -171,6 +178,52 @@ class TradeController extends GetxController
           final List<TradeCoinData> oldDataList =
               List.from(favoritesModel?.data ?? []);
           favoritesModel = model.copyWith(
+            data: List.from(oldDataList + (model.data ?? [])),
+          );
+        }
+      }
+    } catch (exception, stack) {
+      showCatchToast(exception.toString(), exception, stack);
+    }
+    loader = false;
+    favoriteApiCalling = false;
+    update(["trade_controller"]);
+  }
+
+  Future<void> getSearchCoinList({
+    bool showLoader = false,
+    bool resetData = false,
+    required String search,
+  }) async {
+    try {
+      if (favoriteApiCalling) return;
+      favoriteApiCalling = true;
+      if (showLoader) {
+        loader = true;
+        update(["trade_controller"]);
+      }
+      final int currentPage = searchCoinModel?.page ?? 1;
+      TradeCoinModel? model;
+
+      if (tabController.index == 0) {
+        model = await TradeApi.getSearchCoinList(
+          page: resetData ? 1 : currentPage + 1,
+          search: search,
+        );
+      } else {
+        model = await TradeApi.getSearchFavCoinList(
+          page: resetData ? 1 : currentPage + 1,
+          search: search,
+        );
+      }
+
+      if (model != null) {
+        if (resetData || searchCoinModel == null) {
+          searchCoinModel = model.copyWith();
+        } else {
+          final List<TradeCoinData> oldDataList =
+              List.from(searchCoinModel?.data ?? []);
+          searchCoinModel = model.copyWith(
             data: List.from(oldDataList + (model.data ?? [])),
           );
         }

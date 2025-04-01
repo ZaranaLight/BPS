@@ -6,6 +6,7 @@ import 'package:bps_mobile/screens/dashboard/dashboard_controller.dart';
 import 'package:bps_mobile/screens/dashboard/home/home_screen.dart';
 import 'package:bps_mobile/screens/dashboard/trade/trade_screen.dart';
 import 'package:bps_mobile/screens/dashboard/widget/more_shit.dart';
+import 'package:bps_mobile/screens/dummy_screen.dart';
 import 'package:bps_mobile/screens/smart_card/smart_card_screen.dart';
 import 'package:bps_mobile/utils/asset_res.dart';
 import 'package:bps_mobile/utils/color_res.dart';
@@ -30,7 +31,7 @@ class DashboardScreen extends StatelessWidget {
               if (controller.currentPage == 0) {
                 return const HomeScreen();
               } else if (controller.currentPage == 1) {
-                return const AssetsScreen();
+                return const TruncatedHtmlWidget(htmlContent: "<p><span style=\"color: rgb(36, 36, 36); font-family: &quot;Aptos Narrow&quot;, Calibri, &quot;sans-serif&quot;, &quot;Mongolian Baiti&quot;, &quot;Microsoft Yi Baiti&quot;, &quot;Javanese Text&quot;, &quot;Yu Gothic&quot;; font-size: 14.6667px; white-space-collapse: preserve;\">flower arrangement with money box</span></p>");
               } else if (controller.currentPage == 2) {
                 return const TradeScreen();
               } else if (controller.currentPage == 3) {

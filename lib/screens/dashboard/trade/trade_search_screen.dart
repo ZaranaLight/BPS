@@ -17,6 +17,7 @@ class TradeSearchScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       body: GetBuilder<TradeController>(
+        id: "trade_controller",
         builder: (controller) {
           return SafeArea(
             child: Column(
@@ -29,6 +30,8 @@ class TradeSearchScreen extends StatelessWidget {
                     children: [
                       Expanded(
                         child: TextField(
+                          controller: controller.searchController,
+                          textInputAction: TextInputAction.search,
                           decoration: InputDecoration(
                             hintText: "search_coin".tr,
                             hintStyle: styleW400S16,
@@ -38,6 +41,20 @@ class TradeSearchScreen extends StatelessWidget {
                               child: const Center(
                                 child: SvgAsset(
                                   imagePath: AssetRes.searchIcon,
+                                ),
+                              ),
+                            ),
+                            suffixIcon: InkWell(
+                              onTap: () {
+                                controller.clearController();
+                              },
+                              child: SizedBox(
+                                height: 22.hh,
+                                width: 22.hh,
+                                child: const Center(
+                                  child: SvgAsset(
+                                    imagePath: AssetRes.closeIcon,
+                                  ),
                                 ),
                               ),
                             ),
@@ -61,6 +78,13 @@ class TradeSearchScreen extends StatelessWidget {
                                   BorderRadius.all(Radius.circular(10)),
                             ),
                           ),
+                          onSubmitted: (v) {
+                            //--- Search Coin API -----
+                            controller.getSearchCoinList(
+                              resetData: true,
+                              search: v,
+                            );
+                          },
                         ),
                       ),
                       SizedBox(
@@ -103,39 +127,168 @@ class TradeSearchScreen extends StatelessWidget {
                     ],
                   ),
                 ),
-                Expanded(
-                  child: ListView.separated(
-                    itemBuilder: (context, index) {
-                      if (index >=
-                          (controller.tradeCoinModel?.data ?? []).length) {
-                        if ((controller.tradeCoinModel?.totalPages ?? 0) <=
-                            (controller.tradeCoinModel?.page ?? 0)) {
-                          return const SizedBox();
-                        }
-                        if (!controller.tradeApiCalling) {
-                          controller.getCoinList();
-                        }
-                        return SizedBox(
-                          height: 100.hh,
-                          child: const SmallLoader(),
-                        );
-                      }
-                      return CryptoItem(
-                        coinData: controller.tradeCoinModel?.data?[index],
-                        fromSearch: false,
-                      );
-                    },
-                    separatorBuilder: (context, index) {
-                      return const Divider(
-                        color: ColorRes.grey9,
-                        thickness: 1,
-                        height: 0,
-                      );
-                    },
-                    itemCount:
-                    (controller.tradeCoinModel?.data?.length ?? 0) + 1,
+                if (controller.searchController.text.isNotEmpty &&
+                    controller.searchCoinModel!.data!.isEmpty)
+                  Center(
+                      child: Padding(
+                    padding: EdgeInsets.symmetric(
+                        vertical:
+                            MediaQuery.of(Get.context!).size.height / 3.3),
+                    child: const Text("No Data Found"),
+                  )),
+
+                //------------ All Coin Search Result -------------
+                if (controller.searchController.text.isNotEmpty &&
+                    controller.searchCoinModel!.data!.isNotEmpty && controller.currentTabIndex == 0)
+                  Expanded(
+                    child: StackedLoader(
+                      loading: controller.loader,
+                      child: ListView.separated(
+                        itemBuilder: (context, index) {
+                          if (index >=
+                              (controller.searchCoinModel?.data ?? []).length) {
+                            if ((controller.searchCoinModel?.totalPages ?? 0) <=
+                                (controller.searchCoinModel?.page ?? 0)) {
+                              return const SizedBox();
+                            }
+                            if (!controller.tradeApiCalling) {
+                              controller.getCoinList();
+                            }
+                            return SizedBox(
+                              height: 100.hh,
+                              child: const SmallLoader(),
+                            );
+                          }
+                          return CryptoItem(
+                            coinData: controller.searchCoinModel?.data?[index],
+                            fromSearch: false,
+                          );
+                        },
+                        separatorBuilder: (context, index) {
+                          return const Divider(
+                            color: ColorRes.grey9,
+                            thickness: 1,
+                            height: 0,
+                          );
+                        },
+                        itemCount:
+                            (controller.searchCoinModel?.data?.length ?? 0) + 1,
+                      ),
+                    ),
                   ),
-                ),
+
+                //----------- Only Favourite Coin Search Result ----
+                if (controller.searchController.text.isNotEmpty &&
+                    controller.searchCoinModel!.data!.isNotEmpty && controller.currentTabIndex == 1)
+                  Expanded(
+                    child: StackedLoader(
+                      loading: controller.loader,
+                      child: ListView.separated(
+                        itemBuilder: (context, index) {
+                          if (index >=
+                              (controller.searchCoinModel?.data ?? []).length) {
+                            if ((controller.searchCoinModel?.totalPages ?? 0) <=
+                                (controller.searchCoinModel?.page ?? 0)) {
+                              return const SizedBox();
+                            }
+                            if (!controller.tradeApiCalling) {
+                              controller.getCoinList();
+                            }
+                            return SizedBox(
+                              height: 100.hh,
+                              child: const SmallLoader(),
+                            );
+                          }
+                          return CryptoItem(
+                            coinData: controller.searchCoinModel?.data?[index],
+                            fromSearch: false,
+                          );
+                        },
+                        separatorBuilder: (context, index) {
+                          return const Divider(
+                            color: ColorRes.grey9,
+                            thickness: 1,
+                            height: 0,
+                          );
+                        },
+                        itemCount:
+                        (controller.searchCoinModel?.data?.length ?? 0) + 1,
+                      ),
+                    ),
+                  ),
+
+                //------------ All Coin Result --------------------
+                if (controller.searchController.text.isEmpty && controller.currentTabIndex == 0)
+                  Expanded(
+                    child: ListView.separated(
+                      itemBuilder: (context, index) {
+                        if (index >=
+                            (controller.tradeCoinModel?.data ?? []).length) {
+                          if ((controller.tradeCoinModel?.totalPages ?? 0) <=
+                              (controller.tradeCoinModel?.page ?? 0)) {
+                            return const SizedBox();
+                          }
+                          if (!controller.tradeApiCalling) {
+                            controller.getCoinList();
+                          }
+                          return SizedBox(
+                            height: 100.hh,
+                            child: const SmallLoader(),
+                          );
+                        }
+                        return CryptoItem(
+                          coinData: controller.tradeCoinModel?.data?[index],
+                          fromSearch: false,
+                        );
+                      },
+                      separatorBuilder: (context, index) {
+                        return const Divider(
+                          color: ColorRes.grey9,
+                          thickness: 1,
+                          height: 0,
+                        );
+                      },
+                      itemCount:
+                          (controller.tradeCoinModel?.data?.length ?? 0) + 1,
+                    ),
+                  ),
+
+                //------------ All Favourite Coin Result -----------
+                if (controller.searchController.text.isEmpty && controller.currentTabIndex == 1)
+                  Expanded(
+                    child: ListView.separated(
+                      itemBuilder: (context, index) {
+                        if (index >=
+                            (controller.favoritesModel?.data ?? []).length) {
+                          if ((controller.favoritesModel?.totalPages ?? 0) <=
+                              (controller.favoritesModel?.page ?? 0)) {
+                            return const SizedBox();
+                          }
+                          if (!controller.tradeApiCalling) {
+                            controller.getFavCoinList();
+                          }
+                          return SizedBox(
+                            height: 100.hh,
+                            child: const SmallLoader(),
+                          );
+                        }
+                        return CryptoItem(
+                          coinData: controller.favoritesModel?.data?[index],
+                          fromSearch: false,
+                        );
+                      },
+                      separatorBuilder: (context, index) {
+                        return const Divider(
+                          color: ColorRes.grey9,
+                          thickness: 1,
+                          height: 0,
+                        );
+                      },
+                      itemCount:
+                      (controller.favoritesModel?.data?.length ?? 0) + 1,
+                    ),
+                  ),
+
               ],
             ),
           );

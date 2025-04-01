@@ -31,19 +31,6 @@ class KidAccessPassScreen extends StatelessWidget {
         return StackedLoader(
           loading: kidsAccessController.loader,
           child: Scaffold(
-            appBar: AppBar(
-              centerTitle: false,
-              backgroundColor: Colors.transparent,
-              title: const AppBarWidget(isProfileShow: false),
-              // Text(
-              //   "kid".tr,
-              //   style: styleW600S24,
-              // ),
-              automaticallyImplyLeading: false,
-              // actions: [
-              //   backButton(),
-              // ],
-            ),
             bottomNavigationBar: SafeArea(
               top: false,
               child: Padding(
@@ -56,139 +43,142 @@ class KidAccessPassScreen extends StatelessWidget {
                 ),
               ),
             ),
-            body: Padding(
-              padding: const EdgeInsets.all(15),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Row(
-                    children: [
-                      InkWell(
-                        onTap: Get.back,
-                        child: const Icon(
-                          Icons.arrow_back_ios_rounded,
-                          color: ColorRes.grey11,
-                          size: 20,
+            body: SafeArea(
+              child: Padding(
+                padding: EdgeInsets.symmetric(horizontal: 16.ww),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    const AppBarWidget(isProfileShow: true),
+                    Row(
+                      children: [
+                        InkWell(
+                          onTap: Get.back,
+                          child: const Icon(
+                            Icons.arrow_back,
+                            color: ColorRes.grey11,
+                            size: 20,
+                          ),
                         ),
-                      ),
-                      5.ww.spaceHorizontal,
-                      Text(
-                        "kid".tr,
-                        style: styleW600S24.copyWith(
-                          color: ColorRes.black2,
+                        5.ww.spaceHorizontal,
+                        Text(
+                          "kid".tr,
+                          style: styleW600S24.copyWith(
+                            color: ColorRes.black2,
+                          ),
                         ),
+                      ],
+                    ),
+                    17.hh.spaceVertical,
+                    Text(
+                      "access_pass".tr,
+                      style: styleW700S30.copyWith(
+                        color: ColorRes.black2,
                       ),
-                    ],
-                  ),
-                  20.hh.spaceVertical,
-                  Text(
-                    "access_pass".tr,
-                    style: styleW700S30.copyWith(
-                      color: ColorRes.black2,
                     ),
-                  ),
-                  Text(
-                    "share_access_to_your_kid".tr,
-                    style: styleW400S13.copyWith(
-                      color: ColorRes.grey9,
+                    Text(
+                      "share_access_to_your_kid".tr,
+                      style: styleW400S13.copyWith(
+                        color: ColorRes.grey9,
+                      ),
                     ),
-                  ),
-                  16.hh.spaceVertical,
-                  Row(
-                    children: [
-                      Builder(
-                        builder: (context) {
-                          bool isSelected =
-                              kidsAccessController.currentTab == 0;
-                          return AnimatedContainer(
-                            width: 100,
-                            duration: 300.milliseconds,
-                            decoration: BoxDecoration(
-                              border: Border.all(
-                                color: ColorRes.buttonColor,
-                              ),
-                              borderRadius: BorderRadius.circular(25),
-                              color: isSelected
-                                  ? ColorRes.buttonColor
-                                  : ColorRes.white,
-                            ),
-                            child: Material(
-                              color: Colors.transparent,
-                              borderRadius: BorderRadius.circular(25),
-                              child: InkWell(
-                                onTap: () =>
-                                    kidsAccessController.onTabChanged(0),
+                    16.hh.spaceVertical,
+                    Row(
+                      children: [
+                        Builder(
+                          builder: (context) {
+                            bool isSelected =
+                                kidsAccessController.currentTab == 0;
+                            return AnimatedContainer(
+                              width: 100,
+                              duration: 300.milliseconds,
+                              decoration: BoxDecoration(
+                                border: Border.all(
+                                  color: ColorRes.buttonColor,
+                                ),
                                 borderRadius: BorderRadius.circular(25),
-                                child: Padding(
-                                  padding:
-                                      const EdgeInsets.symmetric(vertical: 12),
-                                  child: Center(
-                                    child: Text(
-                                      "active".tr,
-                                      style: styleW600S16.copyWith(
-                                        color: isSelected
-                                            ? ColorRes.white
-                                            : ColorRes.black,
+                                color: isSelected
+                                    ? ColorRes.buttonColor
+                                    : ColorRes.white,
+                              ),
+                              child: Material(
+                                color: Colors.transparent,
+                                borderRadius: BorderRadius.circular(25),
+                                child: InkWell(
+                                  onTap: () =>
+                                      kidsAccessController.onTabChanged(0),
+                                  borderRadius: BorderRadius.circular(25),
+                                  child: Padding(
+                                    padding: const EdgeInsets.symmetric(
+                                        vertical: 12),
+                                    child: Center(
+                                      child: Text(
+                                        "active".tr,
+                                        style: styleW600S16.copyWith(
+                                          color: isSelected
+                                              ? ColorRes.white
+                                              : ColorRes.black,
+                                        ),
                                       ),
                                     ),
                                   ),
                                 ),
                               ),
-                            ),
-                          );
-                        },
-                      ),
-                      15.hh.spaceHorizontal,
-                      Builder(
-                        builder: (context) {
-                          bool isSelected =
-                              kidsAccessController.currentTab == 1;
-                          return AnimatedContainer(
-                            width: 100,
-                            duration: 300.milliseconds,
-                            decoration: BoxDecoration(
-                              border: Border.all(
-                                color: ColorRes.buttonColor,
-                              ),
-                              borderRadius: BorderRadius.circular(25),
-                              color: isSelected
-                                  ? ColorRes.buttonColor
-                                  : ColorRes.white,
-                            ),
-                            child: Material(
-                              color: Colors.transparent,
-                              borderRadius: BorderRadius.circular(25),
-                              child: InkWell(
-                                onTap: () =>
-                                    kidsAccessController.onTabChanged(1),
+                            );
+                          },
+                        ),
+                        15.hh.spaceHorizontal,
+                        Builder(
+                          builder: (context) {
+                            bool isSelected =
+                                kidsAccessController.currentTab == 1;
+                            return AnimatedContainer(
+                              width: 100,
+                              duration: 300.milliseconds,
+                              decoration: BoxDecoration(
+                                border: Border.all(
+                                  color: ColorRes.buttonColor,
+                                ),
                                 borderRadius: BorderRadius.circular(25),
-                                child: Padding(
-                                  padding:
-                                      const EdgeInsets.symmetric(vertical: 12),
-                                  child: Center(
-                                    child: Text(
-                                      "pending".tr,
-                                      style: styleW600S16.copyWith(
-                                        color: isSelected
-                                            ? ColorRes.white
-                                            : ColorRes.black,
+                                color: isSelected
+                                    ? ColorRes.buttonColor
+                                    : ColorRes.white,
+                              ),
+                              child: Material(
+                                color: Colors.transparent,
+                                borderRadius: BorderRadius.circular(25),
+                                child: InkWell(
+                                  onTap: () =>
+                                      kidsAccessController.onTabChanged(1),
+                                  borderRadius: BorderRadius.circular(25),
+                                  child: Padding(
+                                    padding: const EdgeInsets.symmetric(
+                                        vertical: 12),
+                                    child: Center(
+                                      child: Text(
+                                        "pending".tr,
+                                        style: styleW600S16.copyWith(
+                                          color: isSelected
+                                              ? ColorRes.white
+                                              : ColorRes.black,
+                                        ),
                                       ),
                                     ),
                                   ),
                                 ),
                               ),
-                            ),
-                          );
-                        },
-                      ),
-                    ],
-                  ),
-                  16.hh.spaceVertical,
-                  if (kidsAccessController.currentTab == 0)
-                    const ActiveKidsScreen()
-                  else
-                    const PendingKidsList(),
-                ],
+                            );
+                          },
+                        ),
+                      ],
+                    ),
+                    16.hh.spaceVertical,
+                    if (kidsAccessController.currentTab == 0)
+                      const ActiveKidsScreen()
+                    else
+                      const PendingKidsList(),
+                  ],
+                ),
               ),
             ),
           ),

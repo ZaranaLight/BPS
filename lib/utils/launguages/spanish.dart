@@ -265,7 +265,7 @@ Map<String, String> esES = {
   "switch_off_setting_pause_all_transactions":
       "Apague su configuración de uso y pause todas las transacciones salientes. Puedes desbloquear en cualquier momento.",
   "current_balance": "Saldo actual",
-  "are_you_sure_you_want_to_add_kid":
+  "Are_you_sure_you_want_to_add_kid":
       "¿Estás seguro de que quieres agregar a Kid?",
   "email_ID": "ID de correo electrónico",
   "spending_limit": "Límite de gastos",
@@ -299,6 +299,7 @@ Map<String, String> esES = {
   "balances": "Saldos",
   "search": "Buscar",
 
+
 //-----------------------------------------------------------------------------------------
 
   //add new kids page
@@ -307,5 +308,15 @@ Map<String, String> esES = {
   "enter_last_name_of_the_kid": "Ingrese el apellido de la niña",
   "update": "Actualizar",
   "are_you_sure_you_want_to_update_kid": "¿Estás segura de que quieres actualizar niña?",
+
+
+//Asset Screen
+  "smart_wallet": "Monedero inteligente",
+  "withdraw": "Retirar",
+  "balances": "Saldos",
+  "search": "Buscar",
+
+  //smart card screen
+  "smart_card": "Tarjeta inteligente",
 
 };

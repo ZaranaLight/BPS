@@ -15,8 +15,9 @@ import 'package:flutter_inappwebview/flutter_inappwebview.dart';
 import 'package:get/get.dart';
 
 class BuySellPage extends StatelessWidget {
-  const BuySellPage({super.key,});
-
+  const BuySellPage({
+    super.key,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -73,17 +74,28 @@ class BuySellPage extends StatelessWidget {
                                       color: ColorRes.darkBlue3),
                                 ),
                                 const Spacer(),
-                                InkWell(
-                                  onTap: () {
-                                    controller.addRemoveFavoriteBtn(id: (controller.coinData?.id ?? 0).toString());
-                                  },
-                                  child: SvgAsset(
-                                    imagePath:
-                                        controller.coinData?.isFav == true
-                                            ? AssetRes.favouriteIcon
-                                            : AssetRes.favouriteOutlineIcon,
-                                  ),
-                                ),
+                                controller.favLoader
+                                    ? const SizedBox(
+                                        height: 15,
+                                        width: 15,
+                                        child: CircularProgressIndicator(
+                                          strokeWidth: 1,
+                                        ),
+                                      )
+                                    : InkWell(
+                                        onTap: () {
+                                          controller.addRemoveFavoriteBtn(
+                                              id: (controller.coinData?.id ?? 0)
+                                                  .toString());
+                                        },
+                                        child: SvgAsset(
+                                          imagePath:
+                                              controller.coinData?.isFav == true
+                                                  ? AssetRes.favouriteIcon
+                                                  : AssetRes
+                                                      .favouriteOutlineIcon,
+                                        ),
+                                      ),
                               ],
                             ),
                             const SizedBox(
@@ -97,8 +109,10 @@ class BuySellPage extends StatelessWidget {
                                   mainAxisSize: MainAxisSize.min,
                                   children: [
                                     Text(
-                                      (controller.coinData?.price ?? 0).toString(),
-                                      style: styleW600S24.copyWith(fontSize: 32),
+                                      (controller.coinData?.price ?? 0)
+                                          .toString(),
+                                      style:
+                                          styleW600S24.copyWith(fontSize: 32),
                                     ),
                                     Row(
                                       mainAxisSize: MainAxisSize.min,
@@ -285,8 +299,9 @@ class BuySellPage extends StatelessWidget {
                             Container(
                               clipBehavior: Clip.antiAlias,
                               decoration: BoxDecoration(
-                                  color: ColorRes.white,
-                                  borderRadius: BorderRadius.circular(11),),
+                                color: ColorRes.white,
+                                borderRadius: BorderRadius.circular(11),
+                              ),
                               child: Row(
                                 children: List.generate(
                                   TabEnum.values.length,
@@ -338,8 +353,8 @@ class BuySellPage extends StatelessWidget {
                     ],
                   ),
                   Container(
-                    padding:
-                        const EdgeInsets.symmetric(vertical: 18, horizontal: 21),
+                    padding: const EdgeInsets.symmetric(
+                        vertical: 18, horizontal: 21),
                     height: 88.hh,
                     width: 100.w,
                     decoration: const BoxDecoration(
@@ -366,8 +381,8 @@ class BuySellPage extends StatelessWidget {
                           width: 153.ww,
                           padding: EdgeInsets.zero,
                           bgColor: ColorRes.lightBlue2,
-                          style:
-                              styleW500S14.copyWith(color: ColorRes.buttonColor),
+                          style: styleW500S14.copyWith(
+                              color: ColorRes.buttonColor),
                           onTap: controller.onSellClicked,
                         ),
                         CommonAppButton(

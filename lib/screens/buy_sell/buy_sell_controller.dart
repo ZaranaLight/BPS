@@ -49,6 +49,7 @@ class BuySellController extends GetxController {
   double trigger = 59;
   TradeCoinData? coinData;
 
+  bool favLoader = false;
   bool didAgree = true;
 
   final String chartScript = '''<!-- TradingView Widget BEGIN -->
@@ -290,7 +291,7 @@ class BuySellController extends GetxController {
   }
 
   void addRemoveFavoriteBtn({required String id}) async {
-    loader = true;
+    favLoader = true;
     update(['buy_sell']);
 
     final model = await BuyShellApi.addRemoveFavouriteApiFunction(id: id);
@@ -300,7 +301,7 @@ class BuySellController extends GetxController {
       await getPairDetail();
     }
 
-    loader = false;
+    favLoader = false;
     update(['buy_sell']);
   }
 

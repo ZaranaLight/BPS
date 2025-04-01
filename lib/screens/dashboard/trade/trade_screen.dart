@@ -50,7 +50,9 @@ class TradeScreen extends StatelessWidget {
                       SizedBox(height: 15.hh),
                       TextField(
                         onTap: () {
-                          Get.to(() => const TradeSearchScreen());
+                          Get.to(
+                            () => const TradeSearchScreen(),
+                          );
                         },
                         readOnly: true,
                         decoration: InputDecoration(

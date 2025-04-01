@@ -1,3 +1,4 @@
+import 'package:bps_mobile/common/widget/appbar_widget.dart';
 import 'package:get/get.dart';
 import 'package:flutter/material.dart';
 import 'package:bps_mobile/common/styles.dart';
@@ -22,15 +23,6 @@ class AddNewKidScreen extends StatelessWidget {
         return StackedLoader(
           loading: addNewKidController.loader,
           child: Scaffold(
-            appBar: AppBar(
-              centerTitle: false,
-              automaticallyImplyLeading: false,
-              actions: [
-                backButton(),
-              ],
-              backgroundColor: Colors.transparent,
-              title: Text("add_new_kid".tr),
-            ),
             bottomNavigationBar: SafeArea(
               top: false,
               child: Padding(
@@ -47,68 +39,100 @@ class AddNewKidScreen extends StatelessWidget {
                 ),
               ),
             ),
-            body: SingleChildScrollView(
-              padding: const EdgeInsets.all(15),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    "first_name".tr,
-                    style: styleW500S16,
-                  ),
-                  8.hh.spaceVertical,
-                  AppTextField(
-                    controller: addNewKidController.fName,
-                    hintText: "enter_first_name_of_the_kid".tr,
-                    errorText: addNewKidController.fNameError,
-                    textInputType: TextInputType.text,
-                  ),
-                  16.hh.spaceVertical,
-                  Text(
-                    "last_name".tr,
-                    style: styleW500S16,
-                  ),
-                  8.hh.spaceVertical,
-                  AppTextField(
-                    controller: addNewKidController.lName,
-                    hintText: "enter_last_name_of_the_kid".tr,
-                    errorText: addNewKidController.lNameError,
-                    textInputType: TextInputType.text,
-                  ),
-                  16.hh.spaceVertical,
-                  Text(
-                    "email".tr,
-                    style: styleW500S16,
-                  ),
-                  8.hh.spaceVertical,
-                  AppTextField(
-                    controller: addNewKidController.email,
-                    hintText: "enter_email_of_the_kid".tr,
-                    textInputType: TextInputType.emailAddress,
-                    errorText: addNewKidController.emailError,
-                  ),
-                  16.hh.spaceVertical,
-                  Text(
-                    "kid_DOB".tr,
-                    style: styleW500S16,
-                  ),
-                  8.hh.spaceVertical,
-                  AppTextField(
-                    controller: addNewKidController.dob,
-                    readOnly: true,
-                    hintText: "enter_your_kid_date_of_birth".tr,
-                    errorText: addNewKidController.dobError,
-                    onTap: () async {
-                      addNewKidController.kidDOB = await showDatePicker(
-                        context: Get.context!,
-                        initialDate: DateTime.now(),
-                        firstDate: DateTime(2006, 8),
-                        lastDate: DateTime.now(),
-                      );
-                      addNewKidController.datepick();
-                    },
-                  ),
-                ],
+            body: SafeArea(
+              child: Padding(
+                padding:  EdgeInsets.symmetric(horizontal: 16.ww),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    const AppBarWidget(isProfileShow: true),
+                    5.hh.spaceVertical,
+                    Row(
+                      children: [
+                        InkWell(
+                          onTap: Get.back,
+                          child: const Icon(
+                            Icons.arrow_back,
+                            color: ColorRes.grey11,
+                            size: 20,
+                          ),
+                        ),
+                        5.ww.spaceHorizontal,
+                        Text(
+                          "add_new_kid".tr,
+                          style: styleW600S24,
+                        ),
+                      ],
+                    ),
+                    17.hh.spaceVertical,
+                    Expanded(
+                      child: SingleChildScrollView(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              "first_name".tr,
+                              style: styleW500S16,
+                            ),
+                            8.hh.spaceVertical,
+                            AppTextField(
+                              controller: addNewKidController.fName,
+                              hintText: "enter_first_name_of_the_kid".tr,
+                              errorText: addNewKidController.fNameError,
+                              textInputType: TextInputType.text,
+                            ),
+                            16.hh.spaceVertical,
+                            Text(
+                              "last_name".tr,
+                              style: styleW500S16,
+                            ),
+                            8.hh.spaceVertical,
+                            AppTextField(
+                              controller: addNewKidController.lName,
+                              hintText: "enter_last_name_of_the_kid".tr,
+                              errorText: addNewKidController.lNameError,
+                              textInputType: TextInputType.text,
+                            ),
+                            16.hh.spaceVertical,
+                            Text(
+                              "email".tr,
+                              style: styleW500S16,
+                            ),
+                            8.hh.spaceVertical,
+                            AppTextField(
+                              controller: addNewKidController.email,
+                              hintText: "enter_email_of_the_kid".tr,
+                              textInputType: TextInputType.emailAddress,
+                              errorText: addNewKidController.emailError,
+                            ),
+                            16.hh.spaceVertical,
+                            Text(
+                              "kid_DOB".tr,
+                              style: styleW500S16,
+                            ),
+                            8.hh.spaceVertical,
+                            AppTextField(
+                              controller: addNewKidController.dob,
+                              readOnly: true,
+                              hintText: "enter_your_kid_date_of_birth".tr,
+                              errorText: addNewKidController.dobError,
+                              onTap: () async {
+                                addNewKidController.kidDOB =
+                                    await showDatePicker(
+                                  context: Get.context!,
+                                  initialDate: DateTime.now(),
+                                  firstDate: DateTime(2006, 8),
+                                  lastDate: DateTime.now(),
+                                );
+                                addNewKidController.datepick();
+                              },
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
               ),
             ),
           ),
