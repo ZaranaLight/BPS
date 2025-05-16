@@ -5,6 +5,9 @@ import 'package:get/get.dart';
 import 'package:bps_mobile/utils/color_res.dart';
 import 'package:bps_mobile/utils/asset_res.dart';
 
+import '../../../common/methods.dart';
+import '../../dashboard/profile/api.dart';
+
 class KidsAccessController extends GetxController {
   int currentTab = 0;
   bool loader = false;
@@ -13,8 +16,19 @@ class KidsAccessController extends GetxController {
 
   @override
   void onInit() {
-    getKidsList(showLoader: true, resetData: true);
+    checkKycStatus();
     super.onInit();
+  }
+
+  void checkKycStatus()async{
+    if(userData?.isKycVerified == false){
+      loader = true;
+      update(["kids"]);
+      await ProfileApi.checkKycDoc();
+      await getKidsList(showLoader: true, resetData: true);
+      loader = false;
+      update(["kids"]);
+    }
   }
 
   void onTabChanged(int newTab) {
@@ -59,6 +73,7 @@ class KidsAccessController extends GetxController {
         update(["kids"]);
       }
       final int currentPage = kidsModel?.page ?? 1;
+
       final model = await KidsAccessApi.getKidsList(
         page: resetData ? 1 : currentPage + 1,
         isPendingStatus: currentTab == 1,
@@ -73,6 +88,7 @@ class KidsAccessController extends GetxController {
           );
         }
       }
+
     } catch (exception, stack) {
       showCatchToast(exception.toString(), exception, stack);
     }

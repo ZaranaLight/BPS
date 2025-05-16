@@ -1,6 +1,6 @@
 import 'dart:convert';
 import 'dart:io';
-
+import 'package:bps_mobile/common/extantion.dart';
 import 'package:bps_mobile/common/methods.dart';
 import 'package:bps_mobile/common/model/app_response.dart';
 import 'package:bps_mobile/common/model/file_data_model.dart';
@@ -9,6 +9,10 @@ import 'package:bps_mobile/screens/dashboard/profile/profile_detail/model/edit_p
 import 'package:bps_mobile/service/api_service.dart';
 import 'package:bps_mobile/utils/end_point.dart';
 import 'package:flutter/material.dart';
+
+import '../../../service/pref_service.dart';
+import '../../../utils/pref_keys.dart';
+import '../../auth/model/login_with_pin_model.dart';
 
 class ProfileApi {
   static Future<String?> sumSubTokenApi() async {
@@ -30,21 +34,25 @@ class ProfileApi {
     return null;
   }
 
-  static Future<void> checkKycDoc() async {
+  static Future<bool?> checkKycDoc() async {
     try {
       final response = await ApiService.getApi(url: EndPoints.vaultKyc);
 
-      Map<String, dynamic> result = jsonDecode(response!.body);
+      if (response != null && response.statusCode == 200) {
+        final model = appResponseFromJson<UserModel>(
+          response.body,
+          converter: (json) => UserModel.fromJson(json),
+        );
 
-      if (result["status"] == "SUCCESS") {
-        debugPrint('sumSubToken => ${result["data"]["sumSubToken"]}');
+        if(response.isNotNull && (model.data?.isKycVerified == true)){
+          await PrefService.set(PrefKeys.userData, jsonEncode(model.data?.toJson()));
+        }
+        return model.isSuccess;
       }
-
-      return;
     } catch (e) {
       debugPrint("sumSubToken get Api => ${e.toString()}");
     }
-    return;
+    return null;
   }
 
   static Future<EditProfileModel?> updateUserProfile({
