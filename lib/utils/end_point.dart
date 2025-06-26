@@ -45,4 +45,6 @@ class EndPoints {
   static const blockchainCurrency = "$v1/vault/blockchain-currency";
 
   static const tradeHistory = "$v1/exchange/vault-exchange-list";
+/// -------------------------------------------------------------------
+
 }

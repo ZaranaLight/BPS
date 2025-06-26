@@ -8,6 +8,7 @@ import 'package:bps_mobile/common/widget/common_app_button.dart';
 import 'package:bps_mobile/common/widget/common_widget.dart';
 import 'package:bps_mobile/common/widget/sizer.dart';
 import 'package:bps_mobile/screens/buy_sell/buy_sell_controller.dart';
+import 'package:bps_mobile/screens/buy_sell/model/trade_history_model.dart';
 import 'package:bps_mobile/utils/asset_res.dart';
 import 'package:bps_mobile/utils/color_res.dart';
 import 'package:flutter/material.dart';
@@ -312,8 +313,7 @@ class BuySellPage extends StatelessWidget {
                                       onTap: () {
                                         controller.selectedTab =
                                             TabEnum.values[index];
-                                        controller
-                                            .update(["buy_sell_controller"]);
+                                        controller.update(["buy_sell"]);
                                       },
                                       child: Container(
                                         padding: const EdgeInsets.symmetric(
@@ -342,12 +342,13 @@ class BuySellPage extends StatelessWidget {
                             ),
                             if (controller.selectedTab == TabEnum.orderBook)
                               TradeDataTable(),
-                              // _OrderBookWidget(),
+                            // _OrderBookWidget(),
                             if (controller.selectedTab == TabEnum.openOrder)
                               TradeDataTable(),
                             if (controller.selectedTab == TabEnum.tradeHistory)
                               TradeDataTable(),
-                              // _TradeHistoryWidget(),
+                            // _TradeHistoryWidget(),
+
                             SizedBox(
                               height: 88.hh,
                             ),
@@ -412,6 +413,7 @@ class BuySellPage extends StatelessWidget {
   }
 }
 
+//======================== Trade History Widget ================================
 class _TradeHistoryWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
@@ -521,6 +523,7 @@ class _TradeHistoryWidget extends StatelessWidget {
   }
 }
 
+//======================== Order Book Widget ===================================
 class _OrderBookWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
