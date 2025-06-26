@@ -88,7 +88,9 @@ class HelpSupportController extends GetxController {
     update(['help_support']);
 
     final response = await HelpSupportApi.createTicketApiFunction(
-        message: queryController.text.trim(),status: selectedPriorityStatus?.toUpperCase() ?? "",requestType: selectedRequestType?.toUpperCase() ?? "");
+        message: queryController.text.trim(),
+        status: selectedPriorityStatus?.toUpperCase() ?? "",
+        requestType: selectedRequestType?.toUpperCase() ?? "");
 
     loader = false;
     update(['help_support']);

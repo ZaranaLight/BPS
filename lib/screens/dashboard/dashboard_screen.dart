@@ -30,7 +30,7 @@ class DashboardScreen extends StatelessWidget {
               if (controller.currentPage == 0) {
                 return const HomeScreen();
               } else if (controller.currentPage == 1) {
-                return const AssetsScreen();
+                return   AssetsScreen();
               } else if (controller.currentPage == 2) {
                 return const TradeScreen();
               } else if (controller.currentPage == 3) {

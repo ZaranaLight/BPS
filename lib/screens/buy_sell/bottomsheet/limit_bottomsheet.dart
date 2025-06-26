@@ -73,6 +73,9 @@ class LimitBottomsheet extends StatelessWidget {
                   ),
                   const Spacer(),
                   InkWell(
+                    onTap: () {
+                      Get.back();
+                    },
                     child: SizedBox(
                       height: 24,
                       width: 24,
@@ -90,68 +93,68 @@ class LimitBottomsheet extends StatelessWidget {
                 color: ColorRes.grey14,
                 thickness: 1,
               ),
-              SizedBox(height: 24.hh),
-              DropdownButtonHideUnderline(
-                child: DropdownButton2<BuyType>(
-                  items: BuyType.values
-                      .map((e) => DropdownMenuItem<BuyType>(
-                            value: e,
-                            child: Text(e.value),
-                          ))
-                      .toList(),
-                  onChanged: controller.onBuyTypeChanged,
-                  menuItemStyleData: const MenuItemStyleData(height: 32),
-                  buttonStyleData: ButtonStyleData(
-                    height: 32,
-                    decoration: BoxDecoration(
-                        color: ColorRes.lightGrey,
-                        borderRadius: BorderRadius.circular(4),
-                        border: Border.all(color: ColorRes.grey14)),
-                  ),
-                  isExpanded: true,
-                  value: controller.selectedBuyType,
-                  style: styleW400S12.copyWith(color: ColorRes.buttonColor),
-                  iconStyleData: const IconStyleData(
-                    icon: Padding(
-                      padding: EdgeInsets.only(right: 12),
-                      child: SvgAsset(imagePath: AssetRes.arrowDownIcon),
-                    ),
-                  ),
-                ),
-              ),
-              if (controller.selectedBuyType == BuyType.stopLimit ||
-                  controller.selectedBuyType == BuyType.stopMarket) ...[
-                SizedBox(height: 20.hh),
-                Text(
-                  "Trigger",
-                  style: styleW600S12.copyWith(color: ColorRes.darkBlue3),
-                ),
-                Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 12),
-                  height: 32,
-                  decoration: BoxDecoration(
-                      color: ColorRes.lightGrey,
-                      borderRadius: BorderRadius.circular(4),
-                      border: Border.all(color: ColorRes.grey14)),
-                  child: Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
-                      InkWell(
-                        onTap: controller.triggerDecrement,
-                        child: const SvgAsset(imagePath: AssetRes.removeIcon),
-                      ),
-                      Text(
-                        "${controller.trigger} USDT",
-                        style: styleW400S16.copyWith(color: ColorRes.grey9),
-                      ),
-                      InkWell(
-                        onTap: controller.triggerIncrement,
-                        child: const SvgAsset(imagePath: AssetRes.addIcon),
-                      ),
-                    ],
-                  ),
-                ),
-              ],
+              // SizedBox(height: 24.hh),
+              // DropdownButtonHideUnderline(
+              //   child: DropdownButton2<BuyType>(
+              //     items: BuyType.values
+              //         .map((e) => DropdownMenuItem<BuyType>(
+              //               value: e,
+              //               child: Text(e.value),
+              //             ))
+              //         .toList(),
+              //     onChanged: controller.onBuyTypeChanged,
+              //     menuItemStyleData: const MenuItemStyleData(height: 32),
+              //     buttonStyleData: ButtonStyleData(
+              //       height: 32,
+              //       decoration: BoxDecoration(
+              //           color: ColorRes.lightGrey,
+              //           borderRadius: BorderRadius.circular(4),
+              //           border: Border.all(color: ColorRes.grey14)),
+              //     ),
+              //     isExpanded: true,
+              //     value: controller.selectedBuyType,
+              //     style: styleW400S12.copyWith(color: ColorRes.buttonColor),
+              //     iconStyleData: const IconStyleData(
+              //       icon: Padding(
+              //         padding: EdgeInsets.only(right: 12),
+              //         child: SvgAsset(imagePath: AssetRes.arrowDownIcon),
+              //       ),
+              //     ),
+              //   ),
+              // ),
+              // if (controller.selectedBuyType == BuyType.stopLimit ||
+              //     controller.selectedBuyType == BuyType.stopMarket) ...[
+              //   SizedBox(height: 20.hh),
+              //   Text(
+              //     "Trigger",
+              //     style: styleW600S12.copyWith(color: ColorRes.darkBlue3),
+              //   ),
+              //   Container(
+              //     padding: const EdgeInsets.symmetric(horizontal: 12),
+              //     height: 32,
+              //     decoration: BoxDecoration(
+              //         color: ColorRes.lightGrey,
+              //         borderRadius: BorderRadius.circular(4),
+              //         border: Border.all(color: ColorRes.grey14)),
+              //     child: Row(
+              //       mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              //       children: [
+              //         InkWell(
+              //           onTap: controller.triggerDecrement,
+              //           child: const SvgAsset(imagePath: AssetRes.removeIcon),
+              //         ),
+              //         Text(
+              //           "${controller.trigger} USDT",
+              //           style: styleW400S16.copyWith(color: ColorRes.grey9),
+              //         ),
+              //         InkWell(
+              //           onTap: controller.triggerIncrement,
+              //           child: const SvgAsset(imagePath: AssetRes.addIcon),
+              //         ),
+              //       ],
+              //     ),
+              //   ),
+              // ],
               if (controller.selectedBuyType == BuyType.limit) ...[
                 SizedBox(height: 20.hh),
                 Text(
@@ -270,42 +273,42 @@ class LimitBottomsheet extends StatelessWidget {
                   ],
                 ),
               ),
-              if (controller.selectedBuyType == BuyType.limit ||
-                  controller.selectedBuyType == BuyType.stopLimit) ...[
-                SizedBox(height: 20.hh),
-                Text(
-                  "Order type",
-                  style: styleW600S12.copyWith(color: ColorRes.darkBlue3),
-                ),
-                DropdownButtonHideUnderline(
-                  child: DropdownButton2<OrderType>(
-                    items: OrderType.values
-                        .map((e) => DropdownMenuItem<OrderType>(
-                              value: e,
-                              child: Text(e.value),
-                            ))
-                        .toList(),
-                    onChanged: controller.onOrderTypeChanged,
-                    menuItemStyleData: const MenuItemStyleData(height: 32),
-                    buttonStyleData: ButtonStyleData(
-                      height: 32,
-                      decoration: BoxDecoration(
-                          color: ColorRes.lightGrey,
-                          borderRadius: BorderRadius.circular(4),
-                          border: Border.all(color: ColorRes.grey14)),
-                    ),
-                    isExpanded: true,
-                    value: controller.selectedOrderType,
-                    style: styleW400S12.copyWith(color: ColorRes.buttonColor),
-                    iconStyleData: const IconStyleData(
-                      icon: Padding(
-                        padding: EdgeInsets.only(right: 12),
-                        child: SvgAsset(imagePath: AssetRes.arrowDownIcon),
-                      ),
-                    ),
-                  ),
-                ),
-              ],
+              // if (controller.selectedBuyType == BuyType.limit ||
+              //     controller.selectedBuyType == BuyType.stopLimit) ...[
+              //   SizedBox(height: 20.hh),
+              //   Text(
+              //     "Order type",
+              //     style: styleW600S12.copyWith(color: ColorRes.darkBlue3),
+              //   ),
+              //   DropdownButtonHideUnderline(
+              //     child: DropdownButton2<OrderType>(
+              //       items: OrderType.values
+              //           .map((e) => DropdownMenuItem<OrderType>(
+              //                 value: e,
+              //                 child: Text(e.value),
+              //               ))
+              //           .toList(),
+              //       onChanged: controller.onOrderTypeChanged,
+              //       menuItemStyleData: const MenuItemStyleData(height: 32),
+              //       buttonStyleData: ButtonStyleData(
+              //         height: 32,
+              //         decoration: BoxDecoration(
+              //             color: ColorRes.lightGrey,
+              //             borderRadius: BorderRadius.circular(4),
+              //             border: Border.all(color: ColorRes.grey14)),
+              //       ),
+              //       isExpanded: true,
+              //       value: controller.selectedOrderType,
+              //       style: styleW400S12.copyWith(color: ColorRes.buttonColor),
+              //       iconStyleData: const IconStyleData(
+              //         icon: Padding(
+              //           padding: EdgeInsets.only(right: 12),
+              //           child: SvgAsset(imagePath: AssetRes.arrowDownIcon),
+              //         ),
+              //       ),
+              //     ),
+              //   ),
+              // ],
               SizedBox(height: 20.hh),
               Text(
                 "Order value",

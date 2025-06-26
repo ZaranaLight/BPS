@@ -37,7 +37,8 @@ class KidsController extends GetxController {
     update(['kids']);
   }
 
-  final List<String> currencyList = ["\$ USD", "€ EUR", "£ GBP"];
+  // final List<String> currencyList = ["\$ USD", "€ EUR", "£ GBP"];
+  final List<String> currencyList = ["\$ USD"];
 
   List carouselImages = [
     {

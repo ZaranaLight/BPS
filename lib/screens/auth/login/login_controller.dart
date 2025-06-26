@@ -17,7 +17,7 @@ import 'package:get/get.dart';
 
 class LoginController extends GetxController {
   final TextEditingController phoneNumberController = TextEditingController();
-  final TextEditingController emailController = TextEditingController();
+  final TextEditingController emailController = TextEditingController(text: "hiren.godhasara+12@gmail.com");
   String phoneNumberError = "";
   String emailAddressError = "";
   bool loader = false;

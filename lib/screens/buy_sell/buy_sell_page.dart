@@ -308,10 +308,12 @@ class BuySellPage extends StatelessWidget {
                                   (index) => Expanded(
                                     child: InkWell(
                                       onTap: () {
+
                                         controller.selectedTab =
                                             TabEnum.values[index];
                                         controller
-                                            .update(["buy_sell_controller"]);
+                                            .update(["buy_sell"]);
+
                                       },
                                       child: Container(
                                         padding: const EdgeInsets.symmetric(

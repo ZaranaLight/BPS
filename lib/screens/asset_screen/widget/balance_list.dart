@@ -1,3 +1,5 @@
+import 'package:bps_mobile/common/widget/custom_scrolls.dart';
+import 'package:bps_mobile/screens/asset_screen/asset_controller.dart';
 import 'package:flutter/material.dart';
 import 'package:bps_mobile/common/styles.dart';
 import 'package:bps_mobile/utils/asset_res.dart';
@@ -7,13 +9,16 @@ import 'package:bps_mobile/common/widget/sizer.dart';
 import 'package:bps_mobile/common/widget/common_widget.dart';
 
 class CoinBalancesListView extends StatelessWidget {
-  const CoinBalancesListView({super.key});
+  final AssetController assetController;
+
+  const CoinBalancesListView({super.key, required this.assetController});
 
   @override
   Widget build(BuildContext context) {
     return Expanded(
-      child: ListView.builder(
-        itemCount: 10,
+      child: CustomListView(
+        itemCount: assetController.smartWalletModel?.balances?.length,
+        onRefresh: () => assetController.getSmartWalletAPI(isRefresh: true),
         itemBuilder: (context, index) {
           return Container(
             padding: const EdgeInsets.all(14),
@@ -38,9 +43,12 @@ class CoinBalancesListView extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      "ETH",
+                      assetController
+                              .smartWalletModel?.balances?[index].currency
+                              ?.toUpperCase() ??
+                          "",
                       style: styleW600S16,
-                    ),  
+                    ),
                     Text(
                       "ETH",
                       style: styleW400S14.copyWith(
@@ -60,7 +68,11 @@ class CoinBalancesListView extends StatelessWidget {
                     crossAxisAlignment: CrossAxisAlignment.end,
                     children: [
                       Text(
-                        "0.00000008",
+                        assetController
+                                .smartWalletModel?.balances?[index].balance
+                                ?.toDouble()
+                                .toString() ??
+                            "",
                         style: styleW600S16,
                       ),
                       Text(
