@@ -5,6 +5,7 @@ import 'package:bps_mobile/common/widget/sizer.dart';
 import 'package:bps_mobile/screens/buy_sell/buy_sell_controller.dart';
 import 'package:bps_mobile/utils/asset_res.dart';
 import 'package:bps_mobile/utils/color_res.dart';
+import 'package:bps_mobile/utils/global_data.dart';
 import 'package:dropdown_button2/dropdown_button2.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -350,7 +351,7 @@ class LimitBottomsheet extends StatelessWidget {
                       style: styleW400S16.copyWith(color: ColorRes.buttonColor),
                     ),
                     Text(
-                      "340.40 USDT",
+                      "${GlobalData.totalWalletBalance} USDT",
                       style: styleW400S16.copyWith(color: ColorRes.buttonColor),
                     ),
                     const Spacer(),

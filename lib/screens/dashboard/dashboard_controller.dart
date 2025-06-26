@@ -64,4 +64,5 @@ class DashboardController extends GetxController {
       // () => const AccessKidScreen(),
     );
   }
+
 }

@@ -1,4 +1,4 @@
-import 'package:bps_mobile/common/extantion.dart';
+
 import 'package:bps_mobile/common/model/app_response.dart';
 import 'package:bps_mobile/screens/asset_screen/model/smart_wallet_model.dart';
 import 'package:bps_mobile/screens/asset_screen/model/user_detail_model.dart';
