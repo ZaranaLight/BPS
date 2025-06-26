@@ -3,6 +3,7 @@ import 'package:bps_mobile/common/widget/common_app_button.dart';
 import 'package:bps_mobile/common/widget/common_widget.dart';
 import 'package:bps_mobile/common/widget/sizer.dart';
 import 'package:bps_mobile/screens/buy_sell/buy_sell_controller.dart';
+import 'package:bps_mobile/screens/dashboard/trade/model/trade_coin_model.dart';
 import 'package:bps_mobile/utils/asset_res.dart';
 import 'package:bps_mobile/utils/color_res.dart';
 import 'package:bps_mobile/utils/global_data.dart';
@@ -11,7 +12,8 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 class LimitBottomsheet extends StatelessWidget {
-  const LimitBottomsheet({super.key});
+  TradeCoinData? coinData;
+  LimitBottomsheet({super.key, this.coinData});
 
   @override
   Widget build(BuildContext context) {
@@ -69,7 +71,7 @@ class LimitBottomsheet extends StatelessWidget {
                     width: 8.ww,
                   ),
                   Text(
-                    "Solana (SOL) / Theter (USDT)",
+                    "${coinData?.baseCurrencySlug} (${coinData?.baseCurrencyShortName}) / ${coinData?.quoteCurrencySlug} (${coinData?.quoteCurrencyShortName})",
                     style: styleW600S16.copyWith(color: ColorRes.darkBlue3),
                   ),
                   const Spacer(),
@@ -326,7 +328,7 @@ class LimitBottomsheet extends StatelessWidget {
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
                     Text(
-                      "59.41",
+                      "${controller.orderValue}",
                       style: styleW400S16.copyWith(color: ColorRes.grey9),
                     ),
                     Text(

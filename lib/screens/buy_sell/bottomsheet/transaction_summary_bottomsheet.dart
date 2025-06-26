@@ -162,7 +162,7 @@ class TransactionSummaryBottomsheet extends StatelessWidget {
                               decoration: BoxDecoration(
                                 color: controller.isBuying
                                     ? ColorRes.lightGreen2
-                                    : ColorRes.red3.withValues(alpha:.20),
+                                    : ColorRes.red3.withValues(alpha: .20),
                                 borderRadius: BorderRadius.circular(4),
                               ),
                               child: Text(
@@ -261,7 +261,8 @@ class TransactionSummaryBottomsheet extends StatelessWidget {
                     padding: EdgeInsets.zero,
                     bgColor: ColorRes.buttonColor,
                     style: styleW500S14.copyWith(color: ColorRes.lightBlue2),
-                    onTap: controller.onTransactionSuccess,
+                    // onTap: controller.onTransactionSuccess,
+                    onTap: controller.onQuickBuySuccess,
                   ),
                 ],
               ),

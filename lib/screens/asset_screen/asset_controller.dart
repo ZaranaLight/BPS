@@ -2,7 +2,9 @@ import 'package:bps_mobile/common/extantion.dart';
 import 'package:bps_mobile/screens/asset_screen/assets_api.dart';
 import 'package:bps_mobile/screens/asset_screen/model/smart_wallet_model.dart';
 import 'package:bps_mobile/screens/asset_screen/model/user_detail_model.dart';
+import 'package:bps_mobile/service/pref_service.dart';
 import 'package:bps_mobile/utils/global_data.dart';
+import 'package:bps_mobile/service/pref_service.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
@@ -46,7 +48,6 @@ class AssetController extends GetxController {
       smartWalletModel = response;
       balanceList = smartWalletModel?.balances ?? balanceList;
       balanceList = balanceList.reversed.toList();
-      GlobalData.totalWalletBalance = '${smartWalletModel?.total ?? ""}';
     }
 
     loader = false;
@@ -59,6 +60,8 @@ class AssetController extends GetxController {
       userDetailModel = response;
       vaultUserId = response?.vaultUserId ?? "";
       GlobalData.walletUserID = vaultUserId;
+      PrefService.prefs.setString("account_id", response?.vaultUserId ?? "");
+      PrefService.prefs.setString("user_id", response?.userId.toString() ?? "");
     }
   }
 }

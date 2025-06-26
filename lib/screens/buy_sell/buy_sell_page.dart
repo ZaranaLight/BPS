@@ -398,7 +398,9 @@ class BuySellPage extends StatelessWidget {
                           bgColor: ColorRes.buttonColor,
                           style:
                               styleW500S14.copyWith(color: ColorRes.lightBlue2),
-                          onTap: controller.onBuyClicked,
+                          onTap: () {
+                            controller.onBuyClicked(controller.coinData);
+                          },
                         ),
                       ],
                     ),

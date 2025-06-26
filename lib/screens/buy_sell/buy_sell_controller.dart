@@ -1,6 +1,8 @@
 import 'package:bps_mobile/common/methods.dart';
 import 'package:bps_mobile/common/styles.dart';
 import 'package:bps_mobile/common/widget/common_toast.dart';
+import 'package:bps_mobile/screens/asset_screen/model/user_detail_model.dart';
+import 'package:bps_mobile/screens/buy_sell/api/quick_buy_api.dart';
 import 'package:bps_mobile/screens/buy_sell/api/trade_history_api.dart';
 import 'package:bps_mobile/screens/buy_sell/bottomsheet/fee_info_bottomsheet.dart';
 import 'package:bps_mobile/screens/buy_sell/bottomsheet/limit_bottomsheet.dart';
@@ -10,6 +12,7 @@ import 'package:bps_mobile/screens/buy_sell/buy_shell_api.dart';
 import 'package:bps_mobile/screens/buy_sell/model/trade_history_model.dart';
 import 'package:bps_mobile/screens/buy_sell/success_page.dart';
 import 'package:bps_mobile/screens/dashboard/trade/model/trade_coin_model.dart';
+import 'package:bps_mobile/service/pref_service.dart';
 import 'package:bps_mobile/utils/color_res.dart';
 import 'package:bps_mobile/utils/global_data.dart';
 import 'package:flutter/material.dart';
@@ -47,6 +50,8 @@ class BuySellController extends GetxController {
   bool isBuying = false;
   double price = 59;
   double quantity = 59;
+
+  double orderValue = 0;
   double limit = 59;
   double trigger = 59;
   TradeCoinData? coinData;
@@ -123,8 +128,6 @@ class BuySellController extends GetxController {
     ];
     // tooltip = TooltipBehavior(enable: true);
 
-
-
     super.onInit();
   }
 
@@ -145,21 +148,25 @@ class BuySellController extends GetxController {
 
   void priceIncrement() {
     price += 1;
+    orderValue = price * quantity;
     update(["limit_bottomsheet"]);
   }
 
   void priceDecrement() {
     price -= 1;
+    orderValue = price * quantity;
     update(["limit_bottomsheet"]);
   }
 
   void quantityIncrement() {
     quantity += 1;
+    orderValue = price * quantity;
     update(["limit_bottomsheet"]);
   }
 
   void quantityDecrement() {
     quantity -= 1;
+    orderValue = price * quantity;
     update(["limit_bottomsheet"]);
   }
 
@@ -197,7 +204,8 @@ class BuySellController extends GetxController {
     }
   }
 
-  void onBuyClicked() {
+  void onBuyClicked(TradeCoinData? coinData) {
+    orderValue = price * quantity;
     if (userData?.role == "KID") {
       showErrorMsg("you_are_not_eligible_to_buy_or_sell".tr);
       return;
@@ -205,12 +213,17 @@ class BuySellController extends GetxController {
     isBuying = true;
     update();
     Get.bottomSheet(
-      const LimitBottomsheet(),
+      LimitBottomsheet(
+        coinData: coinData,
+      ),
       isScrollControlled: true,
     );
   }
 
+  UserDetailModel? userDetailModel;
+
   void onSellClicked() {
+    orderValue = price * quantity;
     if (userData?.role == "KID") {
       showErrorMsg("you_are_not_eligible_to_buy_or_sell".tr);
       return;
@@ -218,7 +231,7 @@ class BuySellController extends GetxController {
     isBuying = false;
     update();
     Get.bottomSheet(
-      const LimitBottomsheet(),
+      LimitBottomsheet(),
       isScrollControlled: true,
     );
   }
@@ -228,7 +241,7 @@ class BuySellController extends GetxController {
       child: CircularProgressIndicator(
         backgroundColor: ColorRes.white,
       ),
-    ));
+    ),barrierDismissible: false);
     Future.delayed(
       2.seconds,
       () {
@@ -285,6 +298,41 @@ class BuySellController extends GetxController {
       },
     );
   }
+  Future<void> onQuickBuySuccess() async {
+    try {
+      Get.dialog(
+        const Center(
+          child: CircularProgressIndicator(
+            backgroundColor: ColorRes.white,
+          ),
+        ),
+        barrierDismissible: false,
+      );
+
+      final response = await QuickBuyAPI.quickBuyAPI(
+        fromAccount: PrefService.prefs.getString("account_id") ?? "",
+        fromCurrency: coinData?.baseCurrencySlug ?? "",
+        toCurrency: coinData?.quoteCurrencySlug ?? "",
+        fromAmount: "$orderValue",
+      );
+
+      Get.back(); // Always close the loader
+
+      if (response != null) {
+        showSuccessToast( "Transaction successful");
+        Get.back();
+        Get.back();
+        Get.to(() => const SuccessPage());
+      } else {
+        showErrorMsg("Transaction failed");
+      }
+    } catch (e) {
+      Get.back(); // Ensure dialog closes even on exception
+      showErrorMsg("Unexpected error: ${e.toString()}");
+    } finally {
+      isLoading.value = false;
+    }
+  }
 
   clickedOnQuickButton() {
     if (isBuying == false) {
@@ -327,15 +375,11 @@ class BuySellController extends GetxController {
   }
 
 //======================== Trade History API ===================================
-//   RxList<TradeHistoryModel> tradeHistoryList = <TradeHistoryModel>[].obs;
   RxList<Withdraw> tradeHistoryList = <Withdraw>[].obs;
-
   Future<void> fetchTradeHistory() async {
     isLoading.value = true;
     final response = await TradeHistoryAPI.tradeHistoryAPI();
 
-    print(
-        "####### ${response?.withdraw?.map((x) => x.genericExchangeModel?.feeAmount)}");
     if (response != null) {
       tradeHistoryList.assignAll(response.withdraw?.toList() ?? []);
     }
