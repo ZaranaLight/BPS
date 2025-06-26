@@ -14,6 +14,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_inappwebview/flutter_inappwebview.dart';
 import 'package:get/get.dart';
 
+import 'model/trade_history_model.dart';
+
 class BuySellPage extends StatelessWidget {
   const BuySellPage({
     super.key,
@@ -308,12 +310,10 @@ class BuySellPage extends StatelessWidget {
                                   (index) => Expanded(
                                     child: InkWell(
                                       onTap: () {
-
                                         controller.selectedTab =
                                             TabEnum.values[index];
                                         controller
-                                            .update(["buy_sell"]);
-
+                                            .update(["buy_sell_controller"]);
                                       },
                                       child: Container(
                                         padding: const EdgeInsets.symmetric(
@@ -341,11 +341,13 @@ class BuySellPage extends StatelessWidget {
                               ),
                             ),
                             if (controller.selectedTab == TabEnum.orderBook)
-                              _OrderBookWidget(),
+                              TradeDataTable(),
+                              // _OrderBookWidget(),
                             if (controller.selectedTab == TabEnum.openOrder)
                               TradeDataTable(),
                             if (controller.selectedTab == TabEnum.tradeHistory)
-                              _TradeHistoryWidget(),
+                              TradeDataTable(),
+                              // _TradeHistoryWidget(),
                             SizedBox(
                               height: 88.hh,
                             ),
@@ -690,6 +692,76 @@ class _OrderBookWidget extends StatelessWidget {
   }
 }
 
+//======================== Trade Data Widget ===================================
+class TradeDataTable extends StatelessWidget {
+  const TradeDataTable({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final controller = Get.find<BuySellController>();
+
+    return Obx(() {
+      final data = controller.tradeHistoryList;
+
+      if (data.isEmpty) {
+        return const Center(child: Text("No trade history found."));
+      }
+
+      return SingleChildScrollView(
+        scrollDirection: Axis.horizontal,
+        child: DataTable(
+          columns: _buildColumns(),
+          rows: _buildRows(data),
+        ),
+      );
+    });
+  }
+
+  List<DataColumn> _buildColumns() {
+    const headers = [
+      "Pair",
+      "Type",
+      "Price",
+      "Amount",
+      "Filled",
+      "Total",
+      "Date",
+    ];
+    return headers.map((key) {
+      return DataColumn(
+        label: Text(
+          key,
+          style: styleW500S12.copyWith(color: ColorRes.grey9),
+        ),
+      );
+    }).toList();
+  }
+
+  List<DataRow> _buildRows(List<Withdraw> tradeData) {
+    return tradeData.map((item) {
+      final exchange = item.genericExchangeModel;
+
+      return DataRow(cells: [
+        DataCell(Text(
+            "${exchange?.fromCurrency?.name} / ${exchange?.toCurrency}",
+            style: styleW500S12)), // Or use dynamic pairing
+        DataCell(Text("Limit", style: styleW500S12)),
+        DataCell(Text("${exchange?.rate ?? "-"}", style: styleW500S12)),
+        DataCell(Text(
+            "${exchange?.fromAmount ?? "-"} ${exchange?.fromCurrency?.name}",
+            style: styleW500S12)),
+        DataCell(
+            Text("100%", style: styleW500S12)), // Static or calculated filled
+        DataCell(Text(
+            "${exchange?.toAmount ?? "-"} ${exchange?.toCurrency ?? ""}",
+            style: styleW500S12)),
+        DataCell(Text("${item.timestamp?.toLocal()}", style: styleW500S12)),
+      ]);
+    }).toList();
+  }
+}
+
+//==============================================================================
 class OrderTile extends StatelessWidget {
   const OrderTile({
     super.key,
@@ -825,107 +897,4 @@ class ChartData {
 
   final String x;
   final double y;
-}
-
-class TradeDataTable extends StatelessWidget {
-  // Define a list of map data
-  final List<Map<String, String>> tradeData = [
-    {
-      "Pair": "SOL/USDT",
-      "Type": "Limit",
-      "Side": "Buy",
-      "Price": "25000 USDT",
-      "Amount": "0.036 BTC",
-      "Filled": "0.00%",
-      "Total": "900 USDT",
-      "Trigger Condition": "- / -",
-      "Date": "21 Apr, 12:34",
-    },
-    {
-      "Pair": "SOL/USDT",
-      "Type": "Limit",
-      "Side": "Sell",
-      "Price": "25000 USDT",
-      "Amount": "0.036 BTC",
-      "Filled": "0.00%",
-      "Total": "900 USDT",
-      "Trigger Condition": "- / -",
-      "Date": "21 Apr, 12:34",
-    },
-    {
-      "Pair": "SOL/USDT",
-      "Type": "Limit",
-      "Side": "Buy",
-      "Price": "25000 USDT",
-      "Amount": "0.036 BTC",
-      "Filled": "0.00%",
-      "Total": "900 USDT",
-      "Trigger Condition": "- / -",
-      "Date": "21 Apr, 12:34",
-    },
-    {
-      "Pair": "SOL/USDT",
-      "Type": "Limit",
-      "Side": "Sell",
-      "Price": "\$43,975.72",
-      "Amount": "0.036 BTC",
-      "Filled": "+0.60%",
-      "Total": "\$43,975.72",
-      "Trigger Condition": "- / -",
-      "Date": "21 Apr, 12:34",
-    },
-  ];
-
-  TradeDataTable({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    return SingleChildScrollView(
-      scrollDirection: Axis.horizontal,
-      child: DataTable(
-        columns: _buildColumns(),
-        rows: _buildRows(),
-      ),
-    );
-  }
-
-  // Dynamically generate column headers from the first map's keys
-  List<DataColumn> _buildColumns() {
-    return tradeData[0].keys.map((key) {
-      return DataColumn(
-          label: Text(key,
-              style: styleW500S12.copyWith(
-                color: ColorRes.grey9,
-              )));
-    }).toList();
-  }
-
-  // Dynamically generate rows from the data list
-  List<DataRow> _buildRows() {
-    return tradeData.map((row) {
-      return DataRow(
-        cells: row.values.map((value) {
-          var style = styleW500S12.copyWith(
-            color: ColorRes.black,
-          );
-          if (value == "Buy") {
-            style = styleW500S12.copyWith(
-              color: ColorRes.green2,
-            );
-          }
-          if (value == "Sell") {
-            style = styleW500S12.copyWith(
-              color: ColorRes.red3,
-            );
-          }
-          return DataCell(
-            Text(
-              value,
-              style: style,
-            ),
-          );
-        }).toList(),
-      );
-    }).toList();
-  }
 }

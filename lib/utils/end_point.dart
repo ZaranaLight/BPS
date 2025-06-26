@@ -33,10 +33,16 @@ class EndPoints {
   static const addNewKid = "$v1/kid/create";
   static const updateKid = "$v1/kid/update";
   static const getKidList = "$v1/kid/kids";
+
   static const pairDetail = "$v1/pair";
 
   ///---------------------------asset---------------------------------------
-
   static const smartWalletBalanceApi = "$v1/vault/balance";
   static const userDetailAPI = "$v1/vault/user-details";
+
+  /// -------------------------------------------------------------------
+
+  static const blockchainCurrency = "$v1/vault/blockchain-currency";
+
+  static const tradeHistory = "$v1/exchange/vault-exchange-list";
 }

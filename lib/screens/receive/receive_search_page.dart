@@ -1,11 +1,11 @@
+import 'package:get/get.dart';
+import 'package:flutter/material.dart';
 import 'package:bps_mobile/common/styles.dart';
-import 'package:bps_mobile/common/widget/common_widget.dart';
-import 'package:bps_mobile/common/widget/sizer.dart';
-import 'package:bps_mobile/screens/receive/receive_controller.dart';
 import 'package:bps_mobile/utils/asset_res.dart';
 import 'package:bps_mobile/utils/color_res.dart';
-import 'package:flutter/material.dart';
-import 'package:get/get.dart';
+import 'package:bps_mobile/common/widget/sizer.dart';
+import 'package:bps_mobile/common/widget/common_widget.dart';
+import 'package:bps_mobile/screens/receive/receive_controller.dart';
 
 class ReceiveSearchPage extends StatelessWidget {
   const ReceiveSearchPage({super.key});
@@ -88,26 +88,32 @@ class ReceiveSearchPage extends StatelessWidget {
                 SizedBox(
                   height: 10.hh,
                 ),
-                Expanded(
-                  child: ListView.separated(
-                    itemBuilder: (context, index) {
-                      var crypto = controller.cryptoList[index];
-                      return ListTile(
-                        leading: CircleAvatar(
-                          backgroundColor: Colors.blue.withValues(alpha:0.25),
-                          radius: 12.5,
-                          child: Center(child: Text(crypto[0])),
-                        ),
-                        title: Text(
-                          crypto,
-                          style: styleW400S13,
-                        ),
-                      );
-                    },
-                    separatorBuilder: (context, index) => const Divider(),
-                    itemCount: controller.cryptoList.length,
-                  ),
-                )
+                Obx(() {
+                  if (controller.isLoading.value) {
+                    return const Center(child: CircularProgressIndicator());
+                  }
+                  return Expanded(
+                    child: ListView.separated(
+                      itemBuilder: (context, index) {
+                        final crypto = controller.cryptoList[index];
+                        return ListTile(
+                          leading: CircleAvatar(
+                            backgroundColor:
+                                Colors.blue.withValues(alpha: 0.25),
+                            radius: 12.5,
+                            child: Center(child: Text(crypto.name[0])),
+                          ),
+                          title: Text(
+                            crypto.name,
+                            style: styleW400S13,
+                          ),
+                        );
+                      },
+                      separatorBuilder: (context, index) => const Divider(),
+                      itemCount: controller.cryptoList.length,
+                    ),
+                  );
+                })
               ],
             ),
           ),

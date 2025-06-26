@@ -1,11 +1,13 @@
 import 'package:bps_mobile/common/methods.dart';
 import 'package:bps_mobile/common/styles.dart';
 import 'package:bps_mobile/common/widget/common_toast.dart';
+import 'package:bps_mobile/screens/buy_sell/api/trade_history_api.dart';
 import 'package:bps_mobile/screens/buy_sell/bottomsheet/fee_info_bottomsheet.dart';
 import 'package:bps_mobile/screens/buy_sell/bottomsheet/limit_bottomsheet.dart';
 import 'package:bps_mobile/screens/buy_sell/bottomsheet/transaction_summary_bottomsheet.dart';
 import 'package:bps_mobile/screens/buy_sell/buy_sell_page.dart';
 import 'package:bps_mobile/screens/buy_sell/buy_shell_api.dart';
+import 'package:bps_mobile/screens/buy_sell/model/trade_history_model.dart';
 import 'package:bps_mobile/screens/buy_sell/success_page.dart';
 import 'package:bps_mobile/screens/dashboard/trade/model/trade_coin_model.dart';
 import 'package:bps_mobile/utils/color_res.dart';
@@ -51,6 +53,7 @@ class BuySellController extends GetxController {
 
   bool favLoader = false;
   bool didAgree = true;
+  RxBool isLoading = false.obs;
 
   final String chartScript = '''<!-- TradingView Widget BEGIN -->
 <div class="tradingview-widget-container" style="height:100%;width:100%">
@@ -101,6 +104,8 @@ class BuySellController extends GetxController {
 
   @override
   void onInit() {
+    fetchTradeHistory();
+
     GlobalData.favoriteCoinValue = false;
     selectedTimeFilter = timeFilters[0];
 
@@ -117,6 +122,9 @@ class BuySellController extends GetxController {
       ChartData('IND', 14)
     ];
     // tooltip = TooltipBehavior(enable: true);
+
+
+
     super.onInit();
   }
 
@@ -317,4 +325,21 @@ class BuySellController extends GetxController {
     loader = false;
     update(['buy_sell']);
   }
+
+//======================== Trade History API ===================================
+//   RxList<TradeHistoryModel> tradeHistoryList = <TradeHistoryModel>[].obs;
+  RxList<Withdraw> tradeHistoryList = <Withdraw>[].obs;
+
+  Future<void> fetchTradeHistory() async {
+    isLoading.value = true;
+    final response = await TradeHistoryAPI.tradeHistoryAPI();
+
+    print(
+        "####### ${response?.withdraw?.map((x) => x.genericExchangeModel?.feeAmount)}");
+    if (response != null) {
+      tradeHistoryList.assignAll(response.withdraw?.toList() ?? []);
+    }
+    isLoading.value = false;
+  }
+//==============================================================================
 }

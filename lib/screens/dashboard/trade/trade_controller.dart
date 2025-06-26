@@ -100,13 +100,17 @@ class TradeController extends GetxController
       ..addListener(() {
         if (currentTabIndex != tabController.index) {
           currentTabIndex = tabController.index;
+
           if (currentTabIndex == 0) {
             getCoinList(resetData: true);
           } else if (currentTabIndex == 1) {
             getFavCoinList(resetData: true);
           }
+
+          update(["trade_controller"]); // ✅ Trigger rebuild
         }
       });
+
     init();
     super.onInit();
   }

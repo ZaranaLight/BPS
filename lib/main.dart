@@ -57,7 +57,7 @@ class _MyAppState extends State<MyApp> {
           ),
           fallbackLocale: const Locale('en', 'US'),
           // home: const SplashScreen(),
-          home: const SplashScreen(),
+          home: const DashboardScreen(),
         ),
       ),
     );
