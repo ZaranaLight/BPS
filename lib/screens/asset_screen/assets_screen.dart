@@ -1,6 +1,7 @@
 import 'package:bps_mobile/common/loader.dart';
 import 'package:bps_mobile/common/widget/app_logo_widget.dart';
 import 'package:bps_mobile/common/widget/appbar_widget.dart';
+import 'package:bps_mobile/utils/global_data.dart';
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
 import 'package:flutter/material.dart';
@@ -62,7 +63,7 @@ class AssetsScreen extends StatelessWidget {
                       23.hh.spaceVertical,
                       Text("total_balance".tr, style: styleW400S14),
                       AutoSizeText(
-                        "\$ ${controller.smartWalletModel?.total ?? ""}",
+                        "\$ ${GlobalData.totalWalletBalance ?? ""}",
                         style: styleW600S32,
                         maxLines: 1,
                         minFontSize: 10,

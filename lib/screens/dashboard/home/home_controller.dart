@@ -1,6 +1,7 @@
 import 'package:bps_mobile/common/extantion.dart';
 import 'package:bps_mobile/screens/asset_screen/assets_api.dart';
 import 'package:bps_mobile/screens/dashboard/profile/profile_screen.dart';
+import 'package:bps_mobile/service/pref_service.dart';
 import 'package:bps_mobile/utils/global_data.dart';
 import 'package:get/get.dart';
 
@@ -49,7 +50,7 @@ class HomeController extends GetxController {
     if (response.isNotNull) {
       GlobalData.totalWalletBalance = '${response?.total ?? ""}';
     }
-    print('Total Wallet Balance: ${GlobalData.totalWalletBalance}');
+
     loader = false;
     update(['home_screen']);
   }

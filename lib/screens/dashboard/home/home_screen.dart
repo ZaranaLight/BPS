@@ -29,182 +29,188 @@ class HomeScreen extends StatelessWidget {
     return GetBuilder<HomeController>(
       id: "home_screen",
       builder: (homeController) {
-        return SafeArea(
-          bottom: false,
-          child:  StackedLoader(
-            loading: homeController.loader,
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                /// Space
-                SizedBox(height: 10.hh),
-                Padding(
-                  padding: EdgeInsets.symmetric(horizontal: 16.ww),
-                  child: const AppBarWidget(isProfileShow: true),
-                ),
-                // Padding(
-                //   padding: EdgeInsets.symmetric(horizontal: 16.ww),
-                //   child: const Row(
-                //     mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                //     children: [
-                //       // AppBarWidget( isProfileShow: true)
-                //
-                //       // const AppLogoWidget(),
-                //
-                //       /// profile img
-                //       // InkWell(
-                //       //   onTap: homeController.onProfileTap,
-                //       //   child: Stack(
-                //       //     clipBehavior: Clip.none,
-                //       //     children: [
-                //       //       CachedImage(
-                //       //         userData?.profileImage,
-                //       //         height: 50.ww,
-                //       //         width: 50.ww,
-                //       //         boarderRadius: 500,
-                //       //         fit: BoxFit.cover,
-                //       //         errorWidget: Image.asset(
-                //       //           AssetRes.userProfile,
-                //       //           height: 50.ww,
-                //       //           width: 50.ww,
-                //       //         ),
-                //       //       ),
-                //       //       Positioned(
-                //       //         right: 8,
-                //       //         child: Container(
-                //       //           height: 8.ww,
-                //       //           width: 8.ww,
-                //       //           decoration: const BoxDecoration(
-                //       //               shape: BoxShape.circle, color: ColorRes.red),
-                //       //         ),
-                //       //       )
-                //       //     ],
-                //       //   ),
-                //       // ),
-                //     ],
-                //   ),
-                // ),
-                Expanded(
-                  child: SingleChildScrollView(
+        return AppRefreshIndicator(
+          onRefresh: () async {
+            homeController.getTotalWalletBalance();
+          },
+          child: SafeArea(
+            bottom: false,
+            child: StackedLoader(
+              loading: homeController.loader,
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  /// Space
+                  SizedBox(height: 10.hh),
+                  Padding(
                     padding: EdgeInsets.symmetric(horizontal: 16.ww),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.center,
-                      children: [
-                        /// total balance view
-                        Container(
-                          width: 100.w,
-                          margin: EdgeInsets.only(top: 13.hh),
-                          padding: EdgeInsets.symmetric(
-                              vertical: 15.hh, horizontal: 37.ww),
-                          decoration: BoxDecoration(
-                            color: ColorRes.white,
-                            borderRadius: BorderRadius.circular(16),
-                            boxShadow: [
-                              BoxShadow(
-                                  color: ColorRes.black.withValues(alpha: 0.15),
-                                  offset: const Offset(0, 4),
-                                  blurRadius: 35)
-                            ],
-                          ),
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.center,
-                            children: [
-                              dropDown(controller: homeController),
-                              23.hh.spaceVertical,
-                              Text("total_balance".tr, style: styleW400S14),
-                              SizedBox(height: 5.hh),
-                              AutoSizeText(
-                                "\$ ${GlobalData.totalWalletBalance}",
-                                // "\$ 456,788,89.09",
-                                style: styleW600S32,
-                                maxLines: 1,
-                                minFontSize: 10,
-                                maxFontSize: 32,
-                              ),
-                              SizedBox(height: 10.hh),
-                              Row(
-                                mainAxisAlignment: MainAxisAlignment.end,
-                                children: [
-                                  Text(
-                                    "+70%",
-                                    style: styleW400S11.copyWith(
-                                        color: ColorRes.green3),
-                                  ),
-                                  SizedBox(width: 10.hh),
-                                  Text(
-                                    "-30%",
-                                    style: styleW400S11.copyWith(
-                                        color: ColorRes.red),
-                                  ),
-                                ],
-                              ),
-                            ],
-                          ),
-                        ),
-
-                        /// Space
-                        SizedBox(height: 11.hh),
-
-                        Row(
-                          children: [
-                            HomeDecoratedCardView(
-                              title: "sendPay".tr,
-                              img: AssetRes.sendPayIcon,
-                              onClicked: () {
-                                Get.to(() => const ScanPayPage());
-                              },
-                            ),
-                            SizedBox(width: 8.ww),
-                            HomeDecoratedCardView(
-                              title: "sell".tr,
-                              img: AssetRes.sellIcon,
-                              onClicked: () {},
-                            ),
-                            SizedBox(width: 8.ww),
-                            HomeDecoratedCardView(
-                              title: "deposit".tr,
-                              img: AssetRes.depositIcon,
-                              onClicked: () {
-                                Get.to(() => const ReceivePage());
-                              },
-                            ),
-                            SizedBox(width: 8.ww),
-                            HomeDecoratedCardView(
-                              title: "buy".tr,
-                              img: AssetRes.buyIcon,
-                              onClicked: () {},
-                            ),
-                          ],
-                        ),
-
-                        /// Space
-                        SizedBox(height: 11.hh),
-                        Image.asset(
-                          AssetRes.referEarnImg,
-                          height: 151.hh,
-                        ),
-
-                        /// Space
-                        SizedBox(height: 11.hh),
-
-                        Row(
-                          children: [
-                            Text(
-                              "markets".tr,
-                              style: styleW600S16,
-                            ),
-                          ],
-                        ),
-
-                        /// Space
-                        SizedBox(height: 14.hh),
-
-                        const _MarketList(),
-                      ],
-                    ),
+                    child: const AppBarWidget(isProfileShow: true),
                   ),
-                )
-              ],
+                  // Padding(
+                  //   padding: EdgeInsets.symmetric(horizontal: 16.ww),
+                  //   child: const Row(
+                  //     mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  //     children: [
+                  //       // AppBarWidget( isProfileShow: true)
+                  //
+                  //       // const AppLogoWidget(),
+                  //
+                  //       /// profile img
+                  //       // InkWell(
+                  //       //   onTap: homeController.onProfileTap,
+                  //       //   child: Stack(
+                  //       //     clipBehavior: Clip.none,
+                  //       //     children: [
+                  //       //       CachedImage(
+                  //       //         userData?.profileImage,
+                  //       //         height: 50.ww,
+                  //       //         width: 50.ww,
+                  //       //         boarderRadius: 500,
+                  //       //         fit: BoxFit.cover,
+                  //       //         errorWidget: Image.asset(
+                  //       //           AssetRes.userProfile,
+                  //       //           height: 50.ww,
+                  //       //           width: 50.ww,
+                  //       //         ),
+                  //       //       ),
+                  //       //       Positioned(
+                  //       //         right: 8,
+                  //       //         child: Container(
+                  //       //           height: 8.ww,
+                  //       //           width: 8.ww,
+                  //       //           decoration: const BoxDecoration(
+                  //       //               shape: BoxShape.circle, color: ColorRes.red),
+                  //       //         ),
+                  //       //       )
+                  //       //     ],
+                  //       //   ),
+                  //       // ),
+                  //     ],
+                  //   ),
+                  // ),
+                  Expanded(
+                    child: SingleChildScrollView(
+                      padding: EdgeInsets.symmetric(horizontal: 16.ww),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.center,
+                        children: [
+                          /// total balance view
+                          Container(
+                            width: 100.w,
+                            margin: EdgeInsets.only(top: 13.hh),
+                            padding: EdgeInsets.symmetric(
+                                vertical: 15.hh, horizontal: 37.ww),
+                            decoration: BoxDecoration(
+                              color: ColorRes.white,
+                              borderRadius: BorderRadius.circular(16),
+                              boxShadow: [
+                                BoxShadow(
+                                    color:
+                                        ColorRes.black.withValues(alpha: 0.15),
+                                    offset: const Offset(0, 4),
+                                    blurRadius: 35)
+                              ],
+                            ),
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.center,
+                              children: [
+                                dropDown(controller: homeController),
+                                23.hh.spaceVertical,
+                                Text("total_balance".tr, style: styleW400S14),
+                                SizedBox(height: 5.hh),
+                                AutoSizeText(
+                                  "\$ ${GlobalData.totalWalletBalance}",
+                                  // "\$ 456,788,89.09",
+                                  style: styleW600S32,
+                                  maxLines: 1,
+                                  minFontSize: 10,
+                                  maxFontSize: 32,
+                                ),
+                                SizedBox(height: 10.hh),
+                                Row(
+                                  mainAxisAlignment: MainAxisAlignment.end,
+                                  children: [
+                                    Text(
+                                      "+70%",
+                                      style: styleW400S11.copyWith(
+                                          color: ColorRes.green3),
+                                    ),
+                                    SizedBox(width: 10.hh),
+                                    Text(
+                                      "-30%",
+                                      style: styleW400S11.copyWith(
+                                          color: ColorRes.red),
+                                    ),
+                                  ],
+                                ),
+                              ],
+                            ),
+                          ),
+
+                          /// Space
+                          SizedBox(height: 11.hh),
+
+                          Row(
+                            children: [
+                              HomeDecoratedCardView(
+                                title: "sendPay".tr,
+                                img: AssetRes.sendPayIcon,
+                                onClicked: () {
+                                  Get.to(() => const ScanPayPage());
+                                },
+                              ),
+                              SizedBox(width: 8.ww),
+                              HomeDecoratedCardView(
+                                title: "sell".tr,
+                                img: AssetRes.sellIcon,
+                                onClicked: () {},
+                              ),
+                              SizedBox(width: 8.ww),
+                              HomeDecoratedCardView(
+                                title: "deposit".tr,
+                                img: AssetRes.depositIcon,
+                                onClicked: () {
+                                  Get.to(() => const ReceivePage());
+                                },
+                              ),
+                              SizedBox(width: 8.ww),
+                              HomeDecoratedCardView(
+                                title: "buy".tr,
+                                img: AssetRes.buyIcon,
+                                onClicked: () {},
+                              ),
+                            ],
+                          ),
+
+                          /// Space
+                          SizedBox(height: 11.hh),
+                          Image.asset(
+                            AssetRes.referEarnImg,
+                            height: 151.hh,
+                          ),
+
+                          /// Space
+                          SizedBox(height: 11.hh),
+
+                          Row(
+                            children: [
+                              Text(
+                                "markets".tr,
+                                style: styleW600S16,
+                              ),
+                            ],
+                          ),
+
+                          /// Space
+                          SizedBox(height: 14.hh),
+
+                          const _MarketList(),
+                        ],
+                      ),
+                    ),
+                  )
+                ],
+              ),
             ),
           ),
         );
